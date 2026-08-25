@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>zdr.dev Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* This board deliberately commits to a single look: ink on paper.
+     The brand is monochrome; color appears only as information (the score ramp). */
+  :root {
+    --paper: #FAF9F6;
+    --ink: #141412;
+    --ink-60: #56544E;
+    --ink-40: #8B887F;
+    --ink-20: #C9C6BC;
+    --hairline: #E2DFD6;
+    --panel: #FFFFFF;
+    --g40-bg:#F3D9D4; --g40-fg:#8A2417;
+    --g30-bg:#F2E3CE; --g30-fg:#8A5510;
+    --g20-bg:#EFEACB; --g20-fg:#6E6410;
+    --g10-bg:#DCEBD8; --g10-fg:#2F6B2A;
+    --g05-bg:#CFE9DE; --g05-fg:#0B6B54;
+    --g00-bg:#10231C; --g00-fg:#BFE7D6;
+    --grot: "Helvetica Neue", "Archivo", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --serif: "Source Serif 4", Georgia, serif;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--grot);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .board { max-width: 1020px; margin: 0 auto; padding: 56px 28px 120px; }
+  @media (max-width: 640px) { .board { padding: 32px 16px 80px; } }
+
+  .bureau {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-60);
+    border-bottom: 1px solid var(--ink); padding-bottom: 12px;
+  }
+  .thesis {
+    font-family: var(--serif); font-size: clamp(22px, 3.4vw, 30px); line-height: 1.35;
+    max-width: 30em; margin: 48px 0 8px;
+  }
+  .thesis em { font-style: italic; }
+  .thesis-sub { color: var(--ink-60); max-width: 44em; font-size: 15px; margin: 10px 0 0; }
+
+  section { margin-top: 72px; }
+  .seclabel {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); border-top: 1px solid var(--ink); padding-top: 10px; margin-bottom: 26px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+  .seclabel .note { color: var(--ink-40); text-transform: none; letter-spacing: 0.02em; }
+
+  /* wordmark */
+  .wordmark-hero {
+    font-family: var(--grot); font-weight: 500; letter-spacing: -0.035em;
+    font-size: clamp(64px, 13vw, 148px); line-height: 1.0; margin: 8px 0 4px;
+  }
+  .wordmark-hero .tld { color: var(--ink-40); }
+  .wm-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: baseline; margin-top: 34px; }
+  .wm-sm { font-weight: 500; letter-spacing: -0.02em; }
+  .wm-lockup { display: inline-flex; align-items: center; gap: 10px; }
+  .caption { font-family: var(--mono); font-size: 11px; color: var(--ink-40); margin-top: 8px; }
+
+  /* mark */
+  .mark-row { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; }
+  .mark-cell { text-align: left; }
+  .limit { font-family: var(--mono); font-size: 40px; font-weight: 500; letter-spacing: -0.02em; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  @media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--panel); border: 1px solid var(--hairline); padding: 22px 24px; }
+  .panel h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+  .panel .role { font-family: var(--mono); font-size: 10.5px; color: var(--ink-40); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .spec-grot { font-family: var(--grot); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 14px 0 6px; }
+  .spec-mono { font-family: var(--mono); font-size: 13.5px; line-height: 1.7; margin: 14px 0 6px; white-space: pre; overflow-x: auto; }
+  .spec-serif { font-family: var(--serif); font-size: 16.5px; line-height: 1.6; margin: 14px 0 6px; }
+
+  /* color */
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sw { width: 128px; }
+  .sw .block { height: 64px; border: 1px solid var(--hairline); }
+  .sw .lab { font-family: var(--mono); font-size: 10.5px; color: var(--ink-60); margin-top: 6px; }
+  .ramp { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; align-items: center; }
+  .chip {
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    padding: 4px 10px; white-space: nowrap; display: inline-block;
+  }
+  .c40 { background: var(--g40-bg); color: var(--g40-fg); }
+  .c30 { background: var(--g30-bg); color: var(--g30-fg); }
+  .c20 { background: var(--g20-bg); color: var(--g20-fg); }
+  .c10 { background: var(--g10-bg); color: var(--g10-fg); }
+  .c05 { background: var(--g05-bg); color: var(--g05-fg); }
+  .c00 { background: var(--g00-bg); color: var(--g00-fg); }
+  .rule-line { font-family: var(--serif); font-size: 17px; margin-top: 18px; }
+
+  /* notation */
+  .notation-hero { font-family: var(--mono); font-size: clamp(30px, 6vw, 54px); font-weight: 500; margin: 6px 0 26px; overflow-x: auto; }
+  .anat { display: flex; flex-wrap: wrap; gap: 26px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-60); }
+  .anat b { color: var(--ink); font-weight: 600; display: block; font-size: 12px; }
+  .dont { margin-top: 26px; font-family: var(--mono); font-size: 12.5px; line-height: 2; color: var(--ink-60); }
+  .dont s { color: var(--ink-40); }
+  .ok { color: var(--g05-fg); font-weight: 600; }
+  .no { color: var(--g40-fg); font-weight: 600; }
+
+  /* artifacts */
+  .artifact-block { font-family: var(--mono); font-size: 12.5px; line-height: 1.75; background: var(--panel); border: 1px solid var(--ink); padding: 18px 20px; white-space: pre; overflow-x: auto; }
+  .hallmark {
+    display: inline-block; border: 1.5px solid var(--ink); padding: 12px 16px;
+    font-family: var(--mono); font-size: 12px; line-height: 1.7; background: var(--panel);
+  }
+  .hallmark .big { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; }
+  .hallmark .dim { color: var(--ink-60); }
+
+  /* voice */
+  .voice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--hairline); background: var(--panel); margin-bottom: 12px; }
+  @media (max-width: 640px) { .voice-row { grid-template-columns: 1fr; } }
+  .voice-cell { padding: 16px 20px; }
+  .voice-cell + .voice-cell { border-left: 1px solid var(--hairline); }
+  @media (max-width: 640px) { .voice-cell + .voice-cell { border-left: none; border-top: 1px solid var(--hairline); } }
+  .voice-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .say .voice-tag { color: var(--g05-fg); }
+  .never .voice-tag { color: var(--g40-fg); }
+  .voice-cell p { margin: 0; font-size: 14.5px; }
+  .never p { color: var(--ink-60); }
+
+  /* hero mock */
+  .browser { border: 1px solid var(--ink); background: var(--panel); }
+  .browser-bar { border-bottom: 1px solid var(--hairline); padding: 8px 14px; font-family: var(--mono); font-size: 11px; color: var(--ink-40); display: flex; gap: 8px; align-items: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-20); display: inline-block; }
+  .site { padding: 40px 44px 36px; }
+  @media (max-width: 640px) { .site { padding: 24px 18px; } }
+  .site-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .site-nav .links { font-family: var(--mono); font-size: 12px; color: var(--ink-60); display: flex; gap: 22px; }
+  .site-h1 { font-family: var(--grot); font-weight: 500; letter-spacing: -0.025em; font-size: clamp(26px, 4.6vw, 42px); line-height: 1.12; max-width: 18em; margin: 0; }
+  .site-sub { font-family: var(--mono); font-size: 12.5px; color: var(--ink-60); margin: 14px 0 34px; }
+  .regtablewrap { overflow-x: auto; border-top: 1px solid var(--ink); }
+  .regtable { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .regtable th { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-40); text-align: left; padding: 10px 12px 8px 0; border-bottom: 1px solid var(--hairline); font-weight: 500; white-space: nowrap; }
+  .regtable td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: baseline; white-space: nowrap; }
+  .regtable .ep { font-family: var(--mono); font-size: 12.5px; }
+  .regtable .ts { font-family: var(--mono); font-size: 11px; color: var(--ink-40); }
+  .diffline { font-family: var(--mono); font-size: 12px; margin-top: 18px; color: var(--ink-60); overflow-x: auto; white-space: pre; }
+  .diffline .minus { color: var(--g40-fg); }
+  .diffline .plus { color: var(--g05-fg); }
+
+  .covenant { font-family: var(--serif); font-size: 17px; line-height: 1.85; max-width: 42em; }
+  .covenant p { margin: 6px 0; }
+  .foot { margin-top: 88px; border-top: 1px solid var(--ink); padding-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--ink-40); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="bureau">
+    <span>zdr.dev — identity system</span>
+    <span>v0.1 · 2026-08-25 · internal</span>
+  </div>
+
+  <p class="thesis">An instrument, not a vendor.<br>The aesthetic of measurement, applied to <em>absence.</em></p>
+  <p class="thesis-sub">Reference class: metrology bureaus, assay offices, ratings notation, Swiss information design. Not security vendors, not dev-tool defaults, not AI branding. The registry's product is judgment made legible — so the identity is evidence, not decoration.</p>
+
+  <section>
+    <div class="seclabel"><span>01 — Wordmark</span><span class="note">always lowercase · the domain is the name</span></div>
+    <div class="wordmark-hero">zdr<span class="tld">.dev</span></div>
+    <div class="wm-row">
+      <div>
+        <span class="wm-lockup" style="font-size:28px;">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="26" r="18" stroke="#141412" stroke-width="2.5"/><line x1="24" y1="1" x2="24" y2="14" stroke="#141412" stroke-width="2.5"/></svg>
+          <span class="wm-sm">zdr<span style="color:var(--ink-40)">.dev</span></span>
+        </span>
+        <div class="caption">lockup · mark + wordmark</div>
+      </div>
+      <div>
+        <span class="wm-sm" style="font-size:28px;">zdr</span>
+        <div class="caption">short form · tight spaces</div>
+      </div>
+      <div>
+        <span class="wm-sm" style="font-size:15px;">zdr<span style="color:var(--ink-40)">.dev</span></span>
+        <div class="caption">footer / citation size</div>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:22px;">Set in Neue Haas Grotesk / Suisse Int'l — shown here in the closest system stand-in. Never title-case, never "ZDR Inc.", never a gradient.</p>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>02 — The mark</span><span class="note">a dial at rest, reading zero</span></div>
+    <div class="mark-row">
+      <div class="mark-cell">
+        <svg width="96" height="96" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="26" r="18" stroke="#141412" stroke-width="2"/><line x1="24" y1="1" x2="24" y2="14" stroke="#141412" stroke-width="2"/></svg>
+        <div class="caption">primary · 96px</div>
+      </div>
+      <div class="mark-cell">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="26" r="18" stroke="#141412" stroke-width="2.6"/><line x1="24" y1="1" x2="24" y2="14" stroke="#141412" stroke-width="2.6"/></svg>
+        <div class="caption">40px</div>
+      </div>
+      <div class="mark-cell">
+        <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="26" r="17" stroke="#141412" stroke-width="4"/><line x1="24" y1="0" x2="24" y2="14" stroke="#141412" stroke-width="4"/></svg>
+        <div class="caption">favicon · 20px</div>
+      </div>
+      <div class="mark-cell">
+        <div class="limit">→0</div>
+        <div class="caption">secondary motif · spec &amp; essays only</div>
+      </div>
+    </div>
+    <p class="thesis-sub" style="margin-top:26px;">A hairline circle with one index tick: an instrument dial resting at zero. It is a numeral, a gauge, and an empty set at once — and it is not a padlock. The limit notation (→0) appears only in documents, where engineers will read it as intended: the market tends toward zero.</p>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>03 — Typography</span><span class="note">three registers, three jobs</span></div>
+    <div class="grid3">
+      <div class="panel">
+        <div class="role">Grotesk · headlines &amp; wordmark</div>
+        <div class="spec-grot">Distance from zero.</div>
+        <p class="caption">Neue Haas Grotesk / Suisse Int'l<br>(board shows system stand-in)</p>
+      </div>
+      <div class="panel">
+        <div class="role">Mono · everything that is data</div>
+        <div class="spec-mono">ZDR 0.5 (f) · B
+last verified 2026-08-25
+source: docs.aws.amazon.com</div>
+        <p class="caption">Berkeley Mono (license) or IBM Plex Mono (free). Scores, receipts, diffs, timestamps — the data is the brand.</p>
+      </div>
+      <div class="panel">
+        <div class="role">Serif · the spec &amp; essays</div>
+        <div class="spec-serif">A provider MUST disclose each exception class in force. A score without a dated source is not a score.</div>
+        <p class="caption">Source Serif / Lyon. Standards documents should read like documents, not landing pages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>04 — Color</span><span class="note">the brand owns none of it</span></div>
+    <div class="swatches">
+      <div class="sw"><div class="block" style="background:#141412"></div><div class="lab">ink · #141412</div></div>
+      <div class="sw"><div class="block" style="background:#FAF9F6"></div><div class="lab">paper · #FAF9F6</div></div>
+      <div class="sw"><div class="block" style="background:#56544E"></div><div class="lab">gray 60 · #56544E</div></div>
+      <div class="sw"><div class="block" style="background:#8B887F"></div><div class="lab">gray 40 · #8B887F</div></div>
+      <div class="sw"><div class="block" style="background:#E2DFD6"></div><div class="lab">hairline · #E2DFD6</div></div>
+    </div>
+    <div class="ramp">
+      <span class="chip c40">ZDR 4.0</span>
+      <span class="chip c30">ZDR 3.0</span>
+      <span class="chip c20">ZDR 2.0</span>
+      <span class="chip c10">ZDR 1.0</span>
+      <span class="chip c05">ZDR 0.5</span>
+      <span class="chip c00">ZDR 0.0</span>
+    </div>
+    <p class="rule-line">Color is information. It appears in exactly one place — the score ramp — and nowhere else. When nothing colored is decoration, everything colored is trustworthy. 0.0 is the only inverted chip: the apex mark.</p>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>05 — Notation</span><span class="note">the logo that does the work</span></div>
+    <div class="notation-hero">ZDR 0.5 <span style="color:var(--ink-40)">(f)</span> · A</div>
+    <div class="anat">
+      <span><b>ZDR</b>scale name, caps</span>
+      <span><b>0.5</b>score · tabular figures · lower is better</span>
+      <span><b>(f)</b>exception flags · lowercase</span>
+      <span><b>· A</b>evidence grade · V A B C · middot before</span>
+    </div>
+    <div class="dont">
+      <span class="ok">✓</span> ZDR 1.0 (s,f,r) · A&nbsp;&nbsp;&nbsp;<span class="ok">✓</span> ZDR 0.0 · V<br>
+      <span class="no">✗</span> <s>ZDR-1.0</s>&nbsp;&nbsp;&nbsp;<span class="no">✗</span> <s>zdr 1.0 A</s>&nbsp;&nbsp;&nbsp;<span class="no">✗</span> <s>ZDR Level 1</s>&nbsp;&nbsp;&nbsp;<span class="no">✗</span> <s>restyled, recolored, or set in the grotesk</s>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>06 — Artifacts</span><span class="note">boring to be believed</span></div>
+    <div class="grid2">
+      <div>
+        <div class="hallmark">
+          <span class="big">ZDR 0.0 · V</span><br>
+          <span class="dim">──────────────────</span><br>
+          zdr.dev/v/ZDR-000117<br>
+          <span class="dim">verified 2026-08-25 · arch review</span><br>
+          <span class="dim">sig ed25519:9f3a…c41d</span>
+        </div>
+        <p class="caption" style="margin-top:12px;">The badge — a hallmark, not a ribbon. Earned via architectural verification, never purchased. Machine-checkable at the URL it names.</p>
+      </div>
+      <div>
+        <div class="artifact-block">HTTP/2 200
+x-zdr-score: 0.5; ev=A; flags=
+x-zdr-receipt: rcpt_8f21e6…
+x-zdr-policy: max=1.0; ev>=B — satisfied
+date: Mon, 25 Aug 2026 09:14:02 GMT</div>
+        <p class="caption" style="margin-top:12px;">The receipt — every proxied request returns its score and a signed evidence record. The compliance artifact auditors can consume.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>07 — Voice</span><span class="note">the metrologist speaks</span></div>
+    <div class="voice-row">
+      <div class="voice-cell say"><div class="voice-tag">We say</div><p>Fable 5 requires 30-day retention on all platforms. Effective June 9, 2026. Source.</p></div>
+      <div class="voice-cell never"><div class="voice-tag">We never say</div><p>Anthropic just BROKE everyone's ZDR 🚨 Here's what you need to know…</p></div>
+    </div>
+    <div class="voice-row">
+      <div class="voice-cell say"><div class="voice-tag">We say</div><p>Correction, Aug 25: Groq batch files retain 30 days. Score unchanged. Logged.</p></div>
+      <div class="voice-cell never"><div class="voice-tag">We never say</div><p>We're 99.9% accurate — the most trusted registry in AI.</p></div>
+    </div>
+    <div class="voice-row">
+      <div class="voice-cell say"><div class="voice-tag">We say</div><p>We could not verify this claim. Marked C until documentation exists.</p></div>
+      <div class="voice-cell never"><div class="voice-tag">We never say</div><p>Trusted by 500+ industry-leading teams to empower their AI journey.</p></div>
+    </div>
+    <p class="caption">Declarative. Dated. Sourced. Zero adjectives, zero exclamation marks. RFC register (MUST / SHOULD) in the spec. Corrections are published, dated, and kept — the correction log is a brand ritual, not an embarrassment.</p>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>08 — In situ</span><span class="note">zdr.dev · hero</span></div>
+    <div class="browser">
+      <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:10px;">zdr.dev</span></div>
+      <div class="site">
+        <div class="site-nav">
+          <span class="wm-lockup">
+            <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="26" r="18" stroke="#141412" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="#141412" stroke-width="3"/></svg>
+            <span class="wm-sm" style="font-size:17px;">zdr<span style="color:var(--ink-40)">.dev</span></span>
+          </span>
+          <span class="links"><span>registry</span><span>scale</span><span>proxy</span><span>methodology</span><span>changelog</span></span>
+        </div>
+        <h1 class="site-h1">The record of what isn't kept.</h1>
+        <p class="site-sub">Independent scores for AI data-retention claims. 214 endpoints · monitored daily · corrections public.</p>
+        <div class="regtablewrap">
+          <table class="regtable">
+            <tr><th>endpoint</th><th>score</th><th>verified</th></tr>
+            <tr><td class="ep">aws/bedrock · mode:none</td><td><span class="chip c05">ZDR 0.5 · A</span></td><td class="ts">2026-08-25</td></tr>
+            <tr><td class="ep">openai/api · zdr org</td><td><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></td><td class="ts">2026-08-25</td></tr>
+            <tr><td class="ep">anthropic/claude-fable-5 · all platforms</td><td><span class="chip c20">ZDR 2.0 (s,h) · A</span></td><td class="ts">2026-08-25</td></tr>
+            <tr><td class="ep">google/gemini-api · paid tier</td><td><span class="chip c20">ZDR 2.0 (f,h) · B</span></td><td class="ts">2026-08-24</td></tr>
+            <tr><td class="ep">deepseek/api · first-party</td><td><span class="chip c40">ZDR 4.0 · B</span></td><td class="ts">2026-08-24</td></tr>
+          </table>
+        </div>
+        <div class="diffline">changelog 2026-06-09  anthropic/claude-fable-5
+<span class="minus">− ZDR 1.0 (s,f,r) · A</span>
+<span class="plus">+ ZDR 2.0 (s,h) · A   # 30-day retention mandated, all platforms</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel"><span>09 — The covenant</span><span class="note">written down, like the methodology</span></div>
+    <div class="covenant">
+      <p>No locks, shields, or vaults — we measure absence, we don't guard contents.</p>
+      <p>No gradients, glow, sparkles, or generated art. No mascots.</p>
+      <p>No customer logos on the registry. The registry advertises no one, including us.</p>
+      <p>No provider advertising, ever. No adjectives inside a score.</p>
+      <p>SecurityPal incubation disclosed in the footer, in plain type, always.</p>
+      <p>The identity does not get redesigned; it gets corrected. Austerity is the product.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>zdr.dev · identity v0.1 · draft for Pukar</span>
+    <span>incubated by SecurityPal</span>
+  </div>
+
+</div>
+</body>
+</html>

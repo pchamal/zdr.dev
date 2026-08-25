@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zdr.dev</title>
+  <meta name="description" content="Independent scores for AI data-retention claims. 17 endpoints. Lower is better.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-nav">
+      <a class="wm-lockup" href="index.html">
+        <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="#141412" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="#141412" stroke-width="3"/></svg>
+        <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+      </a>
+      <nav class="links">
+          <a href="index.html" aria-current="page">registry</a>
+          <a href="scale.html">scale</a>
+          <a href="methodology.html">methodology</a>
+          <a href="changelog.html">changelog</a>
+          <a href="proxy.html">proxy</a>
+      </nav>
+    </header>
+    <h1 class="site-h1 hero-line">&ldquo;Zero&rdquo; rarely means <span class="chip c00 hero-00">0.0</span>.</h1>
+    <p class="site-sub">We score the data-retention claims behind every AI model, platform, and product — so the promises you make your customers stay true.</p>
+    <p class="hero-kicker">The record of what isn't kept.</p>
+    <div class="custody" role="group" aria-labelledby="custody-label">
+      <div class="custody-label" id="custody-label">plaintext custody</div>
+      <div class="custody-opts" role="radiogroup" aria-label="plaintext custody">
+        <label class="custody-opt"><input type="radio" name="custody" value="provider" checked> provider</label>
+        <label class="custody-opt"><input type="radio" name="custody" value="customer"> customer</label>
+      </div>
+      <p class="caption">Who holds the plaintext.</p>
+    </div>
+    <div class="regtablewrap">
+      <table class="regtable">
+        <thead>
+          <tr>
+            <th data-sort="endpoint" aria-sort="none">endpoint <span class="sortmark"></span></th>
+            <th data-sort="origin" aria-sort="none">origin <span class="sortmark"></span></th>
+            <th data-sort="score" aria-sort="descending">score <span class="sortmark">▼</span></th>
+            <th data-sort="verified" aria-sort="none">verified <span class="sortmark"></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-score="3.0" data-origin="US" data-endpoint="meta/model-api" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/meta-model-api.html">meta/model-api</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/meta-model-api.html"><span class="chip c30">ZDR 3.0 · C</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="2.0" data-origin="US" data-endpoint="anthropic/api · default" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/anthropic-api-default.html">anthropic/api · default</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/anthropic-api-default.html"><span class="chip c20">ZDR 2.0 (s) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="2.0" data-origin="US" data-endpoint="anthropic/claude-fable-5 · all platforms" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/anthropic-covered-models.html">anthropic/claude-fable-5 · all platforms</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/anthropic-covered-models.html"><span class="chip c20">ZDR 2.0 (s,h) · A</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="2.0" data-origin="US" data-endpoint="google/gemini-api · paid tier" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/gemini-api-paid.html">google/gemini-api · paid tier</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/gemini-api-paid.html"><span class="chip c20">ZDR 2.0 (f,h) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="2.0" data-origin="US" data-endpoint="openai/api · default" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/openai-api-default.html">openai/api · default</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/openai-api-default.html"><span class="chip c20">ZDR 2.0 (f,h) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="1.0" data-origin="US" data-endpoint="anthropic/api · zdr org, non-covered" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/anthropic-api-zdr-noncovered.html">anthropic/api · zdr org, non-covered</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/anthropic-api-zdr-noncovered.html"><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="1.0" data-origin="US" data-endpoint="google/vertex · geap" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/vertex-geap.html">google/vertex · geap</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/vertex-geap.html"><span class="chip c10">ZDR 1.0 (s,f,r) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="1.0" data-origin="US" data-endpoint="microsoft/azure-openai · foundry" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/azure-openai-foundry.html">microsoft/azure-openai · foundry</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/azure-openai-foundry.html"><span class="chip c10">ZDR 1.0 (s,f,h,r) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="1.0" data-origin="FR" data-endpoint="mistral/api · zdr approved" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/mistral-zdr.html">mistral/api · zdr approved</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/fr.png" srcset="https://flagcdn.com/w40/fr.png 2x" width="20" height="15" alt="France"><span class="iso">FR</span></span></td>
+            <td><a class="chip-link" href="e/mistral-zdr.html"><span class="chip c10">ZDR 1.0 (f) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="1.0" data-origin="US" data-endpoint="openai/api · zdr org" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/openai-api-zdr.html">openai/api · zdr org</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/openai-api-zdr.html"><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="0.5" data-origin="US" data-endpoint="aws/bedrock · mode:none" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/bedrock-none-mode.html">aws/bedrock · mode:none</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/bedrock-none-mode.html"><span class="chip c05">ZDR 0.5 · A</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="0.5" data-origin="US" data-endpoint="cerebras/api · inference" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/cerebras.html">cerebras/api · inference</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/cerebras.html"><span class="chip c05">ZDR 0.5 · C</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="0.5" data-origin="US" data-endpoint="fireworks/api · open models" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/fireworks-open-models.html">fireworks/api · open models</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/fireworks-open-models.html"><span class="chip c05">ZDR 0.5 (f) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="0.5" data-origin="US" data-endpoint="groq/api · zdr toggled" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/groq-zdr.html">groq/api · zdr toggled</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/groq-zdr.html"><span class="chip c05">ZDR 0.5 · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="0.5" data-origin="US" data-endpoint="together/api · serverless default" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/together-default.html">together/api · serverless default</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/together-default.html"><span class="chip c05">ZDR 0.5 (x) · C</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="0.5" data-origin="US" data-endpoint="xai/api · zdr toggled" data-verified="2026-08-24" data-sink-cn="0">
+            <td class="ep"><a href="e/xai-zdr.html">xai/api · zdr toggled</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="iso">US</span></span></td>
+            <td><a class="chip-link" href="e/xai-zdr.html"><span class="chip c05">ZDR 0.5 (r) · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+          <tr data-score="4.0" data-origin="CN" data-endpoint="deepseek/api · first-party" data-verified="2026-08-24" data-sink-cn="1">
+            <td class="ep"><a href="e/deepseek-api-firstparty.html">deepseek/api · first-party</a></td>
+            <td class="origin"><span class="origin-cell"><img class="flag" src="https://flagcdn.com/w20/cn.png" srcset="https://flagcdn.com/w40/cn.png 2x" width="20" height="15" alt="China"><span class="iso">CN</span></span></td>
+            <td><a class="chip-link" href="e/deepseek-api-firstparty.html"><span class="chip c40">ZDR 4.0 · B</span></a></td>
+            <td class="ts">2026-08-24</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="diffline">changelog  anthropic/claude-fable-5 · all platforms
+<span class="plus">  ZDR 2.0 (s,h) · A   # mandatory 30d retention incl. ZDR orgs</span></div>
+    <footer class="foot">
+      <div class="foot-plain">
+        <p>SecurityPal incubation</p>
+        <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-08-24</p>
+        <p class="dim"><a href="registry.json">registry.json</a> · <a href="identity.html">identity</a></p>
+      </div>
+      <div class="hallmark">
+        <span class="big">ZDR 0.0 · —</span><br>
+        <span class="dim">──────────────────</span><br>
+        not issued<br>
+        <span class="dim">no 0.0 in the seed</span>
+      </div>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var table = document.querySelector(".regtable");
+  if (!table) return;
+  var tbody = table.tBodies[0];
+  var headers = table.querySelectorAll("th[data-sort]");
+  var key = "score";
+  var dir = "desc";
+  var custody = "provider";
+
+  function sinkOn() {
+    return custody === "provider";
+  }
+
+  function val(row, k) {
+    return row.getAttribute("data-" + k) || "";
+  }
+
+  function cmp(a, b) {
+    if (sinkOn()) {
+      var sa = val(a, "sink-cn") === "1" ? 1 : 0;
+      var sb = val(b, "sink-cn") === "1" ? 1 : 0;
+      if (sa !== sb) return sa - sb;
+    }
+    var va = val(a, key);
+    var vb = val(b, key);
+    var n;
+    if (key === "score") {
+      n = parseFloat(va) - parseFloat(vb);
+    } else {
+      n = va.localeCompare(vb);
+    }
+    if (n === 0) n = val(a, "endpoint").localeCompare(val(b, "endpoint"));
+    return dir === "asc" ? n : -n;
+  }
+
+  function render() {
+    var rows = Array.prototype.slice.call(tbody.rows);
+    rows.sort(cmp);
+    rows.forEach(function (row) { tbody.appendChild(row); });
+    headers.forEach(function (th) {
+      var k = th.getAttribute("data-sort");
+      var mark = th.querySelector(".sortmark");
+      var active = k === key;
+      th.setAttribute("aria-sort", active ? (dir === "asc" ? "ascending" : "descending") : "none");
+      if (mark) mark.textContent = active ? (dir === "asc" ? "▲" : "▼") : "";
+    });
+  }
+
+  headers.forEach(function (th) {
+    th.addEventListener("click", function () {
+      var k = th.getAttribute("data-sort");
+      if (key === k) {
+        dir = dir === "asc" ? "desc" : "asc";
+      } else {
+        key = k;
+        dir = k === "score" ? "desc" : "asc";
+      }
+      render();
+    });
+  });
+
+  document.querySelectorAll('input[name="custody"]').forEach(function (el) {
+    el.addEventListener("change", function () {
+      if (el.checked) {
+        custody = el.value;
+        render();
+      }
+    });
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

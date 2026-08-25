@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zdr.dev — scale</title>
+  <meta name="description" content="Independent scores for AI data-retention claims. 17 endpoints. Lower is better.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-nav">
+      <a class="wm-lockup" href="index.html">
+        <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="#141412" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="#141412" stroke-width="3"/></svg>
+        <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+      </a>
+      <nav class="links">
+          <a href="index.html">registry</a>
+          <a href="scale.html" aria-current="page">scale</a>
+          <a href="methodology.html">methodology</a>
+          <a href="changelog.html">changelog</a>
+          <a href="proxy.html">proxy</a>
+      </nav>
+    </header>
+    <h1 class="site-h1">Scale</h1>
+    <p class="site-sub">Distance from zero — lower is better. Write <span class="ink">ZDR 1.0 (s,f,r) · A</span> — score, flags, evidence.</p>
+    <div class="prose">
+      <h2>The ZDR Scale</h2>
+      <dl class="defs">
+        <dt><span class="chip c40">ZDR 4.0</span></dt>
+        <dd><strong>Open intake.</strong> Trains on content by default, or retention undefined/indefinite.</dd>
+        <dt><span class="chip c30">ZDR 3.0</span></dt>
+        <dd><strong>No-training.</strong> No training, but retention unbounded or unspecified.</dd>
+        <dt><span class="chip c20">ZDR 2.0</span></dt>
+        <dd><strong>Bounded retention.</strong> Content retained a defined window (&lt;=90d) for abuse monitoring, possibly human-reviewed, then deleted.</dd>
+        <dt><span class="chip c10">ZDR 1.0</span></dt>
+        <dd><strong>Contractual ZDR.</strong> Paper ZDR: no content retention by agreement, with typed carve-outs in force.</dd>
+        <dt><span class="chip c05">ZDR 0.5</span></dt>
+        <dd><strong>Architectural ZDR.</strong> Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing.</dd>
+        <dt><span class="chip c00">ZDR 0.0</span></dt>
+        <dd><strong>Sovereign — truly zero.</strong> No external party ever receives plaintext. The badge tier — earned via architectural verification, never purchased. No seed endpoint holds this score. That absence is the point of the badge.</dd>
+      </dl>
+      <h2>Exception flags</h2>
+      <dl class="defs flags">
+        <dt>s</dt>
+        <dd>safety-flag retention beyond base window</dd>
+        <dt>f</dt>
+        <dd>stateful-feature carve-outs (files, batch, threads, caching, grounding)</dd>
+        <dt>h</dt>
+        <dd>human review possible</dd>
+        <dt>r</dt>
+        <dd>revocable — provider reserves unilateral downgrade</dd>
+        <dt>x</dt>
+        <dd>subprocessor exposure</dd>
+      </dl>
+      <h2>Evidence grades</h2>
+      <dl class="defs grades">
+        <dt>V</dt>
+        <dd>cryptographically verified (TEE attestation, transparency logs)</dd>
+        <dt>A</dt>
+        <dd>contractual (DPA/agreement-backed)</dd>
+        <dt>B</dt>
+        <dd>published documentation</dd>
+        <dt>C</dt>
+        <dd>marketing or support-article claims</dd>
+      </dl>
+      <h2>Universal floor</h2>
+      <p>Legal hold, CSAM, lawful process, and operational metadata apply at every score above 0.0. Quoted floor: legal process, CSAM statutory duties, operational metadata apply at every score above 0.0.</p>
+      <h2>Procurement language</h2>
+      <blockquote>
+        <p>No AI subprocessor worse than ZDR 1.0, evidence grade B or above.</p>
+      </blockquote>
+      <p>No seed endpoint is 0.0. Sovereign — truly zero — is earned by architectural verification that no external party receives plaintext. It is not a pricing tier and it is not for sale.</p>
+    </div>
+    <footer class="foot">
+      <div class="foot-plain">
+        <p>SecurityPal incubation</p>
+        <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-08-24</p>
+        <p class="dim"><a href="registry.json">registry.json</a> · <a href="identity.html">identity</a></p>
+      </div>
+      <div class="hallmark">
+        <span class="big">ZDR 0.0 · —</span><br>
+        <span class="dim">──────────────────</span><br>
+        not issued<br>
+        <span class="dim">no 0.0 in the seed</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

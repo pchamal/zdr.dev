@@ -1,0 +1,395 @@
+{
+  "last_verified": "2026-08-24",
+  "scale_direction": "countdown — lower is better",
+  "universal_floor": "legal process, CSAM statutory duties, operational metadata apply at every score above 0.0",
+  "scores": [
+    {
+      "score": 4.0,
+      "name": "Open intake",
+      "definition": "Trains on content by default, or retention undefined/indefinite"
+    },
+    {
+      "score": 3.0,
+      "name": "No-training",
+      "definition": "No training, but retention unbounded or unspecified"
+    },
+    {
+      "score": 2.0,
+      "name": "Bounded retention",
+      "definition": "Content retained a defined window (<=90d) for abuse monitoring, possibly human-reviewed, then deleted"
+    },
+    {
+      "score": 1.0,
+      "name": "Contractual ZDR",
+      "definition": "Paper ZDR: no content retention by agreement, with typed carve-outs in force"
+    },
+    {
+      "score": 0.5,
+      "name": "Architectural ZDR",
+      "definition": "Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing"
+    },
+    {
+      "score": 0.0,
+      "name": "Sovereign — truly zero",
+      "definition": "No external party ever receives plaintext. The badge tier — earned via architectural verification, never purchased"
+    }
+  ],
+  "exception_flags": {
+    "s": "safety-flag retention beyond base window",
+    "f": "stateful-feature carve-outs (files, batch, threads, caching, grounding)",
+    "h": "human review possible",
+    "r": "revocable — provider reserves unilateral downgrade",
+    "x": "subprocessor exposure"
+  },
+  "evidence_grades": {
+    "V": "cryptographically verified (TEE attestation, transparency logs)",
+    "A": "contractual (DPA/agreement-backed)",
+    "B": "published documentation",
+    "C": "marketing or support-article claims"
+  },
+  "endpoints": [
+    {
+      "id": "openai-api-default",
+      "provider": "OpenAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "first-party API, default",
+      "score": 2.0,
+      "flags": [
+        "f",
+        "h"
+      ],
+      "evidence": "B",
+      "default_posture": "abuse logs incl. content <=30d; Responses API stores state 30d (store defaults true); no training",
+      "zdr_path": "sales-gated approval; tiers: Modified Abuse Monitoring, ZDR",
+      "carve_outs": "stateful endpoints retained until deleted; assistants objects indefinitely",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ]
+    },
+    {
+      "id": "openai-api-zdr",
+      "provider": "OpenAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "first-party API, ZDR approved",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "f",
+        "r"
+      ],
+      "evidence": "A",
+      "default_posture": "no content retention; store forced false",
+      "zdr_path": null,
+      "carve_outs": "CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/your-data",
+        "https://openai.com/index/offering-zero-data-retention-for-frontier-models/"
+      ]
+    },
+    {
+      "id": "anthropic-api-default",
+      "provider": "Anthropic",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "first-party API, default",
+      "score": 2.0,
+      "flags": [
+        "s"
+      ],
+      "evidence": "B",
+      "default_posture": "30d auto-delete; no training without permission",
+      "zdr_path": "contractual, via sales, per-organization",
+      "carve_outs": "flagged content <=2y; classifier scores <=7y",
+      "sources": [
+        "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+      ]
+    },
+    {
+      "id": "anthropic-api-zdr-noncovered",
+      "provider": "Anthropic",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "ZDR org, non-covered models",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "f",
+        "r"
+      ],
+      "evidence": "A",
+      "default_posture": "no content retention",
+      "zdr_path": null,
+      "carve_outs": "safety carve-outs survive ZDR; stateful features step outside ZDR and are NOT blocked; classifier results retained",
+      "sources": [
+        "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to"
+      ]
+    },
+    {
+      "id": "anthropic-covered-models",
+      "provider": "Anthropic",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Fable 5 / Mythos 5, all platforms",
+      "score": 2.0,
+      "flags": [
+        "s",
+        "h"
+      ],
+      "evidence": "A",
+      "default_posture": "mandatory 30d retention incl. ZDR orgs; on Bedrock, sharing with Anthropic required",
+      "zdr_path": "none (customer-held-storage variant reportedly planned)",
+      "carve_outs": "flagged-content human-review path; defining example of flag r",
+      "sources": [
+        "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models"
+      ]
+    },
+    {
+      "id": "gemini-api-paid",
+      "provider": "Google",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Gemini Developer API, paid tier",
+      "score": 2.0,
+      "flags": [
+        "f",
+        "h"
+      ],
+      "evidence": "B",
+      "default_posture": "abuse logs 55d, storable in any country; no product-improvement use",
+      "zdr_path": "per-project ZDR approval (logs sanitized before write)",
+      "carve_outs": "search grounding stores 30d non-disablable; Interactions API store defaults true; Live API caches 24h",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/zdr",
+        "https://ai.google.dev/gemini-api/docs/logs-policy"
+      ]
+    },
+    {
+      "id": "vertex-geap",
+      "provider": "Google",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Vertex / Gemini Enterprise Agent Platform",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "f",
+        "r"
+      ],
+      "evidence": "B",
+      "default_posture": "flag-triggered abuse logging only, <=90d, in-region; 24h caching on by default",
+      "zdr_path": "cache disable per project + abuse-monitoring exception form",
+      "carve_outs": "Advanced AI Safety Addendum: ZDR 'may not be possible' on some advanced models; grounding logs 3d non-disablable",
+      "sources": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention"
+      ]
+    },
+    {
+      "id": "azure-openai-foundry",
+      "provider": "Microsoft",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Azure OpenAI / Foundry, modified abuse monitoring",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "f",
+        "h",
+        "r"
+      ],
+      "evidence": "B",
+      "default_posture": "no OpenAI access; abuse monitoring w/ flagged-sample human review (automated LLM review default); store duration removed from canonical page",
+      "zdr_path": "Limited Access form, account-managed customers; verify via ContentLogging:false",
+      "carve_outs": "automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy"
+      ]
+    },
+    {
+      "id": "bedrock-none-mode",
+      "provider": "AWS",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Bedrock, data_retention_mode:none, non-covered models",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "A",
+      "default_posture": "zero operator access; nothing durably written; providers can't see traffic",
+      "zdr_path": "first-class API, SCP-enforceable; retention-requiring models rejected with error",
+      "carve_outs": "OpenAI frontier models: flagged traffic <=30d; covered Anthropic models require provider_data_share",
+      "sources": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+      ]
+    },
+    {
+      "id": "mistral-zdr",
+      "provider": "Mistral",
+      "origin": {
+        "iso": "FR",
+        "name": "France"
+      },
+      "scope": "ZDR approved",
+      "score": 1.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "default_posture": "default 30d rolling abuse logs; EU storage",
+      "zdr_path": "application: paid plans, stated justification, discretionary approval",
+      "carve_outs": "stateless endpoints only; agents/batch/files excluded; Labs models train regardless",
+      "sources": [
+        "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+      ]
+    },
+    {
+      "id": "xai-zdr",
+      "provider": "xAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "ZDR toggled",
+      "score": 0.5,
+      "flags": [
+        "r"
+      ],
+      "evidence": "B",
+      "default_posture": "default 30d encrypted storage; ZDR self-serve, confirmed via x-zero-data-retention header",
+      "zdr_path": null,
+      "carve_outs": "disables stateful features wholesale; audit event logs continue",
+      "sources": [
+        "https://docs.x.ai/developers/faq/security"
+      ]
+    },
+    {
+      "id": "groq-zdr",
+      "provider": "Groq",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "ZDR toggled",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "B",
+      "default_posture": "possible <=30d reliability/abuse logs; toggle disables even those",
+      "zdr_path": "self-serve console toggle, all customers",
+      "carve_outs": "customer assumes abuse-compliance responsibility; US-region storage for anything retained",
+      "sources": [
+        "https://console.groq.com/docs/your-data"
+      ]
+    },
+    {
+      "id": "together-default",
+      "provider": "Together AI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "serverless default",
+      "score": 0.5,
+      "flags": [
+        "x"
+      ],
+      "evidence": "C",
+      "default_posture": "no storage by default ('supports ZDR'); training/storage opt-in",
+      "zdr_path": "default posture; contractual promise requires enterprise agreement",
+      "carve_outs": "passthrough models forward to upstream policies; no serverless region selection",
+      "sources": [
+        "https://docs.together.ai/docs/privacy-and-security"
+      ]
+    },
+    {
+      "id": "fireworks-open-models",
+      "provider": "Fireworks AI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "open models",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "default_posture": "ZDR by default, volatile memory only",
+      "zdr_path": null,
+      "carve_outs": "Responses API defaults store=true -> 30d; proprietary Fireworks models may log",
+      "sources": [
+        "https://docs.fireworks.ai/guides/security_compliance/data_handling"
+      ]
+    },
+    {
+      "id": "cerebras",
+      "provider": "Cerebras",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "inference API",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "C",
+      "default_posture": "claims no retention of prompts/outputs; support-article grade, no formal program",
+      "zdr_path": null,
+      "carve_outs": "absence of a documented safety exception is itself a red flag under the framework",
+      "sources": [
+        "https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data"
+      ]
+    },
+    {
+      "id": "meta-model-api",
+      "provider": "Meta",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Meta Model API",
+      "score": 3.0,
+      "flags": [],
+      "evidence": "C",
+      "default_posture": "no-training and encryption claims in launch material; no published retention schedule",
+      "zdr_path": "none found",
+      "sources": [
+        "https://developer.meta.com/ai/"
+      ]
+    },
+    {
+      "id": "deepseek-api-firstparty",
+      "provider": "DeepSeek",
+      "origin": {
+        "iso": "CN",
+        "name": "China"
+      },
+      "scope": "first-party API",
+      "score": 4.0,
+      "flags": [],
+      "evidence": "B",
+      "default_posture": "trains on inputs by default (email opt-out); retention up to life of account; PRC storage; group sharing",
+      "zdr_path": "none",
+      "carve_outs": "US hosts serving DeepSeek weights are different endpoints with different scores",
+      "sources": [
+        "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+      ]
+    }
+  ]
+}

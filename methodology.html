@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zdr.dev — methodology</title>
+  <meta name="description" content="Independent scores for AI data-retention claims. 17 endpoints. Lower is better.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="essay">
+  <div class="wrap">
+    <header class="site-nav">
+      <a class="wm-lockup" href="index.html">
+        <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="#141412" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="#141412" stroke-width="3"/></svg>
+        <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+      </a>
+      <nav class="links">
+          <a href="index.html">registry</a>
+          <a href="scale.html">scale</a>
+          <a href="methodology.html" aria-current="page">methodology</a>
+          <a href="changelog.html">changelog</a>
+          <a href="proxy.html">proxy</a>
+      </nav>
+    </header>
+    <h1 class="site-h1">Methodology</h1>
+    <p class="site-sub">An opinion on published documentation. Not a penetration test. Not a proof of absence.</p>
+    <div class="prose">
+      <p>We score published promises. We cite the sentence. We do not invent scores.</p>
+      <h2>Four promises ZDR conflates</h2>
+      <p>The market uses “zero data retention” for four different promises:</p>
+      <ol>
+        <li>No-training</li>
+        <li>No-retention</li>
+        <li>No-logging</li>
+        <li>No-human-review</li>
+      </ol>
+      <p>A vendor can keep three and still fail the fourth. The score records residual third-party retention of content, not the marketing label.</p>
+      <h2>What this is</h2>
+      <p>An opinion on published documentation — API references, DPAs, trust-center pages, and the sentences linked on each dossier. Last-verified is a clerk mark, not a continuous scan.</p>
+      <p>Under provider custody, PRC-origin models are ordered last because third-party retention cannot be independently verified. Under customer custody, order is the score.</p>
+      <h2>What this is not</h2>
+      <p>We cannot prove absence from outside. A 0.0 requires architectural verification that no external party receives plaintext. No seed endpoint holds that score.</p>
+      <h2>Corrections</h2>
+      <p>Material error: 48 hours from a sourced correction against the cited sentence.</p>
+      <p class="notation-line">Notation: <code>ZDR 1.0 (s,f,r) · A</code> — score, flags, evidence grade, in that order. Lower is better.</p>
+    </div>
+    <footer class="foot">
+      <div class="foot-plain">
+        <p>SecurityPal incubation</p>
+        <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-08-24</p>
+        <p class="dim"><a href="registry.json">registry.json</a> · <a href="identity.html">identity</a></p>
+      </div>
+      <div class="hallmark">
+        <span class="big">ZDR 0.0 · —</span><br>
+        <span class="dim">──────────────────</span><br>
+        not issued<br>
+        <span class="dim">no 0.0 in the seed</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
