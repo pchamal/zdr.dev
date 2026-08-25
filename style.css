@@ -289,6 +289,15 @@ a.chip-link {
   font-size: 10px;
 }
 
+.regtable th .score-hint {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--ink-40);
+  margin-left: 0.35em;
+}
+
+
 .regtable td {
   padding: 10px 12px 10px 0;
   border-bottom: 1px solid var(--hairline);

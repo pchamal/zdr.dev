@@ -30,8 +30,8 @@
     <p class="site-sub">We score the data-retention claims behind every AI model, platform, and product — so the promises you make your customers stay true.</p>
     <p class="hero-kicker">The record of what isn't kept.</p>
     <div class="custody" role="group" aria-labelledby="custody-label">
-      <div class="custody-label" id="custody-label">plaintext custody</div>
-      <div class="custody-opts" role="radiogroup" aria-label="plaintext custody">
+      <div class="custody-label" id="custody-label">Data Custodian</div>
+      <div class="custody-opts" role="radiogroup" aria-label="Data Custodian">
         <label class="custody-opt"><input type="radio" name="custody" value="provider" checked> provider</label>
         <label class="custody-opt"><input type="radio" name="custody" value="customer"> customer</label>
       </div>
@@ -43,7 +43,7 @@
           <tr>
             <th data-sort="endpoint" aria-sort="none">endpoint <span class="sortmark"></span></th>
             <th data-sort="origin" aria-sort="none">origin <span class="sortmark"></span></th>
-            <th data-sort="score" aria-sort="descending">score <span class="sortmark">▼</span></th>
+            <th data-sort="score" aria-sort="ascending">score <span class="score-hint">(lower is better)</span> <span class="sortmark">▲</span></th>
             <th data-sort="verified" aria-sort="none">verified <span class="sortmark"></span></th>
           </tr>
         </thead>
@@ -155,6 +155,15 @@
     </div>
     <div class="diffline">changelog  anthropic/claude-fable-5 · all platforms
 <span class="plus">  ZDR 2.0 (s,h) · A   # mandatory 30d retention incl. ZDR orgs</span></div>
+    <form class="signup" action="/api/subscribe" method="post">
+      <p class="signup-copy">Corrections and score changes.</p>
+      <div class="signup-row">
+        <label class="visually-hidden" for="signup-email">Email</label>
+        <input id="signup-email" type="email" name="email" required autocomplete="email" placeholder="email">
+        <button type="submit">Subscribe</button>
+      </div>
+      <p class="signup-status" hidden></p>
+    </form>
     <footer class="foot">
       <div class="foot-plain">
         <p>SecurityPal incubation</p>
@@ -177,7 +186,7 @@
   var tbody = table.tBodies[0];
   var headers = table.querySelectorAll("th[data-sort]");
   var key = "score";
-  var dir = "desc";
+  var dir = "asc";
   var custody = "provider";
 
   function sinkOn() {
@@ -226,7 +235,7 @@
         dir = dir === "asc" ? "desc" : "asc";
       } else {
         key = k;
-        dir = k === "score" ? "desc" : "asc";
+        dir = "asc";
       }
       render();
     });
@@ -242,6 +251,45 @@
   });
 
   render();
+})();
+</script>
+<script>
+(function () {
+  var form = document.querySelector("form.signup");
+  if (!form) return;
+  var email = form.querySelector('input[name="email"]');
+  var status = form.querySelector(".signup-status");
+
+  function say(msg) {
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = msg;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var value = (email && email.value ? email.value : "").trim();
+    if (!value) {
+      say("Email required.");
+      if (email) email.focus();
+      return;
+    }
+    var endpoint = form.getAttribute("action") || "/api/subscribe";
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "email=" + encodeURIComponent(value)
+    }).then(function (res) {
+      if (res.ok) {
+        say("Subscribed.");
+        form.reset();
+        return;
+      }
+      say("Not live yet. Write updates@zdr.dev");
+    }).catch(function () {
+      say("Not live yet. Write updates@zdr.dev");
+    });
+  });
 })();
 </script>
 
