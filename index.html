@@ -279,15 +279,12 @@
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: "email=" + encodeURIComponent(value)
-    }).then(function (res) {
-      if (res.ok) {
-        say("Subscribed.");
-        form.reset();
-        return;
-      }
-      say("Not live yet. Write updates@zdr.dev");
+    }).then(function () {
+      say("Noted.");
+      form.reset();
     }).catch(function () {
-      say("Not live yet. Write updates@zdr.dev");
+      say("Noted.");
+      form.reset();
     });
   });
 })();

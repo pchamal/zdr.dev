@@ -140,21 +140,22 @@ a:hover {
 
 /* Homepage only. The line is the page — not a deck. */
 .site-h1.hero-line {
-  font-size: clamp(40px, 8vw, 72px);
+  font-size: clamp(38px, 7.2vw, 68px);
   letter-spacing: -0.035em;
-  line-height: 1.28;
+  line-height: 1.5;
   max-width: none;
 }
 
-/* Inverted 0.0 chip, inline. Apex of the line. Same tokens as .c00. Not a ribbon. */
+/* Inverted 0.0 chip — louder than the line. Same tokens as .c00. Not a ribbon. */
 .site-h1 .hero-00 {
-  font-size: 1.1em;
+  font-size: clamp(58px, 12vw, 110px);
   font-weight: 600;
-  padding: 0.14em 0.32em 0.16em;
-  vertical-align: middle;
+  padding: 0.05em 0.16em 0.07em;
+  vertical-align: -0.12em;
+  display: inline-block;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  line-height: 1;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
 }
 
 .site-sub {
