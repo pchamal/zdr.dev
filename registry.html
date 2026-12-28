@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provider Registry: Zero Data Retention (ZDR) Endpoint Reviews | zdr.dev</title>
+  <meta name="description" content="Searchable zero data retention (ZDR) registry for AI endpoints. Compare published terms, exceptions, evidence grades, and source-review dates.">
+  <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="canonical" href="https://zdr.dev/registry">
+  <meta property="og:title" content="Provider Registry: Zero Data Retention (ZDR) Endpoint Reviews | zdr.dev">
+  <meta property="og:description" content="Searchable zero data retention (ZDR) registry for AI endpoints. Compare published terms, exceptions, evidence grades, and source-review dates.">
+  <meta property="og:url" content="https://zdr.dev/registry">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="zdr.dev">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Provider Registry: Zero Data Retention (ZDR) Endpoint Reviews | zdr.dev">
+  <meta name="twitter:description" content="Searchable zero data retention (ZDR) registry for AI endpoints. Compare published terms, exceptions, evidence grades, and source-review dates.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Provider Registry","url":"https://zdr.dev/registry","description":"Searchable zero data retention (ZDR) registry for AI endpoints. Compare published terms, exceptions, evidence grades, and source-review dates.","isPartOf":{"@type":"WebSite","name":"zdr.dev","url":"https://zdr.dev/"}}}</script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="wm-lockup" href="index.html">
+          <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="currentColor" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <div class="nav-panel" id="site-menu">
+          <nav class="links" aria-label="Primary">
+            <a href="rankings.html">Rankings</a>
+          <a href="registry.html" aria-current="page">Provider registry</a>
+          <a href="why.html">ZDR explained</a>
+          <a href="consulting.html">Consulting</a>
+          <a href="methodology.html">Methodology</a>
+          </nav>
+          <div class="nav-cta">
+            <a class="nav-expert" href="contact.html">Speak to a ZDR expert</a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span></button>
+      </div>
+    </header>
+  <div class="wrap" id="main">
+    <header class="rankings-head">
+      <p class="hero-context">Searchable endpoint register</p>
+      <h1 class="site-h1" id="registry-h1">Provider registry</h1>
+      <p class="site-sub">Find the service you use. Check what its published terms cover, the exceptions, and the evidence behind our assessment. For the viral scoreboard view, see <a href="rankings.html">ZDR Rankings</a>.</p>
+      <p class="rankings-meta mono">Last verified 2026-12-27 · 36 services</p>
+    </header>
+
+    <section class="registry" id="registry" aria-labelledby="registry-h2">
+      <h2 id="registry-h2" class="visually-hidden">Registry table</h2>
+      <div class="registry-toolbar">
+        <div class="search-field">
+          <label for="registry-search">Search providers and services</label>
+          <div class="search-controls">
+            <input id="registry-search" type="search" name="q" placeholder="Provider, service, or endpoint" autocomplete="off" enterkeyhint="search">
+            <button type="button" id="registry-clear" class="btn-clear" hidden>Clear</button>
+          </div>
+        </div>
+        <div class="custody" role="group" aria-labelledby="custody-label">
+          <div class="custody-label" id="custody-label">Data custodian</div>
+          <div class="custody-opts" role="radiogroup" aria-label="Data custodian">
+            <label class="custody-opt"><input type="radio" name="custody" value="provider" checked> provider</label>
+            <label class="custody-opt"><input type="radio" name="custody" value="customer"> customer</label>
+          </div>
+          <p class="caption">Who holds the plaintext. Under provider custody, PRC-origin models sort last.</p>
+        </div>
+        <p class="registry-count" id="registry-count" aria-live="polite">36 services</p>
+      </div>
+      <p class="registry-help">Need help applying a provider&rsquo;s terms to your deployment? <a href="contact.html">Speak to a ZDR expert</a>.</p>
+      <div class="regtablewrap" data-view="desktop">
+        <table class="regtable">
+          <thead>
+            <tr>
+              <th data-sort="endpoint" aria-sort="none">Provider and service <span class="sortmark"></span></th>
+              <th>Retention conditions</th>
+              <th data-sort="score" aria-sort="ascending">ZDR score <span class="sortmark">▲</span></th>
+              <th>Evidence</th>
+              <th data-sort="verified" aria-sort="none">Sources reviewed <span class="sortmark"></span></th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr data-id="bedrock-none-mode" data-score="0.5" data-origin="US" data-endpoint="aws/bedrock · mode:none" data-verified="2026-12-27" data-sink-cn="0" data-search="AWS Bedrock, data_retention_mode:none, non-covered models bedrock-none-mode aws/bedrock · mode:none Zero operator access; nothing durably written; providers can&#x27;t see traffic. Mode none: Amazon Bedrock doesn&#x27;t write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn&#x27;t share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime.">
+            <td class="col-service">
+              <a class="service-link" href="e/bedrock-none-mode.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/aws.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">AWS</span></span><span class="svc-scope">Bedrock, data_retention_mode:none, non-covered models</span></a>
+              <span class="svc-id mono">aws/bedrock · mode:none</span>
+            </td>
+            <td class="col-retention">Zero operator access; nothing durably written; providers can&#x27;t see traffic. Mode none: Amazon Bedrock doesn&#x27;t write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn&#x27;t share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Contractual agreement reviewed</span><span class="ev-grade mono">A</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="cerebras" data-score="0.5" data-origin="US" data-endpoint="cerebras/api · inference" data-verified="2026-11-02" data-sink-cn="0" data-search="Cerebras inference API cerebras cerebras/api · inference Claims no retention of prompts/outputs; support-article grade, no formal program. Absence of a documented safety exception is itself a red flag under the framework.">
+            <td class="col-service">
+              <a class="service-link" href="e/cerebras.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cerebras.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cerebras</span></span><span class="svc-scope">inference API</span></a>
+              <span class="svc-id mono">cerebras/api · inference</span>
+            </td>
+            <td class="col-retention">Claims no retention of prompts/outputs; support-article grade, no formal program. Absence of a documented safety exception is itself a red flag under the framework.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Marketing or support claims</span><span class="ev-grade mono">C</span></td>
+            <td class="col-sources mono">2026-11-02</td>
+          </tr>
+          <tr data-id="fireworks-open-models" data-score="0.5" data-origin="US" data-endpoint="fireworks/api · open models" data-verified="2026-12-27" data-sink-cn="0" data-search="Fireworks AI open models fireworks-open-models fireworks/api · open models ZDR by default, volatile memory only. ZDR does not apply to Batch API, which requires dataset storage, or to Responses API when store=true (the default; up to 30d); proprietary Fireworks models may log. Fireworks may send a request to two servers at once for shadow testing or canary releases; both meet the same ZDR requirements. Intermediate processing results may remain in volatile memory only for up to 5 minutes when infrastructure failures require retries.">
+            <td class="col-service">
+              <a class="service-link" href="e/fireworks-open-models.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/fireworks.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Fireworks AI</span></span><span class="svc-scope">open models</span></a>
+              <span class="svc-id mono">fireworks/api · open models</span>
+            </td>
+            <td class="col-retention">ZDR by default, volatile memory only. ZDR does not apply to Batch API, which requires dataset storage, or to Responses API when store=true (the default; up to 30d); proprietary Fireworks models may log. Fireworks may send a request to two servers at once for shadow testing or canary releases; both meet the same ZDR requirements. Intermediate processing results may remain in volatile memory only for up to 5 minutes when infrastructure failures require retries.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="groq-zdr" data-score="0.5" data-origin="US" data-endpoint="groq/api · zdr toggled" data-verified="2026-11-02" data-sink-cn="0" data-search="Groq ZDR toggled groq-zdr groq/api · zdr toggled Possible &lt;=30d reliability/abuse logs; toggle disables even those. Customer assumes abuse-compliance responsibility; US-region storage for anything retained.">
+            <td class="col-service">
+              <a class="service-link" href="e/groq-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/groq.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Groq</span></span><span class="svc-scope">ZDR toggled</span></a>
+              <span class="svc-id mono">groq/api · zdr toggled</span>
+            </td>
+            <td class="col-retention">Possible &lt;=30d reliability/abuse logs; toggle disables even those. Customer assumes abuse-compliance responsibility; US-region storage for anything retained.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-11-02</td>
+          </tr>
+          <tr data-id="nodecode-cyber-v1" data-score="0.5" data-origin="NL" data-endpoint="nodecode/api · cyber v1" data-verified="2026-12-27" data-sink-cn="0" data-search="Nodecode Cyber v1 nodecode-cyber-v1 nodecode/api · cyber v1 Self-attested memory-only ZDR by default on paid Cyber v1 requests: no prompt or output logging, and the KV prefix cache lives in volatile memory only, with a per-organization cache salt and 30-minute idle expiry. Billing and usage metadata (timestamp, key, model, token counts, duration, cost) is kept until the account is closed; free keys also log a TLS handshake fingerprint. Operator: Foresight Labs (Netherlands, KVK 97182214). No DPA and no independent audit or attestation is published; scored from the vendor&#x27;s own pages (evidence C). Prompt caching is a stateful feature (flag f). Nodecode&#x27;s privacy policy says the models run on servers it owns or rents in the EU. Its EU LLM API page says paid accounts run on GPU servers it operates in the EU, and also says &#x27;we can keep your account on EU servers&#x27;. Several other pages removed earlier statements that requests are processed in Europe. The privacy policy mentions transfers outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Website and account data include first-visit referral information and a 30-day attribution cookie. With a bring-your-own-key (BYOK) setup, prompts go straight to the customer&#x27;s own provider under that provider&#x27;s policy. Serves abliterated DeepSeek V4.1 Flash weights (third-party open weights). Listed on the vendor&#x27;s submission; not an endorsement.">
+            <td class="col-service">
+              <a class="service-link" href="e/nodecode-cyber-v1.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nodecode.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Nodecode</span></span><span class="svc-scope">Cyber v1</span></a>
+              <span class="svc-id mono">nodecode/api · cyber v1</span>
+            </td>
+            <td class="col-retention">Self-attested memory-only ZDR by default on paid Cyber v1 requests: no prompt or output logging, and the KV prefix cache lives in volatile memory only, with a per-organization cache salt and 30-minute idle expiry. Billing and usage metadata (timestamp, key, model, token counts, duration, cost) is kept until the account is closed; free keys also log a TLS handshake fingerprint. Operator: Foresight Labs (Netherlands, KVK 97182214). No DPA and no independent audit or attestation is published; scored from the vendor&#x27;s own pages (evidence C). Prompt caching is a stateful feature (flag f). Nodecode&#x27;s privacy policy says the models run on servers it owns or rents in the EU. Its EU LLM API page says paid accounts run on GPU servers it operates in the EU, and also says &#x27;we can keep your account on EU servers&#x27;. Several other pages removed earlier statements that requests are processed in Europe. The privacy policy mentions transfers outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Website and account data include first-visit referral information and a 30-day attribution cookie. With a bring-your-own-key (BYOK) setup, prompts go straight to the customer&#x27;s own provider under that provider&#x27;s policy. Serves abliterated DeepSeek V4.1 Flash weights (third-party open weights). Listed on the vendor&#x27;s submission; not an endorsement.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Marketing or support claims</span><span class="ev-grade mono">C</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="openrouter-zdr-only" data-score="0.5" data-origin="US" data-endpoint="openrouter/api · zdr only" data-verified="2026-12-27" data-sink-cn="0" data-search="OpenRouter hop, zdr enforced, account set to ZDR only (enterprise default) openrouter-zdr-only openrouter/api · zdr only With ZDR only, &#x27;Safety Retention endpoints are excluded, so some models may be unavailable.&#x27; ZDR here means &#x27;no routine storage of prompts or responses after processing, apart from the CSAM exception described on this page.&#x27; Still third-party plaintext. CSAM screening in flight with retention of flagged content (universal floor); Vertex via BYOK counts as ZDR only on the customer&#x27;s own declaration (&#x27;Declare ZDR on your BYOK key&#x27;), not verified by OpenRouter; plugins and web search keep their own policies; upstream ZDR is claimed, not verified here.">
+            <td class="col-service">
+              <a class="service-link" href="e/openrouter-zdr-only.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openrouter.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenRouter</span></span><span class="svc-scope">hop, zdr enforced, account set to ZDR only (enterprise default)</span></a>
+              <span class="svc-id mono">openrouter/api · zdr only</span>
+            </td>
+            <td class="col-retention">With ZDR only, &#x27;Safety Retention endpoints are excluded, so some models may be unavailable.&#x27; ZDR here means &#x27;no routine storage of prompts or responses after processing, apart from the CSAM exception described on this page.&#x27; Still third-party plaintext. CSAM screening in flight with retention of flagged content (universal floor); Vertex via BYOK counts as ZDR only on the customer&#x27;s own declaration (&#x27;Declare ZDR on your BYOK key&#x27;), not verified by OpenRouter; plugins and web search keep their own policies; upstream ZDR is claimed, not verified here.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a><span class="flag-note">f,x</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="perplexity-api" data-score="0.5" data-origin="US" data-endpoint="perplexity/api · chat completions" data-verified="2026-12-27" data-sink-cn="0" data-search="Perplexity Chat Completions / Sonar API perplexity-api perplexity/api · chat completions Published ZDR for the Chat Completions API: no prompt or response retain, no training, billing metadata only. Covers the API only, not the consumer search product. Compute hosted on AWS in North America. Perplexity states that ZDR is not the default: it is available only to eligible customers through an account-level configuration under a written agreement. The Embeddings API is a separate feature and applies ZDR by default; it is outside this row.">
+            <td class="col-service">
+              <a class="service-link" href="e/perplexity-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/perplexity.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Perplexity</span></span><span class="svc-scope">Chat Completions / Sonar API</span></a>
+              <span class="svc-id mono">perplexity/api · chat completions</span>
+            </td>
+            <td class="col-retention">Published ZDR for the Chat Completions API: no prompt or response retain, no training, billing metadata only. Covers the API only, not the consumer search product. Compute hosted on AWS in North America. Perplexity states that ZDR is not the default: it is available only to eligible customers through an account-level configuration under a written agreement. The Embeddings API is a separate feature and applies ZDR by default; it is outside this row.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="xai-zdr" data-score="0.5" data-origin="US" data-endpoint="xai/api · zdr toggled" data-verified="2026-12-27" data-sink-cn="0" data-search="xAI ZDR toggled xai-zdr xai/api · zdr toggled Default 30d encrypted storage; ZDR self-serve, confirmed via x-zero-data-retention header. Disables stateful features wholesale; audit event logs continue. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.">
+            <td class="col-service">
+              <a class="service-link" href="e/xai-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/xai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">xAI</span></span><span class="svc-scope">ZDR toggled</span></a>
+              <span class="svc-id mono">xai/api · zdr toggled</span>
+            </td>
+            <td class="col-retention">Default 30d encrypted storage; ZDR self-serve, confirmed via x-zero-data-retention header. Disables stateful features wholesale; audit event logs continue. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a><span class="flag-note">r</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="anthropic-api-zdr-noncovered" data-score="1.0" data-origin="US" data-endpoint="anthropic/api · zdr org, non-covered" data-verified="2026-11-02" data-sink-cn="0" data-search="Anthropic ZDR org, non-covered models anthropic-api-zdr-noncovered anthropic/api · zdr org, non-covered No content retention. Safety carve-outs survive ZDR; stateful features step outside ZDR and are NOT blocked; classifier results retained.">
+            <td class="col-service">
+              <a class="service-link" href="e/anthropic-api-zdr-noncovered.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Anthropic</span></span><span class="svc-scope">ZDR org, non-covered models</span></a>
+              <span class="svc-id mono">anthropic/api · zdr org, non-covered</span>
+            </td>
+            <td class="col-retention">No content retention. Safety carve-outs survive ZDR; stateful features step outside ZDR and are NOT blocked; classifier results retained.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">s,f,r</span></td>
+            <td class="col-evidence"><span class="ev-plain">Contractual agreement reviewed</span><span class="ev-grade mono">A</span></td>
+            <td class="col-sources mono">2026-11-02</td>
+          </tr>
+          <tr data-id="cloudflare-workers-ai" data-score="1.0" data-origin="US" data-endpoint="cloudflare/workers-ai" data-verified="2026-12-27" data-sink-cn="0" data-search="Cloudflare Workers AI API cloudflare-workers-ai cloudflare/workers-ai Published zero data retention for standard inference: inputs and outputs are not retained after they are no longer needed to process the request, subject to limited safety, security and legal exceptions. No training on Customer Content. Operational metadata (ids, timestamps, sizes, token counts) retained, excluding content. Storage you direct or that a selected stateful feature needs is outside the commitment: R2, KV, Durable Objects, Vectorize, AI Gateway logging or caching, application logs, async or batch, file or adapter uploads. AI Gateway routes to third parties retain under their own terms.">
+            <td class="col-service">
+              <a class="service-link" href="e/cloudflare-workers-ai.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cloudflare</span></span><span class="svc-scope">Workers AI API</span></a>
+              <span class="svc-id mono">cloudflare/workers-ai</span>
+            </td>
+            <td class="col-retention">Published zero data retention for standard inference: inputs and outputs are not retained after they are no longer needed to process the request, subject to limited safety, security and legal exceptions. No training on Customer Content. Operational metadata (ids, timestamps, sizes, token counts) retained, excluding content. Storage you direct or that a selected stateful feature needs is outside the commitment: R2, KV, Durable Objects, Vectorize, AI Gateway logging or caching, application logs, async or batch, file or adapter uploads. AI Gateway routes to third parties retain under their own terms.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="cohere-zdr" data-score="1.0" data-origin="CA" data-endpoint="cohere/api · zdr" data-verified="2026-08-25" data-sink-cn="0" data-search="Cohere SaaS API, ZDR approved cohere-zdr cohere/api · zdr Approved enterprise ZDR: Cohere does not log prompts or generations. Usage metadata still collected. Abuse monitoring is weaker. Not self-serve. Usage data still received. Private and partner deployments are a different isolation path.">
+            <td class="col-service">
+              <a class="service-link" href="e/cohere-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cohere.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cohere</span></span><span class="svc-scope">SaaS API, ZDR approved</span></a>
+              <span class="svc-id mono">cohere/api · zdr</span>
+            </td>
+            <td class="col-retention">Approved enterprise ZDR: Cohere does not log prompts or generations. Usage metadata still collected. Abuse monitoring is weaker. Not self-serve. Usage data still received. Private and partner deployments are a different isolation path.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">s,r</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="vertex-geap" data-score="1.0" data-origin="US" data-endpoint="google/vertex · geap" data-verified="2026-12-27" data-sink-cn="0" data-search="Google Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs vertex-geap google/vertex · geap Flag-triggered abuse logging only, &lt;=90d, in-region; 24h caching on by default. This 1.0 grade does not cover the following models. OpenAI flagship models (GPT Astra, Sol, Terra, Luna): ZDR is disabled by default; by default Google Cloud logs prompts, file inputs, and responses for up to 30 days in Google-owned storage in the us multi-region. Google-managed Claude Opus 5.6, Claude Fable, Claude Mythos, and any Claude model with Anthropic&#x27;s Cyber Verification Program (CVP) enabled: prompts and responses logged by default for up to 30 days. Other Google-managed Claude Opus models, Sonnet, and Haiku without CVP are not subject to that 30-day logging. Anthropic-managed endpoints are governed directly by Anthropic. Google frontier models (Gemini Helium, Gemini Helium for cyber, Gemini Neon, Gemini Neon for cyber, Gemini Carbon, Gemini Carbon for cyber, Gemini Argon Cyber Permissive): prompt and response logs stored in the customer&#x27;s environment for up to 30 days, not used for training. Some model providers offer ZDR for specific Advanced AI models, subject to provider approval. Model providers don&#x27;t have access to customer prompts and responses unless the customer affirmatively chooses to share them. Optional anonymized safety_identifier labels let Google attribute abuse to end users. Grounding logs 3d non-disablable.">
+            <td class="col-service">
+              <a class="service-link" href="e/vertex-geap.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/google.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Google</span></span><span class="svc-scope">Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs</span></a>
+              <span class="svc-id mono">google/vertex · geap</span>
+            </td>
+            <td class="col-retention">Flag-triggered abuse logging only, &lt;=90d, in-region; 24h caching on by default. This 1.0 grade does not cover the following models. OpenAI flagship models (GPT Astra, Sol, Terra, Luna): ZDR is disabled by default; by default Google Cloud logs prompts, file inputs, and responses for up to 30 days in Google-owned storage in the us multi-region. Google-managed Claude Opus 5.6, Claude Fable, Claude Mythos, and any Claude model with Anthropic&#x27;s Cyber Verification Program (CVP) enabled: prompts and responses logged by default for up to 30 days. Other Google-managed Claude Opus models, Sonnet, and Haiku without CVP are not subject to that 30-day logging. Anthropic-managed endpoints are governed directly by Anthropic. Google frontier models (Gemini Helium, Gemini Helium for cyber, Gemini Neon, Gemini Neon for cyber, Gemini Carbon, Gemini Carbon for cyber, Gemini Argon Cyber Permissive): prompt and response logs stored in the customer&#x27;s environment for up to 30 days, not used for training. Some model providers offer ZDR for specific Advanced AI models, subject to provider approval. Model providers don&#x27;t have access to customer prompts and responses unless the customer affirmatively chooses to share them. Optional anonymized safety_identifier labels let Google attribute abuse to end users. Grounding logs 3d non-disablable.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">s,f,r</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="azure-openai-foundry" data-score="1.0" data-origin="US" data-endpoint="microsoft/azure-openai · foundry" data-verified="2026-12-27" data-sink-cn="0" data-search="Microsoft Azure OpenAI / Foundry, modified abuse monitoring (models made available before 2027-01-15 for existing approvals) azure-openai-foundry microsoft/azure-openai · foundry No OpenAI access; abuse monitoring w/ flagged-sample human review (automated LLM review default); store duration removed from canonical page. Automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models. Modified Abuse Monitoring continues for models made available before 2027-01-15 for customers with an existing approval. For models first made available on or after 2027-01-15, Modified Abuse Monitoring will no longer be available, including for customers with an existing approval; those models will be subject to Microsoft&#x27;s updated approach to data retention, access, and safety monitoring, which is not yet defined. Direct Responses API calls that persist history use service-managed storage (Azure Cosmos DB or Azure Blob Storage), encrypted at rest with the resource&#x27;s customer-managed key when configured or Microsoft-managed keys otherwise; bring-your-own-data storage is not supported for this state.">
+            <td class="col-service">
+              <a class="service-link" href="e/azure-openai-foundry.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/microsoft.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Microsoft</span></span><span class="svc-scope">Azure OpenAI / Foundry, modified abuse monitoring (models made available before 2027-01-15 for existing approvals)</span></a>
+              <span class="svc-id mono">microsoft/azure-openai · foundry</span>
+            </td>
+            <td class="col-retention">No OpenAI access; abuse monitoring w/ flagged-sample human review (automated LLM review default); store duration removed from canonical page. Automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models. Modified Abuse Monitoring continues for models made available before 2027-01-15 for customers with an existing approval. For models first made available on or after 2027-01-15, Modified Abuse Monitoring will no longer be available, including for customers with an existing approval; those models will be subject to Microsoft&#x27;s updated approach to data retention, access, and safety monitoring, which is not yet defined. Direct Responses API calls that persist history use service-managed storage (Azure Cosmos DB or Azure Blob Storage), encrypted at rest with the resource&#x27;s customer-managed key when configured or Microsoft-managed keys otherwise; bring-your-own-data storage is not supported for this state.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">s,f,h,r</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="mistral-zdr" data-score="1.0" data-origin="FR" data-endpoint="mistral/api · zdr approved" data-verified="2026-12-27" data-sink-cn="0" data-search="Mistral ZDR approved mistral-zdr mistral/api · zdr approved Default 30d rolling abuse logs; EU storage. Stateless endpoints only; Agents, Batch processing files, Conversations, Libraries, /v1/files, Vibe Work, Chat and traces sent to Studio Observability are excluded; Labs and Public Preview models excluded from ZDR. Workflows and Managed Agents send traces to Studio Observability by default (Workflows off with OTEL_ENABLED=false; Managed Agents off with AGENTS_SDK_STUDIO_TRACING_ENABLED=0); SDKs and Vibe Work are opt-in; spans redacted client-side by default; an Org Admin can disable Observability org-wide. Supported stateless ZDR endpoints include /v1/responses and /v1/responses/input_tokens.">
+            <td class="col-service">
+              <a class="service-link" href="e/mistral-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/mistral.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Mistral</span></span><span class="svc-scope">ZDR approved</span></a>
+              <span class="svc-id mono">mistral/api · zdr approved</span>
+            </td>
+            <td class="col-retention">Default 30d rolling abuse logs; EU storage. Stateless endpoints only; Agents, Batch processing files, Conversations, Libraries, /v1/files, Vibe Work, Chat and traces sent to Studio Observability are excluded; Labs and Public Preview models excluded from ZDR. Workflows and Managed Agents send traces to Studio Observability by default (Workflows off with OTEL_ENABLED=false; Managed Agents off with AGENTS_SDK_STUDIO_TRACING_ENABLED=0); SDKs and Vibe Work are opt-in; spans redacted client-side by default; an Org Admin can disable Observability org-wide. Supported stateless ZDR endpoints include /v1/responses and /v1/responses/input_tokens.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="openai-api-zdr" data-score="1.0" data-origin="US" data-endpoint="openai/api · zdr org" data-verified="2026-12-27" data-sink-cn="0" data-search="OpenAI first-party API, ZDR approved openai-api-zdr openai/api · zdr org No content retention; store forced false. CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked. Background mode: ZDR projects can use 2h and 8h completion windows; store is treated as false, but OpenAI temporarily stores application state, and the cited page does not state how long. Hosted video processing deletes its temporary copy after each read under ZDR; original Files API uploads remain until deleted or expired. Audio output application state is stored for up to 24 hours on Chat Completions; the page does not say explicitly whether this applies under ZDR. Image ZDR: gpt-image-2.6-sunburst and gpt-image-2.6-flare support generation and editing; gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, and gpt-image-2 are listed for generation. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.">
+            <td class="col-service">
+              <a class="service-link" href="e/openai-api-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenAI</span></span><span class="svc-scope">first-party API, ZDR approved</span></a>
+              <span class="svc-id mono">openai/api · zdr org</span>
+            </td>
+            <td class="col-retention">No content retention; store forced false. CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked. Background mode: ZDR projects can use 2h and 8h completion windows; store is treated as false, but OpenAI temporarily stores application state, and the cited page does not state how long. Hosted video processing deletes its temporary copy after each read under ZDR; original Files API uploads remain until deleted or expired. Audio output application state is stored for up to 24 hours on Chat Completions; the page does not say explicitly whether this applies under ZDR. Image ZDR: gpt-image-2.6-sunburst and gpt-image-2.6-flare support generation and editing; gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, and gpt-image-2 are listed for generation. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">s,f,r</span></td>
+            <td class="col-evidence"><span class="ev-plain">Contractual agreement reviewed</span><span class="ev-grade mono">A</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="together-zdr" data-score="1.0" data-origin="US" data-endpoint="together/api · zdr on" data-verified="2026-12-27" data-sink-cn="0" data-search="Together AI serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations) together-zdr together/api · zdr on With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn&#x27;t write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.">
+            <td class="col-service">
+              <a class="service-link" href="e/together-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/together.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Together AI</span></span><span class="svc-scope">serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)</span></a>
+              <span class="svc-id mono">together/api · zdr on</span>
+            </td>
+            <td class="col-retention">With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn&#x27;t write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="anthropic-api-default" data-score="2.0" data-origin="US" data-endpoint="anthropic/api · default" data-verified="2026-11-02" data-sink-cn="0" data-search="Anthropic first-party API, default anthropic-api-default anthropic/api · default 30d auto-delete; no training without permission. Flagged content &lt;=2y; classifier scores &lt;=7y.">
+            <td class="col-service">
+              <a class="service-link" href="e/anthropic-api-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Anthropic</span></span><span class="svc-scope">first-party API, default</span></a>
+              <span class="svc-id mono">anthropic/api · default</span>
+            </td>
+            <td class="col-retention">30d auto-delete; no training without permission. Flagged content &lt;=2y; classifier scores &lt;=7y.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a><span class="flag-note">s</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-11-02</td>
+          </tr>
+          <tr data-id="anthropic-covered-models" data-score="2.0" data-origin="US" data-endpoint="anthropic/claude-covered · all platforms" data-verified="2026-12-27" data-sink-cn="0" data-search="Anthropic Fable 5 / 5.1 / 5.2, Mythos 5 / 5.1 / 5.2, and Claude Opus 5.6, all platforms anthropic-covered-models anthropic/claude-covered · all platforms 30d retention by default, including legacy ZDR orgs, unless a listed exception applies; on Bedrock, AWS states it doesn&#x27;t share content with model providers under any mode. Flagged-content human-review path; defining example of flag r. The 30-day policy described by Anthropic applies to legacy ZDR and does not describe EFS handling. On Amazon Bedrock, if data retention is already on, Claude Opus 5.6 prompts and responses are retained unless the Opus 5.6 ZDR exception applies; if retention is off and the account or project isn&#x27;t confirmed for ZDR, Opus 5.6 requests return an error until retention (Bedrock) or data sharing (Google Cloud) is turned on, after which prompts and responses are retained for at least 30 days.">
+            <td class="col-service">
+              <a class="service-link" href="e/anthropic-covered-models.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Anthropic</span></span><span class="svc-scope">Fable 5 / 5.1 / 5.2, Mythos 5 / 5.1 / 5.2, and Claude Opus 5.6, all platforms</span></a>
+              <span class="svc-id mono">anthropic/claude-covered · all platforms</span>
+            </td>
+            <td class="col-retention">30d retention by default, including legacy ZDR orgs, unless a listed exception applies; on Bedrock, AWS states it doesn&#x27;t share content with model providers under any mode. Flagged-content human-review path; defining example of flag r. The 30-day policy described by Anthropic applies to legacy ZDR and does not describe EFS handling. On Amazon Bedrock, if data retention is already on, Claude Opus 5.6 prompts and responses are retained unless the Opus 5.6 ZDR exception applies; if retention is off and the account or project isn&#x27;t confirmed for ZDR, Opus 5.6 requests return an error until retention (Bedrock) or data sharing (Google Cloud) is turned on, after which prompts and responses are retained for at least 30 days.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a><span class="flag-note">s,h</span></td>
+            <td class="col-evidence"><span class="ev-plain">Contractual agreement reviewed</span><span class="ev-grade mono">A</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="gemini-api-paid" data-score="2.0" data-origin="US" data-endpoint="google/gemini-api · paid tier" data-verified="2026-12-27" data-sink-cn="0" data-search="Google Gemini Developer API, paid tier gemini-api-paid google/gemini-api · paid tier Abuse logs for a limited period (55d per logs policy); no product-improvement use on paid tier. Developer-owned API logs are on by default for Interactions API calls and for Generate Content calls in projects created on or after 2026-10-26; stored by Google, private to the project, default max 55d (7, 14, 28 or 55d selectable); shared datasets may be used for training. Search grounding stores 30d non-disablable; Interactions API store defaults true; Live API caches 24h. Gemini 4 implicit caching may store evicted prompt prefixes at rest on SSD for up to 12 hours, encrypted with Google default encryption, project-scoped, and not used for training on Paid Services; projects with an approved ZDR exception stay on RAM-only caching. Starting 2027-01-12, Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours to apply cache discounts; Google says the hash can&#x27;t recover prompt content, and the page does not say whether ZDR-exception projects are exempt. Managed Agents do not support ZDR: store=false is rejected, and default tools and logging retain data. Opt-in, invite-only Contributor Tier (currently Gemini Carbon and Gemini Neon) applies Unpaid Services terms and uses data to improve Google products and machine learning; other models stay under Paid Services terms, and it can be turned off in AI Studio. Google says not to use Contributor Tier for API clients available to end users in the EEA, Switzerland, or the UK. Project owners or users with the required Cloud Logging IAM permissions can toggle logging.">
+            <td class="col-service">
+              <a class="service-link" href="e/gemini-api-paid.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/google.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Google</span></span><span class="svc-scope">Gemini Developer API, paid tier</span></a>
+              <span class="svc-id mono">google/gemini-api · paid tier</span>
+            </td>
+            <td class="col-retention">Abuse logs for a limited period (55d per logs policy); no product-improvement use on paid tier. Developer-owned API logs are on by default for Interactions API calls and for Generate Content calls in projects created on or after 2026-10-26; stored by Google, private to the project, default max 55d (7, 14, 28 or 55d selectable); shared datasets may be used for training. Search grounding stores 30d non-disablable; Interactions API store defaults true; Live API caches 24h. Gemini 4 implicit caching may store evicted prompt prefixes at rest on SSD for up to 12 hours, encrypted with Google default encryption, project-scoped, and not used for training on Paid Services; projects with an approved ZDR exception stay on RAM-only caching. Starting 2027-01-12, Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours to apply cache discounts; Google says the hash can&#x27;t recover prompt content, and the page does not say whether ZDR-exception projects are exempt. Managed Agents do not support ZDR: store=false is rejected, and default tools and logging retain data. Opt-in, invite-only Contributor Tier (currently Gemini Carbon and Gemini Neon) applies Unpaid Services terms and uses data to improve Google products and machine learning; other models stay under Paid Services terms, and it can be turned off in AI Studio. Google says not to use Contributor Tier for API clients available to end users in the EEA, Switzerland, or the UK. Project owners or users with the required Cloud Logging IAM permissions can toggle logging.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a><span class="flag-note">f,h</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="groq-default" data-score="2.0" data-origin="US" data-endpoint="groq/api · default" data-verified="2026-08-25" data-sink-cn="0" data-search="Groq first-party API, default groq-default groq/api · default Possible &lt;=30d reliability and abuse logs unless the ZDR toggle is on. US-region storage for anything retained.">
+            <td class="col-service">
+              <a class="service-link" href="e/groq-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/groq.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Groq</span></span><span class="svc-scope">first-party API, default</span></a>
+              <span class="svc-id mono">groq/api · default</span>
+            </td>
+            <td class="col-retention">Possible &lt;=30d reliability and abuse logs unless the ZDR toggle is on. US-region storage for anything retained.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="mistral-default" data-score="2.0" data-origin="FR" data-endpoint="mistral/api · default" data-verified="2026-12-27" data-sink-cn="0" data-search="Mistral first-party API, default mistral-default mistral/api · default 30d rolling abuse logs; EU storage; no training on API traffic in the published ZDR docs. Agents, batch, and files sit outside the ZDR path; Labs models train regardless. Labs and Public Preview models are excluded from ZDR.">
+            <td class="col-service">
+              <a class="service-link" href="e/mistral-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/mistral.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Mistral</span></span><span class="svc-scope">first-party API, default</span></a>
+              <span class="svc-id mono">mistral/api · default</span>
+            </td>
+            <td class="col-retention">30d rolling abuse logs; EU storage; no training on API traffic in the published ZDR docs. Agents, batch, and files sit outside the ZDR path; Labs models train regardless. Labs and Public Preview models are excluded from ZDR.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="openai-api-default" data-score="2.0" data-origin="US" data-endpoint="openai/api · default" data-verified="2026-12-27" data-sink-cn="0" data-search="OpenAI first-party API, default openai-api-default openai/api · default Abuse logs incl. content &lt;=30d; Responses API stores state 30d (store defaults true); no training. Stateful endpoints retained until deleted; assistants objects indefinitely. Chat Completions: audio output is stored as application state for up to 24 hours (audio ID reusable for 1 hour). If store is omitted on Chat Completions, saving follows the project&#x27;s API call logging setting (off for new organizations); this does not change abuse monitoring retention. Hosted video processing uses a temporary copy of the uploaded video; the Files API keeps the original until deleted or expired. Background mode with the default completion window stores response data to disk for roughly 10 minutes. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.">
+            <td class="col-service">
+              <a class="service-link" href="e/openai-api-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenAI</span></span><span class="svc-scope">first-party API, default</span></a>
+              <span class="svc-id mono">openai/api · default</span>
+            </td>
+            <td class="col-retention">Abuse logs incl. content &lt;=30d; Responses API stores state 30d (store defaults true); no training. Stateful endpoints retained until deleted; assistants objects indefinitely. Chat Completions: audio output is stored as application state for up to 24 hours (audio ID reusable for 1 hour). If store is omitted on Chat Completions, saving follows the project&#x27;s API call logging setting (off for new organizations); this does not change abuse monitoring retention. Hosted video processing uses a temporary copy of the uploaded video; the Files API keeps the original until deleted or expired. Background mode with the default completion window stores response data to disk for roughly 10 minutes. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a><span class="flag-note">f,h</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="replicate-api" data-score="2.0" data-origin="US" data-endpoint="replicate/api · predictions" data-verified="2026-08-25" data-sink-cn="0" data-search="Replicate Predictions API, not the web UI replicate-api replicate/api · predictions API prediction inputs, outputs, files, and logs are automatically removed after one hour by default. Web-interface predictions are kept indefinitely. Fine-tunes are a different store.">
+            <td class="col-service">
+              <a class="service-link" href="e/replicate-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/replicate.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Replicate</span></span><span class="svc-scope">Predictions API, not the web UI</span></a>
+              <span class="svc-id mono">replicate/api · predictions</span>
+            </td>
+            <td class="col-retention">API prediction inputs, outputs, files, and logs are automatically removed after one hour by default. Web-interface predictions are kept indefinitely. Fine-tunes are a different store.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="xai-default" data-score="2.0" data-origin="US" data-endpoint="xai/api · default" data-verified="2026-12-27" data-sink-cn="0" data-search="xAI first-party API, default xai-default xai/api · default 30d encrypted storage of content unless the ZDR toggle is on. Audit event logs continue under both postures. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.">
+            <td class="col-service">
+              <a class="service-link" href="e/xai-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/xai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">xAI</span></span><span class="svc-scope">first-party API, default</span></a>
+              <span class="svc-id mono">xai/api · default</span>
+            </td>
+            <td class="col-retention">30d encrypted storage of content unless the ZDR toggle is on. Audit event logs continue under both postures. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="huggingface-inference-router" data-score="3.0" data-origin="US" data-endpoint="huggingface/inference · router" data-verified="2026-08-25" data-sink-cn="0" data-search="Hugging Face Inference Providers hop huggingface-inference-router huggingface/inference · router Hugging Face does not store request bodies or responses when routing and does not store user data for training. Default routing still forwards plaintext to upstream providers. Debug logs up to 30 days without user data. Dedicated Inference Endpoints are a different product. Score is the hop, not each partner.">
+            <td class="col-service">
+              <a class="service-link" href="e/huggingface-inference-router.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/huggingface.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Hugging Face</span></span><span class="svc-scope">Inference Providers hop</span></a>
+              <span class="svc-id mono">huggingface/inference · router</span>
+            </td>
+            <td class="col-retention">Hugging Face does not store request bodies or responses when routing and does not store user data for training. Default routing still forwards plaintext to upstream providers. Debug logs up to 30 days without user data. Dedicated Inference Endpoints are a different product. Score is the hop, not each partner.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a><span class="flag-note">x</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="meta-model-api" data-score="3.0" data-origin="US" data-endpoint="meta/model-api" data-verified="2026-11-02" data-sink-cn="0" data-search="Meta Meta Model API meta-model-api meta/model-api No-training and encryption claims in launch material; no published retention schedule.">
+            <td class="col-service">
+              <a class="service-link" href="e/meta-model-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/meta.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Meta</span></span><span class="svc-scope">Meta Model API</span></a>
+              <span class="svc-id mono">meta/model-api</span>
+            </td>
+            <td class="col-retention">No-training and encryption claims in launch material; no published retention schedule.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Marketing or support claims</span><span class="ev-grade mono">C</span></td>
+            <td class="col-sources mono">2026-11-02</td>
+          </tr>
+          <tr data-id="openrouter-default" data-score="3.0" data-origin="US" data-endpoint="openrouter/api · default" data-verified="2026-12-27" data-sink-cn="0" data-search="OpenRouter hop, default routing openrouter-default openrouter/api · default OpenRouter itself does not store prompts unless you opt in or content is flagged as potential CSAM (screened in flight on all traffic). Default routing can land on providers that retain or train. If a provider policy is unclear, OpenRouter assumes retain-and-train. Plugins and tools are outside ZDR enforcement; anonymous prompt categorization is sampled; CSAM-flagged content may be retained for human review and shared for legal duties such as NCMEC reports.">
+            <td class="col-service">
+              <a class="service-link" href="e/openrouter-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openrouter.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenRouter</span></span><span class="svc-scope">hop, default routing</span></a>
+              <span class="svc-id mono">openrouter/api · default</span>
+            </td>
+            <td class="col-retention">OpenRouter itself does not store prompts unless you opt in or content is flagged as potential CSAM (screened in flight on all traffic). Default routing can land on providers that retain or train. If a provider policy is unclear, OpenRouter assumes retain-and-train. Plugins and tools are outside ZDR enforcement; anonymous prompt categorization is sampled; CSAM-flagged content may be retained for human review and shared for legal duties such as NCMEC reports.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a><span class="flag-note">x</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="openrouter-zdr" data-score="3.0" data-origin="US" data-endpoint="openrouter/api · zdr, self-serve default" data-verified="2026-12-27" data-sink-cn="0" data-search="OpenRouter hop, zdr enforced, self-serve default (Safety Retention allowed) openrouter-zdr openrouter/api · zdr, self-serve default Zdr:true follows the account setting. Self-serve accounts that have not chosen allow Safety Retention, so ZDR-enforced requests can route to Safety Retention endpoints where &#x27;OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.&#x27; No training. No retention window is published for non-Google Safety Retention endpoints; Google&#x27;s is up to 90 days for classifier-flagged prompts. Safety Retention endpoints (Google and all other models) admitted by default on self-serve; CSAM screening in flight on all traffic with retention of flagged content and legal-duty sharing (NCMEC); plugins and web search keep their own policies; implicit prompt cache not treated as retention; upstream ZDR is claimed, not verified here.">
+            <td class="col-service">
+              <a class="service-link" href="e/openrouter-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openrouter.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenRouter</span></span><span class="svc-scope">hop, zdr enforced, self-serve default (Safety Retention allowed)</span></a>
+              <span class="svc-id mono">openrouter/api · zdr, self-serve default</span>
+            </td>
+            <td class="col-retention">Zdr:true follows the account setting. Self-serve accounts that have not chosen allow Safety Retention, so ZDR-enforced requests can route to Safety Retention endpoints where &#x27;OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.&#x27; No training. No retention window is published for non-Google Safety Retention endpoints; Google&#x27;s is up to 90 days for classifier-flagged prompts. Safety Retention endpoints (Google and all other models) admitted by default on self-serve; CSAM screening in flight on all traffic with retention of flagged content and legal-duty sharing (NCMEC); plugins and web search keep their own policies; implicit prompt cache not treated as retention; upstream ZDR is claimed, not verified here.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a><span class="flag-note">s,f,x</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="together-default" data-score="3.0" data-origin="US" data-endpoint="together/api · prompt storage on" data-verified="2026-12-27" data-sink-cn="0" data-search="Together AI serverless, organizations with prompt storage on together-default together/api · prompt storage on When an organization admin turns on prompt storage, Together stores prompts and model responses and may use them for product improvements; no published retention window; training is a separate opt-in, off by default. New organizations start with ZDR on (see together-zdr). Passthrough models can be turned on only while prompt storage is on. Passthrough providers receive prompts and model responses and handle them under their own data policies. ZDR does not erase data stored before the toggle; deletion of account data takes up to 30 days and is unavailable while the organization has an outstanding balance. Together&#x27;s privacy policy is the authoritative legal statement of these practices.">
+            <td class="col-service">
+              <a class="service-link" href="e/together-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/together.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Together AI</span></span><span class="svc-scope">serverless, organizations with prompt storage on</span></a>
+              <span class="svc-id mono">together/api · prompt storage on</span>
+            </td>
+            <td class="col-retention">When an organization admin turns on prompt storage, Together stores prompts and model responses and may use them for product improvements; no published retention window; training is a separate opt-in, off by default. New organizations start with ZDR on (see together-zdr). Passthrough models can be turned on only while prompt storage is on. Passthrough providers receive prompts and model responses and handle them under their own data policies. ZDR does not erase data stored before the toggle; deletion of account data takes up to 30 days and is unavailable while the organization has an outstanding balance. Together&#x27;s privacy policy is the authoritative legal statement of these practices.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a><span class="flag-note">x</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="cohere-saas-default" data-score="4.0" data-origin="CA" data-endpoint="cohere/api · default" data-verified="2026-08-25" data-sink-cn="0" data-search="Cohere SaaS Platform API, default cohere-saas-default cohere/api · default SaaS logs prompts and generations for 30 days. Training use is an opt-out dashboard toggle, so prompts train unless turned off. Enterprise Data Commitments do not apply to trial keys. Flagged misuse may be retained and reviewed. Private deployments receive no prompts.">
+            <td class="col-service">
+              <a class="service-link" href="e/cohere-saas-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cohere.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cohere</span></span><span class="svc-scope">SaaS Platform API, default</span></a>
+              <span class="svc-id mono">cohere/api · default</span>
+            </td>
+            <td class="col-retention">SaaS logs prompts and generations for 30 days. Training use is an opt-out dashboard toggle, so prompts train unless turned off. Enterprise Data Commitments do not apply to trial keys. Flagged misuse may be retained and reviewed. Private deployments receive no prompts.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c40">ZDR 4.0</span></a><span class="flag-note">s,h,r,x</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="nvidia-api-catalog" data-score="4.0" data-origin="US" data-endpoint="nvidia/api-catalog · trial" data-verified="2026-08-25" data-sink-cn="0" data-search="NVIDIA API Catalog / hosted NIM trial nvidia-api-catalog nvidia/api-catalog · trial Trial ToS: User Content and Generated Content are collected to improve NVIDIA products and services, including AI models. Self-hosted NIM is a different endpoint. Fine-tune uploads may be stored 30 days. Abuse and fraud logging uses subprocessors.">
+            <td class="col-service">
+              <a class="service-link" href="e/nvidia-api-catalog.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nvidia.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">NVIDIA</span></span><span class="svc-scope">API Catalog / hosted NIM trial</span></a>
+              <span class="svc-id mono">nvidia/api-catalog · trial</span>
+            </td>
+            <td class="col-retention">Trial ToS: User Content and Generated Content are collected to improve NVIDIA products and services, including AI models. Self-hosted NIM is a different endpoint. Fine-tune uploads may be stored 30 days. Abuse and fraud logging uses subprocessors.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c40">ZDR 4.0</span></a><span class="flag-note">s,x</span></td>
+            <td class="col-evidence"><span class="ev-plain">Contractual agreement reviewed</span><span class="ev-grade mono">A</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="alibaba-qwen-model-studio" data-score="3.0" data-origin="CN" data-endpoint="alibaba/qwen · model studio" data-verified="2026-08-25" data-sink-cn="1" data-search="Alibaba Qwen / Model Studio API alibaba-qwen-model-studio alibaba/qwen · model studio Privacy notice: will never use your data for model training. FAQ: Model Studio stores data generated from model and application calls. No published deletion window for standard chat traffic. Responses / batch / task APIs store state (batch results 30d; async tasks 24h); region-selectable storage including Beijing.">
+            <td class="col-service">
+              <a class="service-link" href="e/alibaba-qwen-model-studio.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/alibaba.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Alibaba</span></span><span class="svc-scope">Qwen / Model Studio API</span></a>
+              <span class="svc-id mono">alibaba/qwen · model studio</span>
+            </td>
+            <td class="col-retention">Privacy notice: will never use your data for model training. FAQ: Model Studio stores data generated from model and application calls. No published deletion window for standard chat traffic. Responses / batch / task APIs store state (batch results 30d; async tasks 24h); region-selectable storage including Beijing.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="z-ai-api" data-score="3.0" data-origin="CN" data-endpoint="z.ai/api · international" data-verified="2026-12-27" data-sink-cn="1" data-search="Z.AI international Model API (api.z.ai), not mainland BigModel z-ai-api z.ai/api · international API DPA: Business User Data in API inputs and outputs is retained as necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or policy violations, comply with law or legal process, or address feedback or troubleshooting requests. No retention window is stated. No training on this data except as necessary to prevent abuse, maintain safety and security, improve safety mechanisms, or address feedback or troubleshooting requests. Consumer chat is a different posture. End User Content may also be used as necessary to operate, maintain, and improve the Services. Abuse and legal uses remain. Mainland bigmodel.cn is not this row. Processing stated generally as Singapore.">
+            <td class="col-service">
+              <a class="service-link" href="e/z-ai-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/z-ai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Z.AI</span></span><span class="svc-scope">international Model API (api.z.ai), not mainland BigModel</span></a>
+              <span class="svc-id mono">z.ai/api · international</span>
+            </td>
+            <td class="col-retention">API DPA: Business User Data in API inputs and outputs is retained as necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or policy violations, comply with law or legal process, or address feedback or troubleshooting requests. No retention window is stated. No training on this data except as necessary to prevent abuse, maintain safety and security, improve safety mechanisms, or address feedback or troubleshooting requests. Consumer chat is a different posture. End User Content may also be used as necessary to operate, maintain, and improve the Services. Abuse and legal uses remain. Mainland bigmodel.cn is not this row. Processing stated generally as Singapore.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a><span class="flag-note">s</span></td>
+            <td class="col-evidence"><span class="ev-plain">Contractual agreement reviewed</span><span class="ev-grade mono">A</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="deepseek-api-firstparty" data-score="4.0" data-origin="CN" data-endpoint="deepseek/api · first-party" data-verified="2026-12-09" data-sink-cn="1" data-search="DeepSeek first-party API deepseek-api-firstparty deepseek/api · first-party API policy (DeepSeek Open Platform Privacy Policy, zh-CN, effective 2026-11-11): inputs and outputs submitted through the API may be used to train and improve models by default, after encryption processing and de-identification, unless there is a separate written agreement; no API opt-out is described. Retention is purpose-based (the shortest time necessary), with network logs kept at least 6 months. A disk context cache is on by default and is usually cleared within a few hours to a few days. Storage is in the PRC; group affiliates may support storage, research and model training. US hosts serving DeepSeek weights are different endpoints with different scores. The general English privacy policy (en-US) is the consumer/app policy: it describes an email opt-out from training and retention for as long as an account exists, and does not set terms for API inputs and outputs (the English Open Platform terms link to it for developer account data). No English version of the Open Platform policy exists (the en-US URL returns 404), so the zh-CN text is the source. The Open Platform policy states its scope as processing within mainland China.">
+            <td class="col-service">
+              <a class="service-link" href="e/deepseek-api-firstparty.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/deepseek.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">DeepSeek</span></span><span class="svc-scope">first-party API</span></a>
+              <span class="svc-id mono">deepseek/api · first-party</span>
+            </td>
+            <td class="col-retention">API policy (DeepSeek Open Platform Privacy Policy, zh-CN, effective 2026-11-11): inputs and outputs submitted through the API may be used to train and improve models by default, after encryption processing and de-identification, unless there is a separate written agreement; no API opt-out is described. Retention is purpose-based (the shortest time necessary), with network logs kept at least 6 months. A disk context cache is on by default and is usually cleared within a few hours to a few days. Storage is in the PRC; group affiliates may support storage, research and model training. US hosts serving DeepSeek weights are different endpoints with different scores. The general English privacy policy (en-US) is the consumer/app policy: it describes an email opt-out from training and retention for as long as an account exists, and does not set terms for API inputs and outputs (the English Open Platform terms link to it for developer account data). No English version of the Open Platform policy exists (the en-US URL returns 404), so the zh-CN text is the source. The Open Platform policy states its scope as processing within mainland China.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c40">ZDR 4.0</span></a></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-09</td>
+          </tr>
+          <tr data-id="minimax-api" data-score="4.0" data-origin="CN" data-endpoint="minimax/api · first-party" data-verified="2026-08-25" data-sink-cn="1" data-search="MiniMax Open Platform first-party API minimax-api minimax/api · first-party Terms authorize use of input and generated content to develop and improve services. Privacy gives no fixed deletion window. A line about not using personal data to profile consumers is not a no-training promise. No published ZDR.">
+            <td class="col-service">
+              <a class="service-link" href="e/minimax-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/minimax.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">MiniMax</span></span><span class="svc-scope">Open Platform first-party API</span></a>
+              <span class="svc-id mono">minimax/api · first-party</span>
+            </td>
+            <td class="col-retention">Terms authorize use of input and generated content to develop and improve services. Privacy gives no fixed deletion window. A line about not using personal data to profile consumers is not a no-training promise. No published ZDR.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c40">ZDR 4.0</span></a><span class="flag-note">s</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr data-id="moonshot-kimi-api" data-score="4.0" data-origin="CN" data-endpoint="moonshot/kimi-api · first-party" data-verified="2026-12-27" data-sink-cn="1" data-search="Moonshot Kimi API, first-party moonshot-kimi-api moonshot/kimi-api · first-party Kimi privacy policy (updated 2026-11-25, operated by NOVASCENT PRIVATE LIMITED): user content, including prompts, is processed to provide and improve the services, including training and optimizing AI models. The policy applies to Kimi Open Platform to the extent Kimi processes personal information as a controller for limited purposes. Retention is purpose-based (only as long as necessary); no storage country is named. The privacy policy does not apply to processing on behalf of enterprise customers, including Kimi Business and Kimi Open Platform. The API help page previously said API inputs and outputs will not be used to train or improve Kimi models; as of the 2026-12-25 check that URL shows the help search page, so the earlier claim could not be rechecked. Files persist until deleted. Content safety review exists. Mainland moonshot.cn not scored separately.">
+            <td class="col-service">
+              <a class="service-link" href="e/moonshot-kimi-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/moonshot.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Moonshot</span></span><span class="svc-scope">Kimi API, first-party</span></a>
+              <span class="svc-id mono">moonshot/kimi-api · first-party</span>
+            </td>
+            <td class="col-retention">Kimi privacy policy (updated 2026-11-25, operated by NOVASCENT PRIVATE LIMITED): user content, including prompts, is processed to provide and improve the services, including training and optimizing AI models. The policy applies to Kimi Open Platform to the extent Kimi processes personal information as a controller for limited purposes. Retention is purpose-based (only as long as necessary); no storage country is named. The privacy policy does not apply to processing on behalf of enterprise customers, including Kimi Business and Kimi Open Platform. The API help page previously said API inputs and outputs will not be used to train or improve Kimi models; as of the 2026-12-25 check that URL shows the help search page, so the earlier claim could not be rechecked. Files persist until deleted. Content safety review exists. Mainland moonshot.cn not scored separately.</td>
+            <td class="col-score"><a class="chip-link" href="scale.html" title="ZDR scale definitions"><span class="chip c40">ZDR 4.0</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="reglist" data-view="mobile" aria-label="Provider registry">
+        <li class="regitem" data-id="bedrock-none-mode" data-search="AWS Bedrock, data_retention_mode:none, non-covered models bedrock-none-mode aws/bedrock · mode:none Zero operator access; nothing durably written; providers can&#x27;t see traffic. Mode none: Amazon Bedrock doesn&#x27;t write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn&#x27;t share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime." data-score="0.5" data-sink-cn="0" data-endpoint="aws/bedrock · mode:none">
+          <a class="service-link" href="e/bedrock-none-mode.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/aws.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">AWS</span></span><span class="svc-scope">Bedrock, data_retention_mode:none, non-covered models</span></a>
+          <p class="col-retention">Zero operator access; nothing durably written; providers can&#x27;t see traffic. Mode none: Amazon Bedrock doesn&#x27;t write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn&#x27;t share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Contractual agreement reviewed <span class="mono">(A)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="cerebras" data-search="Cerebras inference API cerebras cerebras/api · inference Claims no retention of prompts/outputs; support-article grade, no formal program. Absence of a documented safety exception is itself a red flag under the framework." data-score="0.5" data-sink-cn="0" data-endpoint="cerebras/api · inference">
+          <a class="service-link" href="e/cerebras.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cerebras.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cerebras</span></span><span class="svc-scope">inference API</span></a>
+          <p class="col-retention">Claims no retention of prompts/outputs; support-article grade, no formal program. Absence of a documented safety exception is itself a red flag under the framework.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Marketing or support claims <span class="mono">(C)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-11-02</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="fireworks-open-models" data-search="Fireworks AI open models fireworks-open-models fireworks/api · open models ZDR by default, volatile memory only. ZDR does not apply to Batch API, which requires dataset storage, or to Responses API when store=true (the default; up to 30d); proprietary Fireworks models may log. Fireworks may send a request to two servers at once for shadow testing or canary releases; both meet the same ZDR requirements. Intermediate processing results may remain in volatile memory only for up to 5 minutes when infrastructure failures require retries." data-score="0.5" data-sink-cn="0" data-endpoint="fireworks/api · open models">
+          <a class="service-link" href="e/fireworks-open-models.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/fireworks.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Fireworks AI</span></span><span class="svc-scope">open models</span></a>
+          <p class="col-retention">ZDR by default, volatile memory only. ZDR does not apply to Batch API, which requires dataset storage, or to Responses API when store=true (the default; up to 30d); proprietary Fireworks models may log. Fireworks may send a request to two servers at once for shadow testing or canary releases; both meet the same ZDR requirements. Intermediate processing results may remain in volatile memory only for up to 5 minutes when infrastructure failures require retries.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="groq-zdr" data-search="Groq ZDR toggled groq-zdr groq/api · zdr toggled Possible &lt;=30d reliability/abuse logs; toggle disables even those. Customer assumes abuse-compliance responsibility; US-region storage for anything retained." data-score="0.5" data-sink-cn="0" data-endpoint="groq/api · zdr toggled">
+          <a class="service-link" href="e/groq-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/groq.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Groq</span></span><span class="svc-scope">ZDR toggled</span></a>
+          <p class="col-retention">Possible &lt;=30d reliability/abuse logs; toggle disables even those. Customer assumes abuse-compliance responsibility; US-region storage for anything retained.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-11-02</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="nodecode-cyber-v1" data-search="Nodecode Cyber v1 nodecode-cyber-v1 nodecode/api · cyber v1 Self-attested memory-only ZDR by default on paid Cyber v1 requests: no prompt or output logging, and the KV prefix cache lives in volatile memory only, with a per-organization cache salt and 30-minute idle expiry. Billing and usage metadata (timestamp, key, model, token counts, duration, cost) is kept until the account is closed; free keys also log a TLS handshake fingerprint. Operator: Foresight Labs (Netherlands, KVK 97182214). No DPA and no independent audit or attestation is published; scored from the vendor&#x27;s own pages (evidence C). Prompt caching is a stateful feature (flag f). Nodecode&#x27;s privacy policy says the models run on servers it owns or rents in the EU. Its EU LLM API page says paid accounts run on GPU servers it operates in the EU, and also says &#x27;we can keep your account on EU servers&#x27;. Several other pages removed earlier statements that requests are processed in Europe. The privacy policy mentions transfers outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Website and account data include first-visit referral information and a 30-day attribution cookie. With a bring-your-own-key (BYOK) setup, prompts go straight to the customer&#x27;s own provider under that provider&#x27;s policy. Serves abliterated DeepSeek V4.1 Flash weights (third-party open weights). Listed on the vendor&#x27;s submission; not an endorsement." data-score="0.5" data-sink-cn="0" data-endpoint="nodecode/api · cyber v1">
+          <a class="service-link" href="e/nodecode-cyber-v1.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nodecode.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Nodecode</span></span><span class="svc-scope">Cyber v1</span></a>
+          <p class="col-retention">Self-attested memory-only ZDR by default on paid Cyber v1 requests: no prompt or output logging, and the KV prefix cache lives in volatile memory only, with a per-organization cache salt and 30-minute idle expiry. Billing and usage metadata (timestamp, key, model, token counts, duration, cost) is kept until the account is closed; free keys also log a TLS handshake fingerprint. Operator: Foresight Labs (Netherlands, KVK 97182214). No DPA and no independent audit or attestation is published; scored from the vendor&#x27;s own pages (evidence C). Prompt caching is a stateful feature (flag f). Nodecode&#x27;s privacy policy says the models run on servers it owns or rents in the EU. Its EU LLM API page says paid accounts run on GPU servers it operates in the EU, and also says &#x27;we can keep your account on EU servers&#x27;. Several other pages removed earlier statements that requests are processed in Europe. The privacy policy mentions transfers outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Website and account data include first-visit referral information and a 30-day attribution cookie. With a bring-your-own-key (BYOK) setup, prompts go straight to the customer&#x27;s own provider under that provider&#x27;s policy. Serves abliterated DeepSeek V4.1 Flash weights (third-party open weights). Listed on the vendor&#x27;s submission; not an endorsement.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Marketing or support claims <span class="mono">(C)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="openrouter-zdr-only" data-search="OpenRouter hop, zdr enforced, account set to ZDR only (enterprise default) openrouter-zdr-only openrouter/api · zdr only With ZDR only, &#x27;Safety Retention endpoints are excluded, so some models may be unavailable.&#x27; ZDR here means &#x27;no routine storage of prompts or responses after processing, apart from the CSAM exception described on this page.&#x27; Still third-party plaintext. CSAM screening in flight with retention of flagged content (universal floor); Vertex via BYOK counts as ZDR only on the customer&#x27;s own declaration (&#x27;Declare ZDR on your BYOK key&#x27;), not verified by OpenRouter; plugins and web search keep their own policies; upstream ZDR is claimed, not verified here." data-score="0.5" data-sink-cn="0" data-endpoint="openrouter/api · zdr only">
+          <a class="service-link" href="e/openrouter-zdr-only.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openrouter.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenRouter</span></span><span class="svc-scope">hop, zdr enforced, account set to ZDR only (enterprise default)</span></a>
+          <p class="col-retention">With ZDR only, &#x27;Safety Retention endpoints are excluded, so some models may be unavailable.&#x27; ZDR here means &#x27;no routine storage of prompts or responses after processing, apart from the CSAM exception described on this page.&#x27; Still third-party plaintext. CSAM screening in flight with retention of flagged content (universal floor); Vertex via BYOK counts as ZDR only on the customer&#x27;s own declaration (&#x27;Declare ZDR on your BYOK key&#x27;), not verified by OpenRouter; plugins and web search keep their own policies; upstream ZDR is claimed, not verified here.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="perplexity-api" data-search="Perplexity Chat Completions / Sonar API perplexity-api perplexity/api · chat completions Published ZDR for the Chat Completions API: no prompt or response retain, no training, billing metadata only. Covers the API only, not the consumer search product. Compute hosted on AWS in North America. Perplexity states that ZDR is not the default: it is available only to eligible customers through an account-level configuration under a written agreement. The Embeddings API is a separate feature and applies ZDR by default; it is outside this row." data-score="0.5" data-sink-cn="0" data-endpoint="perplexity/api · chat completions">
+          <a class="service-link" href="e/perplexity-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/perplexity.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Perplexity</span></span><span class="svc-scope">Chat Completions / Sonar API</span></a>
+          <p class="col-retention">Published ZDR for the Chat Completions API: no prompt or response retain, no training, billing metadata only. Covers the API only, not the consumer search product. Compute hosted on AWS in North America. Perplexity states that ZDR is not the default: it is available only to eligible customers through an account-level configuration under a written agreement. The Embeddings API is a separate feature and applies ZDR by default; it is outside this row.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="xai-zdr" data-search="xAI ZDR toggled xai-zdr xai/api · zdr toggled Default 30d encrypted storage; ZDR self-serve, confirmed via x-zero-data-retention header. Disables stateful features wholesale; audit event logs continue. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models." data-score="0.5" data-sink-cn="0" data-endpoint="xai/api · zdr toggled">
+          <a class="service-link" href="e/xai-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/xai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">xAI</span></span><span class="svc-scope">ZDR toggled</span></a>
+          <p class="col-retention">Default 30d encrypted storage; ZDR self-serve, confirmed via x-zero-data-retention header. Disables stateful features wholesale; audit event logs continue. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="anthropic-api-zdr-noncovered" data-search="Anthropic ZDR org, non-covered models anthropic-api-zdr-noncovered anthropic/api · zdr org, non-covered No content retention. Safety carve-outs survive ZDR; stateful features step outside ZDR and are NOT blocked; classifier results retained." data-score="1.0" data-sink-cn="0" data-endpoint="anthropic/api · zdr org, non-covered">
+          <a class="service-link" href="e/anthropic-api-zdr-noncovered.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Anthropic</span></span><span class="svc-scope">ZDR org, non-covered models</span></a>
+          <p class="col-retention">No content retention. Safety carve-outs survive ZDR; stateful features step outside ZDR and are NOT blocked; classifier results retained.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Contractual agreement reviewed <span class="mono">(A)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-11-02</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="cloudflare-workers-ai" data-search="Cloudflare Workers AI API cloudflare-workers-ai cloudflare/workers-ai Published zero data retention for standard inference: inputs and outputs are not retained after they are no longer needed to process the request, subject to limited safety, security and legal exceptions. No training on Customer Content. Operational metadata (ids, timestamps, sizes, token counts) retained, excluding content. Storage you direct or that a selected stateful feature needs is outside the commitment: R2, KV, Durable Objects, Vectorize, AI Gateway logging or caching, application logs, async or batch, file or adapter uploads. AI Gateway routes to third parties retain under their own terms." data-score="1.0" data-sink-cn="0" data-endpoint="cloudflare/workers-ai">
+          <a class="service-link" href="e/cloudflare-workers-ai.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cloudflare</span></span><span class="svc-scope">Workers AI API</span></a>
+          <p class="col-retention">Published zero data retention for standard inference: inputs and outputs are not retained after they are no longer needed to process the request, subject to limited safety, security and legal exceptions. No training on Customer Content. Operational metadata (ids, timestamps, sizes, token counts) retained, excluding content. Storage you direct or that a selected stateful feature needs is outside the commitment: R2, KV, Durable Objects, Vectorize, AI Gateway logging or caching, application logs, async or batch, file or adapter uploads. AI Gateway routes to third parties retain under their own terms.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="cohere-zdr" data-search="Cohere SaaS API, ZDR approved cohere-zdr cohere/api · zdr Approved enterprise ZDR: Cohere does not log prompts or generations. Usage metadata still collected. Abuse monitoring is weaker. Not self-serve. Usage data still received. Private and partner deployments are a different isolation path." data-score="1.0" data-sink-cn="0" data-endpoint="cohere/api · zdr">
+          <a class="service-link" href="e/cohere-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cohere.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cohere</span></span><span class="svc-scope">SaaS API, ZDR approved</span></a>
+          <p class="col-retention">Approved enterprise ZDR: Cohere does not log prompts or generations. Usage metadata still collected. Abuse monitoring is weaker. Not self-serve. Usage data still received. Private and partner deployments are a different isolation path.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="vertex-geap" data-search="Google Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs vertex-geap google/vertex · geap Flag-triggered abuse logging only, &lt;=90d, in-region; 24h caching on by default. This 1.0 grade does not cover the following models. OpenAI flagship models (GPT Astra, Sol, Terra, Luna): ZDR is disabled by default; by default Google Cloud logs prompts, file inputs, and responses for up to 30 days in Google-owned storage in the us multi-region. Google-managed Claude Opus 5.6, Claude Fable, Claude Mythos, and any Claude model with Anthropic&#x27;s Cyber Verification Program (CVP) enabled: prompts and responses logged by default for up to 30 days. Other Google-managed Claude Opus models, Sonnet, and Haiku without CVP are not subject to that 30-day logging. Anthropic-managed endpoints are governed directly by Anthropic. Google frontier models (Gemini Helium, Gemini Helium for cyber, Gemini Neon, Gemini Neon for cyber, Gemini Carbon, Gemini Carbon for cyber, Gemini Argon Cyber Permissive): prompt and response logs stored in the customer&#x27;s environment for up to 30 days, not used for training. Some model providers offer ZDR for specific Advanced AI models, subject to provider approval. Model providers don&#x27;t have access to customer prompts and responses unless the customer affirmatively chooses to share them. Optional anonymized safety_identifier labels let Google attribute abuse to end users. Grounding logs 3d non-disablable." data-score="1.0" data-sink-cn="0" data-endpoint="google/vertex · geap">
+          <a class="service-link" href="e/vertex-geap.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/google.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Google</span></span><span class="svc-scope">Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs</span></a>
+          <p class="col-retention">Flag-triggered abuse logging only, &lt;=90d, in-region; 24h caching on by default. This 1.0 grade does not cover the following models. OpenAI flagship models (GPT Astra, Sol, Terra, Luna): ZDR is disabled by default; by default Google Cloud logs prompts, file inputs, and responses for up to 30 days in Google-owned storage in the us multi-region. Google-managed Claude Opus 5.6, Claude Fable, Claude Mythos, and any Claude model with Anthropic&#x27;s Cyber Verification Program (CVP) enabled: prompts and responses logged by default for up to 30 days. Other Google-managed Claude Opus models, Sonnet, and Haiku without CVP are not subject to that 30-day logging. Anthropic-managed endpoints are governed directly by Anthropic. Google frontier models (Gemini Helium, Gemini Helium for cyber, Gemini Neon, Gemini Neon for cyber, Gemini Carbon, Gemini Carbon for cyber, Gemini Argon Cyber Permissive): prompt and response logs stored in the customer&#x27;s environment for up to 30 days, not used for training. Some model providers offer ZDR for specific Advanced AI models, subject to provider approval. Model providers don&#x27;t have access to customer prompts and responses unless the customer affirmatively chooses to share them. Optional anonymized safety_identifier labels let Google attribute abuse to end users. Grounding logs 3d non-disablable.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="azure-openai-foundry" data-search="Microsoft Azure OpenAI / Foundry, modified abuse monitoring (models made available before 2027-01-15 for existing approvals) azure-openai-foundry microsoft/azure-openai · foundry No OpenAI access; abuse monitoring w/ flagged-sample human review (automated LLM review default); store duration removed from canonical page. Automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models. Modified Abuse Monitoring continues for models made available before 2027-01-15 for customers with an existing approval. For models first made available on or after 2027-01-15, Modified Abuse Monitoring will no longer be available, including for customers with an existing approval; those models will be subject to Microsoft&#x27;s updated approach to data retention, access, and safety monitoring, which is not yet defined. Direct Responses API calls that persist history use service-managed storage (Azure Cosmos DB or Azure Blob Storage), encrypted at rest with the resource&#x27;s customer-managed key when configured or Microsoft-managed keys otherwise; bring-your-own-data storage is not supported for this state." data-score="1.0" data-sink-cn="0" data-endpoint="microsoft/azure-openai · foundry">
+          <a class="service-link" href="e/azure-openai-foundry.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/microsoft.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Microsoft</span></span><span class="svc-scope">Azure OpenAI / Foundry, modified abuse monitoring (models made available before 2027-01-15 for existing approvals)</span></a>
+          <p class="col-retention">No OpenAI access; abuse monitoring w/ flagged-sample human review (automated LLM review default); store duration removed from canonical page. Automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models. Modified Abuse Monitoring continues for models made available before 2027-01-15 for customers with an existing approval. For models first made available on or after 2027-01-15, Modified Abuse Monitoring will no longer be available, including for customers with an existing approval; those models will be subject to Microsoft&#x27;s updated approach to data retention, access, and safety monitoring, which is not yet defined. Direct Responses API calls that persist history use service-managed storage (Azure Cosmos DB or Azure Blob Storage), encrypted at rest with the resource&#x27;s customer-managed key when configured or Microsoft-managed keys otherwise; bring-your-own-data storage is not supported for this state.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="mistral-zdr" data-search="Mistral ZDR approved mistral-zdr mistral/api · zdr approved Default 30d rolling abuse logs; EU storage. Stateless endpoints only; Agents, Batch processing files, Conversations, Libraries, /v1/files, Vibe Work, Chat and traces sent to Studio Observability are excluded; Labs and Public Preview models excluded from ZDR. Workflows and Managed Agents send traces to Studio Observability by default (Workflows off with OTEL_ENABLED=false; Managed Agents off with AGENTS_SDK_STUDIO_TRACING_ENABLED=0); SDKs and Vibe Work are opt-in; spans redacted client-side by default; an Org Admin can disable Observability org-wide. Supported stateless ZDR endpoints include /v1/responses and /v1/responses/input_tokens." data-score="1.0" data-sink-cn="0" data-endpoint="mistral/api · zdr approved">
+          <a class="service-link" href="e/mistral-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/mistral.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Mistral</span></span><span class="svc-scope">ZDR approved</span></a>
+          <p class="col-retention">Default 30d rolling abuse logs; EU storage. Stateless endpoints only; Agents, Batch processing files, Conversations, Libraries, /v1/files, Vibe Work, Chat and traces sent to Studio Observability are excluded; Labs and Public Preview models excluded from ZDR. Workflows and Managed Agents send traces to Studio Observability by default (Workflows off with OTEL_ENABLED=false; Managed Agents off with AGENTS_SDK_STUDIO_TRACING_ENABLED=0); SDKs and Vibe Work are opt-in; spans redacted client-side by default; an Org Admin can disable Observability org-wide. Supported stateless ZDR endpoints include /v1/responses and /v1/responses/input_tokens.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="openai-api-zdr" data-search="OpenAI first-party API, ZDR approved openai-api-zdr openai/api · zdr org No content retention; store forced false. CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked. Background mode: ZDR projects can use 2h and 8h completion windows; store is treated as false, but OpenAI temporarily stores application state, and the cited page does not state how long. Hosted video processing deletes its temporary copy after each read under ZDR; original Files API uploads remain until deleted or expired. Audio output application state is stored for up to 24 hours on Chat Completions; the page does not say explicitly whether this applies under ZDR. Image ZDR: gpt-image-2.6-sunburst and gpt-image-2.6-flare support generation and editing; gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, and gpt-image-2 are listed for generation. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales." data-score="1.0" data-sink-cn="0" data-endpoint="openai/api · zdr org">
+          <a class="service-link" href="e/openai-api-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenAI</span></span><span class="svc-scope">first-party API, ZDR approved</span></a>
+          <p class="col-retention">No content retention; store forced false. CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked. Background mode: ZDR projects can use 2h and 8h completion windows; store is treated as false, but OpenAI temporarily stores application state, and the cited page does not state how long. Hosted video processing deletes its temporary copy after each read under ZDR; original Files API uploads remain until deleted or expired. Audio output application state is stored for up to 24 hours on Chat Completions; the page does not say explicitly whether this applies under ZDR. Image ZDR: gpt-image-2.6-sunburst and gpt-image-2.6-flare support generation and editing; gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, and gpt-image-2 are listed for generation. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Contractual agreement reviewed <span class="mono">(A)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="together-zdr" data-search="Together AI serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations) together-zdr together/api · zdr on With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn&#x27;t write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models." data-score="1.0" data-sink-cn="0" data-endpoint="together/api · zdr on">
+          <a class="service-link" href="e/together-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/together.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Together AI</span></span><span class="svc-scope">serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)</span></a>
+          <p class="col-retention">With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn&#x27;t write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c10">ZDR 1.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="anthropic-api-default" data-search="Anthropic first-party API, default anthropic-api-default anthropic/api · default 30d auto-delete; no training without permission. Flagged content &lt;=2y; classifier scores &lt;=7y." data-score="2.0" data-sink-cn="0" data-endpoint="anthropic/api · default">
+          <a class="service-link" href="e/anthropic-api-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Anthropic</span></span><span class="svc-scope">first-party API, default</span></a>
+          <p class="col-retention">30d auto-delete; no training without permission. Flagged content &lt;=2y; classifier scores &lt;=7y.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-11-02</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="anthropic-covered-models" data-search="Anthropic Fable 5 / 5.1 / 5.2, Mythos 5 / 5.1 / 5.2, and Claude Opus 5.6, all platforms anthropic-covered-models anthropic/claude-covered · all platforms 30d retention by default, including legacy ZDR orgs, unless a listed exception applies; on Bedrock, AWS states it doesn&#x27;t share content with model providers under any mode. Flagged-content human-review path; defining example of flag r. The 30-day policy described by Anthropic applies to legacy ZDR and does not describe EFS handling. On Amazon Bedrock, if data retention is already on, Claude Opus 5.6 prompts and responses are retained unless the Opus 5.6 ZDR exception applies; if retention is off and the account or project isn&#x27;t confirmed for ZDR, Opus 5.6 requests return an error until retention (Bedrock) or data sharing (Google Cloud) is turned on, after which prompts and responses are retained for at least 30 days." data-score="2.0" data-sink-cn="0" data-endpoint="anthropic/claude-covered · all platforms">
+          <a class="service-link" href="e/anthropic-covered-models.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Anthropic</span></span><span class="svc-scope">Fable 5 / 5.1 / 5.2, Mythos 5 / 5.1 / 5.2, and Claude Opus 5.6, all platforms</span></a>
+          <p class="col-retention">30d retention by default, including legacy ZDR orgs, unless a listed exception applies; on Bedrock, AWS states it doesn&#x27;t share content with model providers under any mode. Flagged-content human-review path; defining example of flag r. The 30-day policy described by Anthropic applies to legacy ZDR and does not describe EFS handling. On Amazon Bedrock, if data retention is already on, Claude Opus 5.6 prompts and responses are retained unless the Opus 5.6 ZDR exception applies; if retention is off and the account or project isn&#x27;t confirmed for ZDR, Opus 5.6 requests return an error until retention (Bedrock) or data sharing (Google Cloud) is turned on, after which prompts and responses are retained for at least 30 days.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Contractual agreement reviewed <span class="mono">(A)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="gemini-api-paid" data-search="Google Gemini Developer API, paid tier gemini-api-paid google/gemini-api · paid tier Abuse logs for a limited period (55d per logs policy); no product-improvement use on paid tier. Developer-owned API logs are on by default for Interactions API calls and for Generate Content calls in projects created on or after 2026-10-26; stored by Google, private to the project, default max 55d (7, 14, 28 or 55d selectable); shared datasets may be used for training. Search grounding stores 30d non-disablable; Interactions API store defaults true; Live API caches 24h. Gemini 4 implicit caching may store evicted prompt prefixes at rest on SSD for up to 12 hours, encrypted with Google default encryption, project-scoped, and not used for training on Paid Services; projects with an approved ZDR exception stay on RAM-only caching. Starting 2027-01-12, Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours to apply cache discounts; Google says the hash can&#x27;t recover prompt content, and the page does not say whether ZDR-exception projects are exempt. Managed Agents do not support ZDR: store=false is rejected, and default tools and logging retain data. Opt-in, invite-only Contributor Tier (currently Gemini Carbon and Gemini Neon) applies Unpaid Services terms and uses data to improve Google products and machine learning; other models stay under Paid Services terms, and it can be turned off in AI Studio. Google says not to use Contributor Tier for API clients available to end users in the EEA, Switzerland, or the UK. Project owners or users with the required Cloud Logging IAM permissions can toggle logging." data-score="2.0" data-sink-cn="0" data-endpoint="google/gemini-api · paid tier">
+          <a class="service-link" href="e/gemini-api-paid.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/google.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Google</span></span><span class="svc-scope">Gemini Developer API, paid tier</span></a>
+          <p class="col-retention">Abuse logs for a limited period (55d per logs policy); no product-improvement use on paid tier. Developer-owned API logs are on by default for Interactions API calls and for Generate Content calls in projects created on or after 2026-10-26; stored by Google, private to the project, default max 55d (7, 14, 28 or 55d selectable); shared datasets may be used for training. Search grounding stores 30d non-disablable; Interactions API store defaults true; Live API caches 24h. Gemini 4 implicit caching may store evicted prompt prefixes at rest on SSD for up to 12 hours, encrypted with Google default encryption, project-scoped, and not used for training on Paid Services; projects with an approved ZDR exception stay on RAM-only caching. Starting 2027-01-12, Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours to apply cache discounts; Google says the hash can&#x27;t recover prompt content, and the page does not say whether ZDR-exception projects are exempt. Managed Agents do not support ZDR: store=false is rejected, and default tools and logging retain data. Opt-in, invite-only Contributor Tier (currently Gemini Carbon and Gemini Neon) applies Unpaid Services terms and uses data to improve Google products and machine learning; other models stay under Paid Services terms, and it can be turned off in AI Studio. Google says not to use Contributor Tier for API clients available to end users in the EEA, Switzerland, or the UK. Project owners or users with the required Cloud Logging IAM permissions can toggle logging.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="groq-default" data-search="Groq first-party API, default groq-default groq/api · default Possible &lt;=30d reliability and abuse logs unless the ZDR toggle is on. US-region storage for anything retained." data-score="2.0" data-sink-cn="0" data-endpoint="groq/api · default">
+          <a class="service-link" href="e/groq-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/groq.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Groq</span></span><span class="svc-scope">first-party API, default</span></a>
+          <p class="col-retention">Possible &lt;=30d reliability and abuse logs unless the ZDR toggle is on. US-region storage for anything retained.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="mistral-default" data-search="Mistral first-party API, default mistral-default mistral/api · default 30d rolling abuse logs; EU storage; no training on API traffic in the published ZDR docs. Agents, batch, and files sit outside the ZDR path; Labs models train regardless. Labs and Public Preview models are excluded from ZDR." data-score="2.0" data-sink-cn="0" data-endpoint="mistral/api · default">
+          <a class="service-link" href="e/mistral-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/mistral.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Mistral</span></span><span class="svc-scope">first-party API, default</span></a>
+          <p class="col-retention">30d rolling abuse logs; EU storage; no training on API traffic in the published ZDR docs. Agents, batch, and files sit outside the ZDR path; Labs models train regardless. Labs and Public Preview models are excluded from ZDR.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="openai-api-default" data-search="OpenAI first-party API, default openai-api-default openai/api · default Abuse logs incl. content &lt;=30d; Responses API stores state 30d (store defaults true); no training. Stateful endpoints retained until deleted; assistants objects indefinitely. Chat Completions: audio output is stored as application state for up to 24 hours (audio ID reusable for 1 hour). If store is omitted on Chat Completions, saving follows the project&#x27;s API call logging setting (off for new organizations); this does not change abuse monitoring retention. Hosted video processing uses a temporary copy of the uploaded video; the Files API keeps the original until deleted or expired. Background mode with the default completion window stores response data to disk for roughly 10 minutes. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales." data-score="2.0" data-sink-cn="0" data-endpoint="openai/api · default">
+          <a class="service-link" href="e/openai-api-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenAI</span></span><span class="svc-scope">first-party API, default</span></a>
+          <p class="col-retention">Abuse logs incl. content &lt;=30d; Responses API stores state 30d (store defaults true); no training. Stateful endpoints retained until deleted; assistants objects indefinitely. Chat Completions: audio output is stored as application state for up to 24 hours (audio ID reusable for 1 hour). If store is omitted on Chat Completions, saving follows the project&#x27;s API call logging setting (off for new organizations); this does not change abuse monitoring retention. Hosted video processing uses a temporary copy of the uploaded video; the Files API keeps the original until deleted or expired. Background mode with the default completion window stores response data to disk for roughly 10 minutes. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="replicate-api" data-search="Replicate Predictions API, not the web UI replicate-api replicate/api · predictions API prediction inputs, outputs, files, and logs are automatically removed after one hour by default. Web-interface predictions are kept indefinitely. Fine-tunes are a different store." data-score="2.0" data-sink-cn="0" data-endpoint="replicate/api · predictions">
+          <a class="service-link" href="e/replicate-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/replicate.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Replicate</span></span><span class="svc-scope">Predictions API, not the web UI</span></a>
+          <p class="col-retention">API prediction inputs, outputs, files, and logs are automatically removed after one hour by default. Web-interface predictions are kept indefinitely. Fine-tunes are a different store.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="xai-default" data-search="xAI first-party API, default xai-default xai/api · default 30d encrypted storage of content unless the ZDR toggle is on. Audit event logs continue under both postures. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models." data-score="2.0" data-sink-cn="0" data-endpoint="xai/api · default">
+          <a class="service-link" href="e/xai-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/xai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">xAI</span></span><span class="svc-scope">first-party API, default</span></a>
+          <p class="col-retention">30d encrypted storage of content unless the ZDR toggle is on. Audit event logs continue under both postures. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c20">ZDR 2.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="huggingface-inference-router" data-search="Hugging Face Inference Providers hop huggingface-inference-router huggingface/inference · router Hugging Face does not store request bodies or responses when routing and does not store user data for training. Default routing still forwards plaintext to upstream providers. Debug logs up to 30 days without user data. Dedicated Inference Endpoints are a different product. Score is the hop, not each partner." data-score="3.0" data-sink-cn="0" data-endpoint="huggingface/inference · router">
+          <a class="service-link" href="e/huggingface-inference-router.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/huggingface.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Hugging Face</span></span><span class="svc-scope">Inference Providers hop</span></a>
+          <p class="col-retention">Hugging Face does not store request bodies or responses when routing and does not store user data for training. Default routing still forwards plaintext to upstream providers. Debug logs up to 30 days without user data. Dedicated Inference Endpoints are a different product. Score is the hop, not each partner.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c30">ZDR 3.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="meta-model-api" data-search="Meta Meta Model API meta-model-api meta/model-api No-training and encryption claims in launch material; no published retention schedule." data-score="3.0" data-sink-cn="0" data-endpoint="meta/model-api">
+          <a class="service-link" href="e/meta-model-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/meta.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Meta</span></span><span class="svc-scope">Meta Model API</span></a>
+          <p class="col-retention">No-training and encryption claims in launch material; no published retention schedule.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c30">ZDR 3.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Marketing or support claims <span class="mono">(C)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-11-02</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="openrouter-default" data-search="OpenRouter hop, default routing openrouter-default openrouter/api · default OpenRouter itself does not store prompts unless you opt in or content is flagged as potential CSAM (screened in flight on all traffic). Default routing can land on providers that retain or train. If a provider policy is unclear, OpenRouter assumes retain-and-train. Plugins and tools are outside ZDR enforcement; anonymous prompt categorization is sampled; CSAM-flagged content may be retained for human review and shared for legal duties such as NCMEC reports." data-score="3.0" data-sink-cn="0" data-endpoint="openrouter/api · default">
+          <a class="service-link" href="e/openrouter-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openrouter.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenRouter</span></span><span class="svc-scope">hop, default routing</span></a>
+          <p class="col-retention">OpenRouter itself does not store prompts unless you opt in or content is flagged as potential CSAM (screened in flight on all traffic). Default routing can land on providers that retain or train. If a provider policy is unclear, OpenRouter assumes retain-and-train. Plugins and tools are outside ZDR enforcement; anonymous prompt categorization is sampled; CSAM-flagged content may be retained for human review and shared for legal duties such as NCMEC reports.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c30">ZDR 3.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="openrouter-zdr" data-search="OpenRouter hop, zdr enforced, self-serve default (Safety Retention allowed) openrouter-zdr openrouter/api · zdr, self-serve default Zdr:true follows the account setting. Self-serve accounts that have not chosen allow Safety Retention, so ZDR-enforced requests can route to Safety Retention endpoints where &#x27;OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.&#x27; No training. No retention window is published for non-Google Safety Retention endpoints; Google&#x27;s is up to 90 days for classifier-flagged prompts. Safety Retention endpoints (Google and all other models) admitted by default on self-serve; CSAM screening in flight on all traffic with retention of flagged content and legal-duty sharing (NCMEC); plugins and web search keep their own policies; implicit prompt cache not treated as retention; upstream ZDR is claimed, not verified here." data-score="3.0" data-sink-cn="0" data-endpoint="openrouter/api · zdr, self-serve default">
+          <a class="service-link" href="e/openrouter-zdr.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/openrouter.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">OpenRouter</span></span><span class="svc-scope">hop, zdr enforced, self-serve default (Safety Retention allowed)</span></a>
+          <p class="col-retention">Zdr:true follows the account setting. Self-serve accounts that have not chosen allow Safety Retention, so ZDR-enforced requests can route to Safety Retention endpoints where &#x27;OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.&#x27; No training. No retention window is published for non-Google Safety Retention endpoints; Google&#x27;s is up to 90 days for classifier-flagged prompts. Safety Retention endpoints (Google and all other models) admitted by default on self-serve; CSAM screening in flight on all traffic with retention of flagged content and legal-duty sharing (NCMEC); plugins and web search keep their own policies; implicit prompt cache not treated as retention; upstream ZDR is claimed, not verified here.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c30">ZDR 3.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="together-default" data-search="Together AI serverless, organizations with prompt storage on together-default together/api · prompt storage on When an organization admin turns on prompt storage, Together stores prompts and model responses and may use them for product improvements; no published retention window; training is a separate opt-in, off by default. New organizations start with ZDR on (see together-zdr). Passthrough models can be turned on only while prompt storage is on. Passthrough providers receive prompts and model responses and handle them under their own data policies. ZDR does not erase data stored before the toggle; deletion of account data takes up to 30 days and is unavailable while the organization has an outstanding balance. Together&#x27;s privacy policy is the authoritative legal statement of these practices." data-score="3.0" data-sink-cn="0" data-endpoint="together/api · prompt storage on">
+          <a class="service-link" href="e/together-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/together.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Together AI</span></span><span class="svc-scope">serverless, organizations with prompt storage on</span></a>
+          <p class="col-retention">When an organization admin turns on prompt storage, Together stores prompts and model responses and may use them for product improvements; no published retention window; training is a separate opt-in, off by default. New organizations start with ZDR on (see together-zdr). Passthrough models can be turned on only while prompt storage is on. Passthrough providers receive prompts and model responses and handle them under their own data policies. ZDR does not erase data stored before the toggle; deletion of account data takes up to 30 days and is unavailable while the organization has an outstanding balance. Together&#x27;s privacy policy is the authoritative legal statement of these practices.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c30">ZDR 3.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="cohere-saas-default" data-search="Cohere SaaS Platform API, default cohere-saas-default cohere/api · default SaaS logs prompts and generations for 30 days. Training use is an opt-out dashboard toggle, so prompts train unless turned off. Enterprise Data Commitments do not apply to trial keys. Flagged misuse may be retained and reviewed. Private deployments receive no prompts." data-score="4.0" data-sink-cn="0" data-endpoint="cohere/api · default">
+          <a class="service-link" href="e/cohere-saas-default.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cohere.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Cohere</span></span><span class="svc-scope">SaaS Platform API, default</span></a>
+          <p class="col-retention">SaaS logs prompts and generations for 30 days. Training use is an opt-out dashboard toggle, so prompts train unless turned off. Enterprise Data Commitments do not apply to trial keys. Flagged misuse may be retained and reviewed. Private deployments receive no prompts.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c40">ZDR 4.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="nvidia-api-catalog" data-search="NVIDIA API Catalog / hosted NIM trial nvidia-api-catalog nvidia/api-catalog · trial Trial ToS: User Content and Generated Content are collected to improve NVIDIA products and services, including AI models. Self-hosted NIM is a different endpoint. Fine-tune uploads may be stored 30 days. Abuse and fraud logging uses subprocessors." data-score="4.0" data-sink-cn="0" data-endpoint="nvidia/api-catalog · trial">
+          <a class="service-link" href="e/nvidia-api-catalog.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nvidia.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">NVIDIA</span></span><span class="svc-scope">API Catalog / hosted NIM trial</span></a>
+          <p class="col-retention">Trial ToS: User Content and Generated Content are collected to improve NVIDIA products and services, including AI models. Self-hosted NIM is a different endpoint. Fine-tune uploads may be stored 30 days. Abuse and fraud logging uses subprocessors.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c40">ZDR 4.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Contractual agreement reviewed <span class="mono">(A)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="alibaba-qwen-model-studio" data-search="Alibaba Qwen / Model Studio API alibaba-qwen-model-studio alibaba/qwen · model studio Privacy notice: will never use your data for model training. FAQ: Model Studio stores data generated from model and application calls. No published deletion window for standard chat traffic. Responses / batch / task APIs store state (batch results 30d; async tasks 24h); region-selectable storage including Beijing." data-score="3.0" data-sink-cn="1" data-endpoint="alibaba/qwen · model studio">
+          <a class="service-link" href="e/alibaba-qwen-model-studio.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/alibaba.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Alibaba</span></span><span class="svc-scope">Qwen / Model Studio API</span></a>
+          <p class="col-retention">Privacy notice: will never use your data for model training. FAQ: Model Studio stores data generated from model and application calls. No published deletion window for standard chat traffic. Responses / batch / task APIs store state (batch results 30d; async tasks 24h); region-selectable storage including Beijing.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c30">ZDR 3.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="z-ai-api" data-search="Z.AI international Model API (api.z.ai), not mainland BigModel z-ai-api z.ai/api · international API DPA: Business User Data in API inputs and outputs is retained as necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or policy violations, comply with law or legal process, or address feedback or troubleshooting requests. No retention window is stated. No training on this data except as necessary to prevent abuse, maintain safety and security, improve safety mechanisms, or address feedback or troubleshooting requests. Consumer chat is a different posture. End User Content may also be used as necessary to operate, maintain, and improve the Services. Abuse and legal uses remain. Mainland bigmodel.cn is not this row. Processing stated generally as Singapore." data-score="3.0" data-sink-cn="1" data-endpoint="z.ai/api · international">
+          <a class="service-link" href="e/z-ai-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/z-ai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Z.AI</span></span><span class="svc-scope">international Model API (api.z.ai), not mainland BigModel</span></a>
+          <p class="col-retention">API DPA: Business User Data in API inputs and outputs is retained as necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or policy violations, comply with law or legal process, or address feedback or troubleshooting requests. No retention window is stated. No training on this data except as necessary to prevent abuse, maintain safety and security, improve safety mechanisms, or address feedback or troubleshooting requests. Consumer chat is a different posture. End User Content may also be used as necessary to operate, maintain, and improve the Services. Abuse and legal uses remain. Mainland bigmodel.cn is not this row. Processing stated generally as Singapore.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c30">ZDR 3.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Contractual agreement reviewed <span class="mono">(A)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="deepseek-api-firstparty" data-search="DeepSeek first-party API deepseek-api-firstparty deepseek/api · first-party API policy (DeepSeek Open Platform Privacy Policy, zh-CN, effective 2026-11-11): inputs and outputs submitted through the API may be used to train and improve models by default, after encryption processing and de-identification, unless there is a separate written agreement; no API opt-out is described. Retention is purpose-based (the shortest time necessary), with network logs kept at least 6 months. A disk context cache is on by default and is usually cleared within a few hours to a few days. Storage is in the PRC; group affiliates may support storage, research and model training. US hosts serving DeepSeek weights are different endpoints with different scores. The general English privacy policy (en-US) is the consumer/app policy: it describes an email opt-out from training and retention for as long as an account exists, and does not set terms for API inputs and outputs (the English Open Platform terms link to it for developer account data). No English version of the Open Platform policy exists (the en-US URL returns 404), so the zh-CN text is the source. The Open Platform policy states its scope as processing within mainland China." data-score="4.0" data-sink-cn="1" data-endpoint="deepseek/api · first-party">
+          <a class="service-link" href="e/deepseek-api-firstparty.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/deepseek.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">DeepSeek</span></span><span class="svc-scope">first-party API</span></a>
+          <p class="col-retention">API policy (DeepSeek Open Platform Privacy Policy, zh-CN, effective 2026-11-11): inputs and outputs submitted through the API may be used to train and improve models by default, after encryption processing and de-identification, unless there is a separate written agreement; no API opt-out is described. Retention is purpose-based (the shortest time necessary), with network logs kept at least 6 months. A disk context cache is on by default and is usually cleared within a few hours to a few days. Storage is in the PRC; group affiliates may support storage, research and model training. US hosts serving DeepSeek weights are different endpoints with different scores. The general English privacy policy (en-US) is the consumer/app policy: it describes an email opt-out from training and retention for as long as an account exists, and does not set terms for API inputs and outputs (the English Open Platform terms link to it for developer account data). No English version of the Open Platform policy exists (the en-US URL returns 404), so the zh-CN text is the source. The Open Platform policy states its scope as processing within mainland China.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c40">ZDR 4.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-09</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="minimax-api" data-search="MiniMax Open Platform first-party API minimax-api minimax/api · first-party Terms authorize use of input and generated content to develop and improve services. Privacy gives no fixed deletion window. A line about not using personal data to profile consumers is not a no-training promise. No published ZDR." data-score="4.0" data-sink-cn="1" data-endpoint="minimax/api · first-party">
+          <a class="service-link" href="e/minimax-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/minimax.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">MiniMax</span></span><span class="svc-scope">Open Platform first-party API</span></a>
+          <p class="col-retention">Terms authorize use of input and generated content to develop and improve services. Privacy gives no fixed deletion window. A line about not using personal data to profile consumers is not a no-training promise. No published ZDR.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c40">ZDR 4.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-08-25</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="moonshot-kimi-api" data-search="Moonshot Kimi API, first-party moonshot-kimi-api moonshot/kimi-api · first-party Kimi privacy policy (updated 2026-11-25, operated by NOVASCENT PRIVATE LIMITED): user content, including prompts, is processed to provide and improve the services, including training and optimizing AI models. The policy applies to Kimi Open Platform to the extent Kimi processes personal information as a controller for limited purposes. Retention is purpose-based (only as long as necessary); no storage country is named. The privacy policy does not apply to processing on behalf of enterprise customers, including Kimi Business and Kimi Open Platform. The API help page previously said API inputs and outputs will not be used to train or improve Kimi models; as of the 2026-12-25 check that URL shows the help search page, so the earlier claim could not be rechecked. Files persist until deleted. Content safety review exists. Mainland moonshot.cn not scored separately." data-score="4.0" data-sink-cn="1" data-endpoint="moonshot/kimi-api · first-party">
+          <a class="service-link" href="e/moonshot-kimi-api.html"><span class="svc-provider"><img class="prov-logo" src="assets/providers/moonshot.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Moonshot</span></span><span class="svc-scope">Kimi API, first-party</span></a>
+          <p class="col-retention">Kimi privacy policy (updated 2026-11-25, operated by NOVASCENT PRIVATE LIMITED): user content, including prompts, is processed to provide and improve the services, including training and optimizing AI models. The policy applies to Kimi Open Platform to the extent Kimi processes personal information as a controller for limited purposes. Retention is purpose-based (only as long as necessary); no storage country is named. The privacy policy does not apply to processing on behalf of enterprise customers, including Kimi Business and Kimi Open Platform. The API help page previously said API inputs and outputs will not be used to train or improve Kimi models; as of the 2026-12-25 check that URL shows the help search page, so the earlier claim could not be rechecked. Files persist until deleted. Content safety review exists. Mainland moonshot.cn not scored separately.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="scale.html"><span class="chip c40">ZDR 4.0</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+      </ul>
+      <div class="registry-empty" id="registry-empty" hidden>
+        <p>No matching services. Try another provider name or clear the filters.</p>
+        <p>Can&rsquo;t find the service you&rsquo;re evaluating? <a href="contact.html">Ask a ZDR expert</a>.</p>
+      </div>
+    </section>
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="foot-plain">
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-27</p>
+          <p class="dim place">San Francisco, CA</p>
+          <p class="dim"><a href="contact.html">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Research</p>
+          <p><a href="rankings.html">Rankings</a></p>
+          <p><a href="why.html">ZDR explained</a></p>
+          <p><a href="scale.html">Scale</a></p>
+          <p><a href="methodology.html">Methodology</a></p>
+          <p><a href="proxy.html">Proxy</a></p>
+          <p><a href="registry.json">registry.json</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Work with us</p>
+          <p><a href="consulting.html">Consulting</a></p>
+          <p><a href="contact.html">Speak to a ZDR expert</a></p>
+        </div>
+      </div>
+      <p class="dict-foot"><i>zero data retention</i> (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.</p>
+      <p class="foot-fine">Sponsored by <a href="https://www.securitypalhq.com/?utm_source=zdr.dev" target="_blank" rel="noopener">SecurityPal AI</a>. zdr.dev is a special product of SecurityPal AI, a San Francisco-based Delaware C corporation. We abide by U.S. law, SOC 2 Type 2 standards, and GDPR requirements.</p>
+    </footer>
+  </div>
+    <div class="mobile-expert-bar" id="mobile-expert-bar" hidden>
+      <a class="btn-primary" href="contact.html">Speak to a ZDR expert</a>
+    </div>
+<script>
+(function () {
+  var nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  function set() {
+    document.documentElement.style.setProperty("--nav-h", Math.round(nav.getBoundingClientRect().height) + "px");
+  }
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+  window.addEventListener("resize", set);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector(".nav-toggle");
+  var panel = document.getElementById("site-menu");
+  if (btn && panel) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.classList.toggle("is-open", !open);
+      btn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    });
+  }
+  var bar = document.getElementById("mobile-expert-bar");
+  if (!bar) return;
+  var hero = document.querySelector(".hero") || document.querySelector(".hero-compact");
+  function syncBar() {
+    if (window.matchMedia && !window.matchMedia("(max-width: 640px)").matches) {
+      bar.hidden = true;
+      bar.classList.remove("is-on");
+      document.documentElement.classList.remove("has-mobile-expert");
+      return;
+    }
+    var past = true;
+    if (hero) {
+      var r = hero.getBoundingClientRect();
+      past = r.bottom < 8;
+    }
+    bar.hidden = !past;
+    bar.classList.toggle("is-on", past);
+    document.documentElement.classList.toggle("has-mobile-expert", past);
+  }
+  syncBar();
+  window.addEventListener("scroll", syncBar, { passive: true });
+  window.addEventListener("resize", syncBar);
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || h.indexOf("mailto:") === 0) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.origin === location.origin) return;
+    } catch (err) { return; }
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+
+  var rubric = "The ZDR Scale (zdr.dev)\nLower is better. Grade the endpoint (model x platform x feature), never the company.\n\nzero data retention (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.\n\nScale\n4.0 Open intake. Trains on content by default, or retention undefined/indefinite.\n3.0 No-training. No training, but retention unbounded or unspecified.\n2.0 Bounded retention. Content retained a defined window (<=90d) for abuse monitoring, possibly human-reviewed, then deleted.\n1.0 Contractual ZDR. Paper ZDR: no content retention by agreement, with typed carve-outs in force.\n0.5 Architectural ZDR. Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing.\n0.0 Sovereign. No external party ever receives plaintext. Earned by architectural verification, never purchased.\n\nException flags\ns  safety-flag retention beyond base window\nf  stateful-feature carve-outs (files, batch, threads, caching, grounding)\nh  human review possible\nr  revocable: provider reserves unilateral downgrade\nx  subprocessor exposure\n\nEvidence grades\nV  cryptographically verified (TEE attestation, transparency logs)\nA  contractual (DPA/agreement-backed)\nB  published documentation\nC  marketing or support-article claims\n\nMethod\nScore published promises. Cite the sentence. Do not invent scores.\n";
+  document.querySelectorAll(".copy-rubric").forEach(function (btn) {
+    var label = btn.getAttribute("data-label") || "ZDR Assessment Prompt";
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rubric).then(done).catch(function () {
+          window.prompt("ZDR Assessment Prompt", rubric);
+        });
+      } else {
+        window.prompt("ZDR Assessment Prompt", rubric);
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var table = document.querySelector(".regtable");
+  var mobileList = document.querySelector(".reglist");
+  if (!table) return;
+  var tbody = table.tBodies[0];
+  var headers = table.querySelectorAll("th[data-sort]");
+  var key = "score";
+  var dir = "asc";
+  var custody = "provider";
+  var searchInput = document.getElementById("registry-search");
+  var clearBtn = document.getElementById("registry-clear");
+  var countEl = document.getElementById("registry-count");
+  var emptyEl = document.getElementById("registry-empty");
+  var total = tbody ? tbody.rows.length : 0;
+
+  function sinkOn() { return custody === "provider"; }
+  function val(row, k) { return row.getAttribute("data-" + k) || ""; }
+  function query() {
+    return (searchInput && searchInput.value ? searchInput.value : "").trim().toLowerCase();
+  }
+  function rowMatches(row, q) {
+    if (!q) return true;
+    var hay = (row.getAttribute("data-search") || "").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+  function cmp(a, b) {
+    if (sinkOn()) {
+      var sa = val(a, "sink-cn") === "1" ? 1 : 0;
+      var sb = val(b, "sink-cn") === "1" ? 1 : 0;
+      if (sa !== sb) return sa - sb;
+    }
+    var va = val(a, key);
+    var vb = val(b, key);
+    var n = key === "score" ? (parseFloat(va) - parseFloat(vb)) : va.localeCompare(vb);
+    if (n === 0) n = val(a, "endpoint").localeCompare(val(b, "endpoint"));
+    return dir === "asc" ? n : -n;
+  }
+  function syncMobileOrder(rows) {
+    if (!mobileList) return;
+    rows.forEach(function (row) {
+      var id = row.getAttribute("data-id");
+      var item = mobileList.querySelector('[data-id="' + id + '"]');
+      if (item) mobileList.appendChild(item);
+    });
+  }
+  function render() {
+    var q = query();
+    var rows = Array.prototype.slice.call(tbody.rows);
+    rows.sort(cmp);
+    var visible = 0;
+    rows.forEach(function (row) {
+      tbody.appendChild(row);
+      var show = rowMatches(row, q);
+      row.hidden = !show;
+      if (show) visible += 1;
+      if (mobileList) {
+        var item = mobileList.querySelector('[data-id="' + row.getAttribute("data-id") + '"]');
+        if (item) item.hidden = !show;
+      }
+    });
+    syncMobileOrder(rows);
+    headers.forEach(function (th) {
+      var k = th.getAttribute("data-sort");
+      var mark = th.querySelector(".sortmark");
+      var active = k === key;
+      th.setAttribute("aria-sort", active ? (dir === "asc" ? "ascending" : "descending") : "none");
+      if (mark) mark.textContent = active ? (dir === "asc" ? "▲" : "▼") : "";
+    });
+    if (countEl) {
+      countEl.textContent = visible === total ? (total + " services") : (visible + " of " + total + " services");
+    }
+    if (emptyEl) emptyEl.hidden = visible !== 0;
+    if (clearBtn) clearBtn.hidden = !q;
+    try {
+      var url = new URL(location.href);
+      if (q) url.searchParams.set("q", searchInput.value.trim());
+      else url.searchParams.delete("q");
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+  headers.forEach(function (th) {
+    th.addEventListener("click", function () {
+      var k = th.getAttribute("data-sort");
+      if (key === k) dir = dir === "asc" ? "desc" : "asc";
+      else { key = k; dir = "asc"; }
+      render();
+    });
+  });
+  document.querySelectorAll('input[name="custody"]').forEach(function (el) {
+    el.addEventListener("change", function () {
+      if (el.checked) { custody = el.value; render(); }
+    });
+  });
+  if (searchInput) {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get("q")) searchInput.value = params.get("q");
+    } catch (e) {}
+    searchInput.addEventListener("input", render);
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+      render();
+    });
+  }
+  render();
+})();
+</script>
+
+<script>
+(function () {
+  // Whole rankings/registry row acts like clicking the name's service-link.
+  // Nested links (name, score chip → scale) keep their own targets.
+  function bind(root) {
+    if (!root) return;
+    root.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return;
+      if (e.button !== 0) return;
+      if (e.target.closest("a, button, input, label, select, textarea")) return;
+      var row = e.target.closest("tr, .rank-item, .regitem");
+      if (!row || !root.contains(row)) return;
+      var link = row.querySelector("a.service-link");
+      if (!link) return;
+      // Same navigation as clicking the name link (modifiers included).
+      if (typeof link.click === "function") {
+        link.click();
+      } else {
+        window.location.href = link.href;
+      }
+    });
+  }
+  bind(document.querySelector(".ranktablewrap"));
+  bind(document.querySelector(".ranklist"));
+  bind(document.querySelector(".regtablewrap"));
+  bind(document.querySelector(".reglist"));
+})();
+</script>
+
+<script src="gloss.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

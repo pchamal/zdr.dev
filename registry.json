@@ -1,6 +1,6 @@
 {
-  "last_verified": "2026-08-24",
-  "scale_direction": "countdown — lower is better",
+  "last_verified": "2026-12-27",
+  "scale_direction": "countdown: lower is better",
   "universal_floor": "legal process, CSAM statutory duties, operational metadata apply at every score above 0.0",
   "scores": [
     {
@@ -30,15 +30,15 @@
     },
     {
       "score": 0.0,
-      "name": "Sovereign — truly zero",
-      "definition": "No external party ever receives plaintext. The badge tier — earned via architectural verification, never purchased"
+      "name": "Sovereign",
+      "definition": "No external party ever receives plaintext. The badge tier is earned via architectural verification, never purchased"
     }
   ],
   "exception_flags": {
     "s": "safety-flag retention beyond base window",
     "f": "stateful-feature carve-outs (files, batch, threads, caching, grounding)",
     "h": "human review possible",
-    "r": "revocable — provider reserves unilateral downgrade",
+    "r": "revocable: provider reserves unilateral downgrade",
     "x": "subprocessor exposure"
   },
   "evidence_grades": {
@@ -64,10 +64,53 @@
       "evidence": "B",
       "default_posture": "abuse logs incl. content <=30d; Responses API stores state 30d (store defaults true); no training",
       "zdr_path": "sales-gated approval; tiers: Modified Abuse Monitoring, ZDR",
-      "carve_outs": "stateful endpoints retained until deleted; assistants objects indefinitely",
+      "carve_outs": "stateful endpoints retained until deleted; assistants objects indefinitely. Chat Completions: audio output is stored as application state for up to 24 hours (audio ID reusable for 1 hour). If store is omitted on Chat Completions, saving follows the project's API call logging setting (off for new organizations); this does not change abuse monitoring retention. Hosted video processing uses a temporary copy of the uploaded video; the Files API keeps the original until deleted or expired. Background mode with the default completion window stores response data to disk for roughly 10 minutes. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.",
       "sources": [
-        "https://developers.openai.com/api/docs/guides/your-data"
-      ]
+        "https://developers.openai.com/api/docs/guides/your-data",
+        "https://developers.openai.com/api/docs/guides/data-residency"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [
+            "f",
+            "h"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-11-02",
+          "kind": "note",
+          "score": 2.0,
+          "flags": [
+            "f",
+            "h"
+          ],
+          "evidence": "B",
+          "note": "No score change. Your-data page re-checked: abuse monitoring logs still 'retained for up to 30 days' by default. The sentence making extended prompt caching the default for non-ZDR orgs was removed; prompt caching remains GPU-local with a 24-hour expiry. /v1/decisions added with the same 30-day default.",
+          "source": "https://developers.openai.com/api/docs/guides/your-data"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 2.0,
+          "flags": [
+            "f",
+            "h"
+          ],
+          "evidence": "B",
+          "note": "No score change. Updates observed 2026-11-11 through 2026-12-15: audio output application state extended from 1 hour to up to 24 hours; Chat Completions store default follows project API call logging and does not change abuse monitoring; hosted video temporary copy disclosed; background mode wording clarified; data residency moved to a separate guide, which dropped the earlier regional ZDR prerequisites. Default abuse monitoring remains up to 30 days.",
+          "source": "https://developers.openai.com/api/docs/guides/your-data"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-12-27"
     },
     {
       "id": "openai-api-zdr",
@@ -86,11 +129,58 @@
       "evidence": "A",
       "default_posture": "no content retention; store forced false",
       "zdr_path": null,
-      "carve_outs": "CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked",
+      "carve_outs": "CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked. Background mode: ZDR projects can use 2h and 8h completion windows; store is treated as false, but OpenAI temporarily stores application state, and the cited page does not state how long. Hosted video processing deletes its temporary copy after each read under ZDR; original Files API uploads remain until deleted or expired. Audio output application state is stored for up to 24 hours on Chat Completions; the page does not say explicitly whether this applies under ZDR. Image ZDR: gpt-image-2.6-sunburst and gpt-image-2.6-flare support generation and editing; gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, and gpt-image-2 are listed for generation. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.",
       "sources": [
         "https://developers.openai.com/api/docs/guides/your-data",
-        "https://openai.com/index/offering-zero-data-retention-for-frontier-models/"
-      ]
+        "https://openai.com/index/offering-zero-data-retention-for-frontier-models/",
+        "https://developers.openai.com/api/docs/guides/data-residency",
+        "https://developers.openai.com/api/docs/guides/background"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "A",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-11-02",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "A",
+          "note": "No score change. /v1/decisions now 'supports Zero Data Retention, Private Retention with PSP, and Safety Retention' and under PSP 'Flagged content and a sample of requests may be retained for automated safety review.' /v1/decisions is not a graded endpoint; PSP and Safety Retention downgrades are already priced in s and r.",
+          "source": "https://developers.openai.com/api/docs/guides/your-data"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "A",
+          "note": "No score change. Updates observed 2026-11-11 through 2026-12-15: temporary application state for 2h and 8h background windows, hosted video temporary copies deleted after each read, updated image model compatibility, and the moved data residency guide. The 24-hour audio output state is recorded with its ZDR applicability unspecified. These are feature-specific stateful paths already covered by f. The OpenAI essay cited here became readable again on 2026-11-23 and remains the August 19, 2026 announcement.",
+          "source": "https://developers.openai.com/api/docs/guides/your-data"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-12-27"
     },
     {
       "id": "anthropic-api-default",
@@ -110,7 +200,24 @@
       "carve_outs": "flagged content <=2y; classifier scores <=7y",
       "sources": [
         "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
-      ]
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [
+            "s"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-11-02"
     },
     {
       "id": "anthropic-api-zdr-noncovered",
@@ -132,7 +239,26 @@
       "carve_outs": "safety carve-outs survive ZDR; stateful features step outside ZDR and are NOT blocked; classifier results retained",
       "sources": [
         "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to"
-      ]
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "A",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-11-02"
     },
     {
       "id": "anthropic-covered-models",
@@ -141,19 +267,50 @@
         "iso": "US",
         "name": "United States"
       },
-      "scope": "Fable 5 / Mythos 5, all platforms",
+      "scope": "Fable 5 / 5.1 / 5.2, Mythos 5 / 5.1 / 5.2, and Claude Opus 5.6, all platforms",
       "score": 2.0,
       "flags": [
         "s",
         "h"
       ],
       "evidence": "A",
-      "default_posture": "mandatory 30d retention incl. ZDR orgs; on Bedrock, sharing with Anthropic required",
-      "zdr_path": "none (customer-held-storage variant reportedly planned)",
-      "carve_outs": "flagged-content human-review path; defining example of flag r",
+      "default_posture": "30d retention by default, including legacy ZDR orgs, unless a listed exception applies; on Bedrock, AWS states it doesn't share content with model providers under any mode",
+      "zdr_path": "Enterprise Frontier Safeguards (EFS), public beta for eligible customers notified by Anthropic, for Fable. Claude Opus 5.6 only: eligible enterprises can keep Legacy ZDR for their own internal use and for products whose users can't prompt Claude; on Amazon Bedrock and Google Cloud, only once ZDR for Claude Opus 5.6 is active on the account or project.",
+      "carve_outs": "flagged-content human-review path; defining example of flag r. The 30-day policy described by Anthropic applies to legacy ZDR and does not describe EFS handling. On Amazon Bedrock, if data retention is already on, Claude Opus 5.6 prompts and responses are retained unless the Opus 5.6 ZDR exception applies; if retention is off and the account or project isn't confirmed for ZDR, Opus 5.6 requests return an error until retention (Bedrock) or data sharing (Google Cloud) is turned on, after which prompts and responses are retained for at least 30 days.",
       "sources": [
-        "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models"
-      ]
+        "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+      ],
+      "lane": "enterprise",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [
+            "s",
+            "h"
+          ],
+          "evidence": "A",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 2.0,
+          "flags": [
+            "s",
+            "h"
+          ],
+          "evidence": "A",
+          "note": "No score change. Scope expanded to Fable and Mythos 5, 5.1, and 5.2 (2026-11-10) and Claude Opus 5.6 (2026-12-22). Covered models still retain prompts and outputs for 30 days by default. Eligible enterprises can keep Legacy ZDR for Claude Opus 5.6 only for internal use and products whose users can't prompt Claude; on Bedrock and Google Cloud that requires Opus 5.6 ZDR to be active. Enterprise Frontier Safeguards (EFS) is in public beta for eligible Fable customers and is described as compatible with ZDR, but the article does not describe EFS data handling. The base row keeps 2.0 because these exceptions are limited. Bedrock wording corrected: AWS states it doesn't share content with model providers under any mode.",
+          "source": "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-12-27"
     },
     {
       "id": "gemini-api-paid",
@@ -169,13 +326,55 @@
         "h"
       ],
       "evidence": "B",
-      "default_posture": "abuse logs 55d, storable in any country; no product-improvement use",
-      "zdr_path": "per-project ZDR approval (logs sanitized before write)",
-      "carve_outs": "search grounding stores 30d non-disablable; Interactions API store defaults true; Live API caches 24h",
+      "default_posture": "Abuse logs for a limited period (55d per logs policy); no product-improvement use on paid tier. Developer-owned API logs are on by default for Interactions API calls and for Generate Content calls in projects created on or after 2026-10-26; stored by Google, private to the project, default max 55d (7, 14, 28 or 55d selectable); shared datasets may be used for training.",
+      "zdr_path": "none on the Gemini Developer API: the cited ZDR page says 'If your workload requires guaranteed zero data retention or enterprise data processing agreements, use Vertex AI.'",
+      "carve_outs": "search grounding stores 30d non-disablable; Interactions API store defaults true; Live API caches 24h. Gemini 4 implicit caching may store evicted prompt prefixes at rest on SSD for up to 12 hours, encrypted with Google default encryption, project-scoped, and not used for training on Paid Services; projects with an approved ZDR exception stay on RAM-only caching. Starting 2027-01-12, Gemini stores a keyed hash of each cached prompt prefix for up to 48 hours to apply cache discounts; Google says the hash can't recover prompt content, and the page does not say whether ZDR-exception projects are exempt. Managed Agents do not support ZDR: store=false is rejected, and default tools and logging retain data. Opt-in, invite-only Contributor Tier (currently Gemini Carbon and Gemini Neon) applies Unpaid Services terms and uses data to improve Google products and machine learning; other models stay under Paid Services terms, and it can be turned off in AI Studio. Google says not to use Contributor Tier for API clients available to end users in the EEA, Switzerland, or the UK. Project owners or users with the required Cloud Logging IAM permissions can toggle logging.",
       "sources": [
-        "https://ai.google.dev/gemini-api/docs/zdr",
-        "https://ai.google.dev/gemini-api/docs/logs-policy"
-      ]
+        "https://aistudio.google.com/docs/zdr",
+        "https://aistudio.google.com/docs/logs-policy"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [
+            "f",
+            "h"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-11-02",
+          "kind": "note",
+          "score": 2.0,
+          "flags": [
+            "f",
+            "h"
+          ],
+          "evidence": "B",
+          "note": "No score change. Logs policy now says: 'Logging is on by default for Interactions API calls, and for Generate Content API calls in projects created on or after October 26, 2026.' Logs are developer-owned, private to the project, default max 55 days, so retention stays bounded (2.0); covered by f. Also corrected zdr_path: the cited ZDR page directs guaranteed ZDR to Vertex AI and documents no per-project approval. Source URLs moved to aistudio.google.com/docs.",
+          "source": "https://ai.google.dev/gemini-api/docs/logs-policy"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 2.0,
+          "flags": [
+            "f",
+            "h"
+          ],
+          "evidence": "B",
+          "note": "No score change. Recorded Gemini 4 durable implicit cache (up to 12 hours), the keyed prefix hash from 2027-01-12 (up to 48 hours), Managed Agents without ZDR, the current opt-in Contributor Tier and its regional restriction, and who can toggle logging. Default paid-tier retention remains bounded, and the additional paths are covered by f.",
+          "source": "https://aistudio.google.com/docs/zdr"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-12-27"
     },
     {
       "id": "vertex-geap",
@@ -184,7 +383,7 @@
         "iso": "US",
         "name": "United States"
       },
-      "scope": "Vertex / Gemini Enterprise Agent Platform",
+      "scope": "Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs",
       "score": 1.0,
       "flags": [
         "s",
@@ -193,11 +392,57 @@
       ],
       "evidence": "B",
       "default_posture": "flag-triggered abuse logging only, <=90d, in-region; 24h caching on by default",
-      "zdr_path": "cache disable per project + abuse-monitoring exception form",
-      "carve_outs": "Advanced AI Safety Addendum: ZDR 'may not be possible' on some advanced models; grounding logs 3d non-disablable",
+      "zdr_path": "cache disable per project; customers on a Google Cloud Master Agreement are exempt from ToS abuse prompt logging and human review by default. Partner-model ZDR is separate for each provider and applies only to the approved models in the approved project. OpenAI flagship models: per-project approval by OpenAI through the Google Cloud account team; direct OpenAI API ZDR and store:false do not enable it. Claude Fable and Mythos: enroll in Anthropic Enterprise Frontier Safeguards (EFS). Claude Opus 5.6 and CVP-enabled Claude Opus, Sonnet, and Haiku: contact the Google Cloud or Anthropic account team.",
+      "carve_outs": "This 1.0 grade does not cover the following models. OpenAI flagship models (GPT Astra, Sol, Terra, Luna): ZDR is disabled by default; by default Google Cloud logs prompts, file inputs, and responses for up to 30 days in Google-owned storage in the us multi-region. Google-managed Claude Opus 5.6, Claude Fable, Claude Mythos, and any Claude model with Anthropic's Cyber Verification Program (CVP) enabled: prompts and responses logged by default for up to 30 days. Other Google-managed Claude Opus models, Sonnet, and Haiku without CVP are not subject to that 30-day logging. Anthropic-managed endpoints are governed directly by Anthropic. Google frontier models (Gemini Helium, Gemini Helium for cyber, Gemini Neon, Gemini Neon for cyber, Gemini Carbon, Gemini Carbon for cyber, Gemini Argon Cyber Permissive): prompt and response logs stored in the customer's environment for up to 30 days, not used for training. Some model providers offer ZDR for specific Advanced AI models, subject to provider approval. Model providers don't have access to customer prompts and responses unless the customer affirmatively chooses to share them. Optional anonymized safety_identifier labels let Google attribute abuse to end users. Grounding logs 3d non-disablable.",
       "sources": [
-        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention"
-      ]
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring"
+      ],
+      "lane": "enterprise",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-11-02",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "B",
+          "note": "No score change. The self-serve abuse-monitoring exception form is no longer documented. Cited page (updated 2026-10-30): 'Only customers whose use of Google Cloud is governed by the Google Cloud Platform Terms of Service are subject to prompt logging for abuse monitoring.' Abuse page: Master Agreement customers 'are exempt from prompt logging for this abuse monitoring by default.' The ZDR path is now contractual (Master Agreement), which fits 1.0. s, f, r unchanged.",
+          "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "B",
+          "note": "No score change. Scope narrowed to exclude the listed Advanced AI and frontier models, which have separate default logging. OpenAI GPT Astra, Sol, Terra, and Luna flagship models log prompts, file inputs, and responses for up to 30 days by default unless the project has provider-approved ZDR. Google-managed Claude Opus 5.6, Fable, Mythos, and CVP-enabled Claude models log up to 30 days by default. Google frontier models in scope now include Gemini Helium and Gemini Helium for cyber. Google states model providers don't access customer prompts and responses unless the customer chooses to share them. The base endpoint keeps 1.0; the excluded model classes are not graded by this row.",
+          "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-12-27"
     },
     {
       "id": "azure-openai-foundry",
@@ -206,7 +451,7 @@
         "iso": "US",
         "name": "United States"
       },
-      "scope": "Azure OpenAI / Foundry, modified abuse monitoring",
+      "scope": "Azure OpenAI / Foundry, modified abuse monitoring (models made available before 2027-01-15 for existing approvals)",
       "score": 1.0,
       "flags": [
         "s",
@@ -217,10 +462,44 @@
       "evidence": "B",
       "default_posture": "no OpenAI access; abuse monitoring w/ flagged-sample human review (automated LLM review default); store duration removed from canonical page",
       "zdr_path": "Limited Access form, account-managed customers; verify via ContentLogging:false",
-      "carve_outs": "automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models",
+      "carve_outs": "automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models. Modified Abuse Monitoring continues for models made available before 2027-01-15 for customers with an existing approval. For models first made available on or after 2027-01-15, Modified Abuse Monitoring will no longer be available, including for customers with an existing approval; those models will be subject to Microsoft's updated approach to data retention, access, and safety monitoring, which is not yet defined. Direct Responses API calls that persist history use service-managed storage (Azure Cosmos DB or Azure Blob Storage), encrypted at rest with the resource's customer-managed key when configured or Microsoft-managed keys otherwise; bring-your-own-data storage is not supported for this state.",
       "sources": [
         "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy"
-      ]
+      ],
+      "lane": "enterprise",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "h",
+            "r"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "h",
+            "r"
+          ],
+          "evidence": "B",
+          "note": "No score change. Modified Abuse Monitoring continues for customers with an existing approval on models made available before 2027-01-15. Models first made available on or after 2027-01-15 will not have Modified Abuse Monitoring and will follow Microsoft's still-undefined updated approach, including for existing approvals. The earlier 30-day notice promise and named model list were removed on 2026-12-16. Also recorded service-managed Responses API storage and its encryption. Current Modified Abuse Monitoring behavior is unchanged, so the score holds for the models still covered.",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-12-27"
     },
     {
       "id": "bedrock-none-mode",
@@ -234,11 +513,44 @@
       "flags": [],
       "evidence": "A",
       "default_posture": "zero operator access; nothing durably written; providers can't see traffic",
-      "zdr_path": "first-class API, SCP-enforceable; retention-requiring models rejected with error",
-      "carve_outs": "OpenAI frontier models: flagged traffic <=30d; covered Anthropic models require provider_data_share",
+      "zdr_path": "first-class API, SCP-enforceable; retention-requiring models are rejected unless a trusted access program such as OpenAI Zero Data Retention (ZDR) makes none available for that model. Customers eligible for Anthropic Enterprise Frontier Safeguards (EFS) can get ZDR for certain Claude models that require data retention. OpenAI ZDR on Bedrock is an opt-in preview for supported models.",
+      "carve_outs": "Mode none: Amazon Bedrock doesn't write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn't share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime.",
       "sources": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
-      ]
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "A",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "A",
+          "note": "No score change. Claude subsection now: 'ZDR for Claude models that require data retention is granted to customers who are eligible for the Enterprise Frontier Safeguards program.' Previously managed by Anthropic. Endpoint scope already excludes retention-requiring models; wording tightened. Approved by Pukar on 2026-11-05; published 2026-12-27.",
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "A",
+          "note": "No score change. Updates observed 2026-11-10 through 2026-12-22. Mode none now states an exception for content flagged as potential CSAM; CSAM statutory duties are part of the universal floor, so no flag is added. Models requiring retention remain unavailable under none unless a trusted access program makes none available. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review or legacy provider_data_share unless approved for ZDR; GPT-6 Cyber and GPT-6.2 Cyber have no ZDR. Recorded OpenAI ZDR preview, separate settings per Bedrock endpoint, and project-level settings.",
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-12-27"
     },
     {
       "id": "mistral-zdr",
@@ -254,11 +566,62 @@
       ],
       "evidence": "B",
       "default_posture": "default 30d rolling abuse logs; EU storage",
-      "zdr_path": "application: paid plans, stated justification, discretionary approval",
-      "carve_outs": "stateless endpoints only; agents/batch/files excluded; Labs models train regardless",
+      "zdr_path": "application: pay-as-you-go, stated justification, discretionary approval",
+      "carve_outs": "stateless endpoints only; Agents, Batch processing files, Conversations, Libraries, /v1/files, Vibe Work, Chat and traces sent to Studio Observability are excluded; Labs and Public Preview models excluded from ZDR. Workflows and Managed Agents send traces to Studio Observability by default (Workflows off with OTEL_ENABLED=false; Managed Agents off with AGENTS_SDK_STUDIO_TRACING_ENABLED=0); SDKs and Vibe Work are opt-in; spans redacted client-side by default; an Org Admin can disable Observability org-wide. Supported stateless ZDR endpoints include /v1/responses and /v1/responses/input_tokens.",
       "sources": [
-        "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
-      ]
+        "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+        "https://docs.mistral.ai/studio/observability/traces/send-traces"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-11-02",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "No score change. ZDR page now lists 'Traces sent to Studio Observability' as out of scope. Send-traces doc: 'Tracing is off by default. No traces are sent until you enable it for each source.' Customer-directed, opt-in stateful storage, already covered by f.",
+          "source": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "No score change. Corrects the 2026-11-02 note: send-traces no longer says tracing is off by default. Now: 'Workflows and Managed Agents send traces by default.' Managed Agents: 'on by default in the Agents SDK worker; AGENTS_SDK_STUDIO_TRACING_ENABLED=0 turns it off'. ZDR page excludes 'Traces sent to Studio Observability'. Feature-scoped stateful path with client-side redaction by default and an org-wide off switch; kept inside f. Approved by Pukar on 2026-11-05; published 2026-12-27.",
+          "source": "https://docs.mistral.ai/studio/observability/traces/send-traces"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "No score change. ZDR is now documented as available on pay-as-you-go (previously paid plans). Public Preview models join Labs models as excluded from ZDR. /v1/responses and /v1/responses/input_tokens were added to the stateless endpoints ZDR covers.",
+          "source": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-12-27"
     },
     {
       "id": "xai-zdr",
@@ -275,10 +638,38 @@
       "evidence": "B",
       "default_posture": "default 30d encrypted storage; ZDR self-serve, confirmed via x-zero-data-retention header",
       "zdr_path": null,
-      "carve_outs": "disables stateful features wholesale; audit event logs continue",
+      "carve_outs": "disables stateful features wholesale; audit event logs continue. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.",
       "sources": [
         "https://docs.x.ai/developers/faq/security"
-      ]
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "r"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 0.5,
+          "flags": [
+            "r"
+          ],
+          "evidence": "B",
+          "note": "No score change. The security FAQ renamed the default endpoint to the global endpoint and moved hostnames from api.x.ai to api.grok.com (observed 2026-12-18). Processing-region terms and retention are unchanged. The FAQ recovered on 2026-12-03 after a fetch failure on 2026-12-02.",
+          "source": "https://docs.x.ai/developers/faq/security"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false,
+      "verified": "2026-12-27"
     },
     {
       "id": "groq-zdr",
@@ -296,7 +687,22 @@
       "carve_outs": "customer assumes abuse-compliance responsibility; US-region storage for anything retained",
       "sources": [
         "https://console.groq.com/docs/your-data"
-      ]
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-11-02"
     },
     {
       "id": "together-default",
@@ -305,18 +711,107 @@
         "iso": "US",
         "name": "United States"
       },
-      "scope": "serverless default",
-      "score": 0.5,
+      "scope": "serverless, organizations with prompt storage on",
+      "score": 3.0,
       "flags": [
         "x"
       ],
-      "evidence": "C",
-      "default_posture": "no storage by default ('supports ZDR'); training/storage opt-in",
-      "zdr_path": "default posture; contractual promise requires enterprise agreement",
-      "carve_outs": "passthrough models forward to upstream policies; no serverless region selection",
+      "evidence": "B",
+      "default_posture": "When an organization admin turns on prompt storage, Together stores prompts and model responses and may use them for product improvements; no published retention window; training is a separate opt-in, off by default. New organizations start with ZDR on (see together-zdr).",
+      "zdr_path": "self-serve: organization privacy settings, turn Prompt storage off (see together-zdr); admins can change privacy settings after the organization's first credit purchase",
+      "carve_outs": "Passthrough models can be turned on only while prompt storage is on. Passthrough providers receive prompts and model responses and handle them under their own data policies. ZDR does not erase data stored before the toggle; deletion of account data takes up to 30 days and is unavailable while the organization has an outstanding balance. Together's privacy policy is the authoritative legal statement of these practices.",
       "sources": [
+        "https://docs.together.ai/docs/privacy-and-security",
+        "https://docs.together.ai/docs/zero-data-retention"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "x"
+          ],
+          "evidence": "C",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-11-02",
+          "kind": "rescore",
+          "score": 3.0,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Docs contradict the seed: 'By default, Together stores the prompts you send and the responses models return, and may use them for product improvements.' Training stays a separate opt-in. No published deletion window, so 3.0 not 2.0. Passthrough on by default keeps x. 0.5 (x) C to 3.0 (x) B; lane zdr to api-default. ZDR posture moves to new row together-zdr.",
+          "source": "https://docs.together.ai/docs/privacy-and-security"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 3.0,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "No score change. New organizations start with ZDR on and prompt storage off (observed 2026-11-23). This row now describes only organizations with prompt storage on, which still store prompts and responses with no published retention window, so it keeps 3.0. The docs do not say whether existing organizations were migrated. Removed the earlier US geo-specific inference note because that text is no longer on the cited privacy page.",
+          "source": "https://docs.together.ai/docs/privacy-and-security"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "together-zdr",
+      "provider": "Together AI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)",
+      "score": 1.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "default_posture": "With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn't write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use.",
+      "zdr_path": "on by default for new organizations; otherwise self-serve: organization privacy settings, turn Prompt storage off; applies from the moment it is enabled",
+      "carve_outs": "Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.",
+      "sources": [
+        "https://docs.together.ai/docs/zero-data-retention",
         "https://docs.together.ai/docs/privacy-and-security"
-      ]
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-11-02",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Split from together-default. Docs: with ZDR enabled, request content 'is not persisted to non-volatile storage'; turning off storage also turns off passthrough models. Fine-tune and batch uploads stay stored until deleted (flag f).",
+          "source": "https://docs.together.ai/docs/zero-data-retention"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "rescore",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "0.5 (f) B to 1.0 (f) B. On 2026-12-22 Together's ZDR page said: 'Together processes prompts and model responses in volatile memory and doesn't write them to persistent storage. To speed up later inference requests, Together can cache intermediate computations derived from your prompts in memory or on disk for up to 24 hours.' A disk cache is a durable write, so the endpoint no longer meets architectural ZDR (0.5). Together still commits not to store prompts and model responses, with the cache as a typed stateful carve-out, which fits 1.0 with f. Also recorded: new organizations start with ZDR on; batch inference files are kept for 7 days; ZDR covers dedicated model inference.",
+          "source": "https://docs.together.ai/docs/zero-data-retention"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-12-27"
     },
     {
       "id": "fireworks-open-models",
@@ -332,11 +827,39 @@
       ],
       "evidence": "B",
       "default_posture": "ZDR by default, volatile memory only",
-      "zdr_path": null,
-      "carve_outs": "Responses API defaults store=true -> 30d; proprietary Fireworks models may log",
+      "zdr_path": "account admins can turn on the Zero Data Retention policy to reject requests and jobs that would persist or log customer content",
+      "carve_outs": "ZDR does not apply to Batch API, which requires dataset storage, or to Responses API when store=true (the default; up to 30d); proprietary Fireworks models may log. Fireworks may send a request to two servers at once for shadow testing or canary releases; both meet the same ZDR requirements. Intermediate processing results may remain in volatile memory only for up to 5 minutes when infrastructure failures require retries.",
       "sources": [
         "https://docs.fireworks.ai/guides/security_compliance/data_handling"
-      ]
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "No score change. Added the Batch API exclusion. Account admins (previously enterprise account admins) can turn on the Zero Data Retention policy. For platform maintenance, Fireworks may duplicate a request to two servers that both meet the same ZDR requirements, and may keep intermediate results in volatile memory only for up to 5 minutes when failures require retries. Processing remains volatile-memory only.",
+          "source": "https://docs.fireworks.ai/guides/security_compliance/data_handling"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-12-27"
     },
     {
       "id": "cerebras",
@@ -354,7 +877,22 @@
       "carve_outs": "absence of a documented safety exception is itself a red flag under the framework",
       "sources": [
         "https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data"
-      ]
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "C",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-11-02"
     },
     {
       "id": "meta-model-api",
@@ -371,7 +909,22 @@
       "zdr_path": "none found",
       "sources": [
         "https://developer.meta.com/ai/"
-      ]
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [],
+          "evidence": "C",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-11-02"
     },
     {
       "id": "deepseek-api-firstparty",
@@ -384,12 +937,1140 @@
       "score": 4.0,
       "flags": [],
       "evidence": "B",
-      "default_posture": "trains on inputs by default (email opt-out); retention up to life of account; PRC storage; group sharing",
+      "default_posture": "API policy (DeepSeek Open Platform Privacy Policy, zh-CN, effective 2026-11-11): inputs and outputs submitted through the API may be used to train and improve models by default, after encryption processing and de-identification, unless there is a separate written agreement; no API opt-out is described. Retention is purpose-based (the shortest time necessary), with network logs kept at least 6 months. A disk context cache is on by default and is usually cleared within a few hours to a few days. Storage is in the PRC; group affiliates may support storage, research and model training",
       "zdr_path": "none",
-      "carve_outs": "US hosts serving DeepSeek weights are different endpoints with different scores",
+      "carve_outs": "US hosts serving DeepSeek weights are different endpoints with different scores. The general English privacy policy (en-US) is the consumer/app policy: it describes an email opt-out from training and retention for as long as an account exists, and does not set terms for API inputs and outputs (the English Open Platform terms link to it for developer account data). No English version of the Open Platform policy exists (the en-US URL returns 404), so the zh-CN text is the source. The Open Platform policy states its scope as processing within mainland China",
       "sources": [
+        "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
+        "https://api-docs.deepseek.com/guides/kv_cache",
         "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 4.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-09",
+          "kind": "note",
+          "score": 4.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "No score change. Added the Open Platform Privacy Policy (zh-CN; published 2026-11-04, effective 2026-11-11), the API-specific policy, as a source. Section 7.2: inputs and outputs submitted through the Open Platform may be used to develop, train, evaluate and improve models unless otherwise agreed in writing, after encryption processing and de-identification; no API opt-out is described. Retention is purpose-based, with network logs kept at least 6 months; storage is in the PRC. The context caching guide says the disk cache is enabled by default and cleared 'usually within a few hours to a few days'. The general en-US policy is now labeled the consumer/app policy; the email opt-out and account-lifetime retention in the old note came from it. 4.0 (open intake) already fits. Prompted by a third-party tip.",
+          "source": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mistral-default",
+      "provider": "Mistral",
+      "origin": {
+        "iso": "FR",
+        "name": "France"
+      },
+      "scope": "first-party API, default",
+      "score": 2.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "30d rolling abuse logs; EU storage; no training on API traffic in the published ZDR docs.",
+      "zdr_path": "application: pay-as-you-go, stated justification, discretionary approval",
+      "carve_outs": "agents, batch, and files sit outside the ZDR path; Labs models train regardless. Labs and Public Preview models are excluded from ZDR.",
+      "sources": [
+        "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 2.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "No score change. ZDR is now documented as available on pay-as-you-go (previously paid plans), and Public Preview models are excluded from ZDR along with Labs models. /v1/responses and /v1/responses/input_tokens were added to the endpoints ZDR covers. Default retention is unchanged.",
+          "source": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "xai-default",
+      "provider": "xAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "first-party API, default",
+      "score": 2.0,
+      "flags": [],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "30d encrypted storage of content unless the ZDR toggle is on.",
+      "zdr_path": "self-serve ZDR toggle; confirmed via x-zero-data-retention header",
+      "carve_outs": "audit event logs continue under both postures. The global endpoint, https://api.grok.com, does not guarantee a processing region; the US regional endpoint, https://us.api.grok.com/v1, keeps request handling, inference, moderation, and retained request data in the US for supported models.",
+      "sources": [
+        "https://docs.x.ai/developers/faq/security"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "No score change. The security FAQ renamed the default endpoint to the global endpoint and moved hostnames from api.x.ai to api.grok.com (observed 2026-12-18). Processing-region terms and retention are unchanged. The FAQ recovered on 2026-12-03 after a fetch failure on 2026-12-02.",
+          "source": "https://docs.x.ai/developers/faq/security"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false
+    },
+    {
+      "id": "groq-default",
+      "provider": "Groq",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "first-party API, default",
+      "score": 2.0,
+      "flags": [],
+      "evidence": "B",
+      "verified": "2026-08-25",
+      "default_posture": "possible <=30d reliability and abuse logs unless the ZDR toggle is on.",
+      "zdr_path": "self-serve console toggle, all customers",
+      "carve_outs": "US-region storage for anything retained",
+      "sources": [
+        "https://console.groq.com/docs/your-data"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "openrouter-default",
+      "provider": "OpenRouter",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "hop, default routing",
+      "score": 3.0,
+      "flags": [
+        "x"
+      ],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "OpenRouter itself does not store prompts unless you opt in or content is flagged as potential CSAM (screened in flight on all traffic). Default routing can land on providers that retain or train. If a provider policy is unclear, OpenRouter assumes retain-and-train.",
+      "zdr_path": "account privacy settings, guardrails, or per-request provider.zdr=true",
+      "carve_outs": "Plugins and tools are outside ZDR enforcement; anonymous prompt categorization is sampled; CSAM-flagged content may be retained for human review and shared for legal duties such as NCMEC reports.",
+      "sources": [
+        "https://openrouter.ai/docs/guides/privacy/data-collection",
+        "https://openrouter.ai/docs/guides/features/zdr"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-11-02",
+          "kind": "note",
+          "score": 3.0,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "No score change. Data-collection page: 'OpenRouter will screen inference requests, including ZDR traffic, for child sexual abuse material (CSAM) in flight.' and 'We share it only to deliver the service or meet legal duties, such as NCMEC reports.' CSAM duties sit in the universal floor. Google Safety Retention does not move a 3.0 hop that already routes to retaining providers.",
+          "source": "https://openrouter.ai/docs/guides/privacy/data-collection"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 3.0,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "No score change. Safety Retention tiers (11-03) and BYOK Vertex ZDR declaration (11-05) do not move a 3.0 hop that already routes to retaining providers. Approved by Pukar on 2026-11-05; published 2026-12-27.",
+          "source": "https://openrouter.ai/docs/guides/features/zdr"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false
+    },
+    {
+      "id": "openrouter-zdr",
+      "provider": "OpenRouter",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "hop, zdr enforced, self-serve default (Safety Retention allowed)",
+      "score": 3.0,
+      "flags": [
+        "s",
+        "f",
+        "x"
+      ],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "zdr:true follows the account setting. Self-serve accounts that have not chosen allow Safety Retention, so ZDR-enforced requests can route to Safety Retention endpoints where 'OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.' No training. No retention window is published for non-Google Safety Retention endpoints; Google's is up to 90 days for classifier-flagged prompts.",
+      "zdr_path": "set account privacy to ZDR only (see openrouter-zdr-only); enterprise accounts default to ZDR only",
+      "carve_outs": "Safety Retention endpoints (Google and all other models) admitted by default on self-serve; CSAM screening in flight on all traffic with retention of flagged content and legal-duty sharing (NCMEC); plugins and web search keep their own policies; implicit prompt cache not treated as retention; upstream ZDR is claimed, not verified here.",
+      "sources": [
+        "https://openrouter.ai/docs/guides/features/zdr",
+        "https://openrouter.ai/docs/guides/privacy/data-collection"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "rescore",
+          "score": 3.0,
+          "flags": [
+            "s",
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "ZDR now 'no routine storage ... apart from the CSAM exception'. New Safety Retention tier: 'OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.' 'If you haven't chosen, self-serve accounts allow Safety Retention and enterprise accounts use ZDR only.' Default zdr:true admits unflagged retention with no published window for non-Google endpoints; no training, so 3.0 with s. 0.5 (f,x) B to 3.0 (s,f,x) B; lane zdr to api-default. ZDR-only posture moves to openrouter-zdr-only. Approved by Pukar on 2026-11-05; published 2026-12-27.",
+          "source": "https://openrouter.ai/docs/guides/features/zdr"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 3.0,
+          "flags": [
+            "s",
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "No score change. OpenRouter renamed the display name of the xAI model group from SpaceXAI to SpaceXSI (observed 2026-11-20); the API field remains enforce_zdr_xai. Retention behavior was unchanged.",
+          "source": "https://openrouter.ai/docs/guides/features/zdr"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "openrouter-zdr-only",
+      "provider": "OpenRouter",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "hop, zdr enforced, account set to ZDR only (enterprise default)",
+      "score": 0.5,
+      "flags": [
+        "f",
+        "x"
+      ],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "With ZDR only, 'Safety Retention endpoints are excluded, so some models may be unavailable.' ZDR here means 'no routine storage of prompts or responses after processing, apart from the CSAM exception described on this page.' Still third-party plaintext.",
+      "zdr_path": "account privacy setting ZDR only (default for enterprise accounts); guardrails can only be stricter",
+      "carve_outs": "CSAM screening in flight with retention of flagged content (universal floor); Vertex via BYOK counts as ZDR only on the customer's own declaration ('Declare ZDR on your BYOK key'), not verified by OpenRouter; plugins and web search keep their own policies; upstream ZDR is claimed, not verified here.",
+      "sources": [
+        "https://openrouter.ai/docs/guides/features/zdr",
+        "https://openrouter.ai/docs/guides/privacy/data-collection"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-12-27",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Split from openrouter-zdr. Holds the prior 0.5 (f,x) B posture for accounts set to ZDR only, which excludes Safety Retention endpoints. BYOK Vertex ZDR rests on customer self-declaration, noted in carve_outs. Approved by Pukar on 2026-11-05; published 2026-12-27.",
+          "source": "https://openrouter.ai/docs/guides/features/zdr"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "moonshot-kimi-api",
+      "provider": "Moonshot",
+      "origin": {
+        "iso": "CN",
+        "name": "China"
+      },
+      "scope": "Kimi API, first-party",
+      "score": 4.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "Kimi privacy policy (updated 2026-11-25, operated by NOVASCENT PRIVATE LIMITED): user content, including prompts, is processed to provide and improve the services, including training and optimizing AI models. The policy applies to Kimi Open Platform to the extent Kimi processes personal information as a controller for limited purposes. Retention is purpose-based (only as long as necessary); no storage country is named.",
+      "zdr_path": "none found; users may contact Kimi to request an opt-out from model training",
+      "carve_outs": "The privacy policy does not apply to processing on behalf of enterprise customers, including Kimi Business and Kimi Open Platform. The API help page previously said API inputs and outputs will not be used to train or improve Kimi models; as of the 2026-12-25 check that URL shows the help search page, so the earlier claim could not be rechecked. Files persist until deleted. Content safety review exists. Mainland moonshot.cn not scored separately.",
+      "sources": [
+        "https://platform.kimi.ai/docs/agreement/userprivacy.md",
+        "https://www.kimi.com/en/help/kimi-api/api-data-security"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 4.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 4.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "No score change. The cited privacy policy was replaced (updated 2026-11-25, observed 2026-11-26). It is now a general Kimi privacy policy operated by NOVASCENT PRIVATE LIMITED, applying to Open Platform to the extent Kimi processes personal information as a controller, and not to processing on behalf of enterprise customers. It still describes training on user content, with a request-based opt-out, and purpose-based retention with no named storage country. The API help page, which previously said API data is not used for training, now shows the help search page and could not be rechecked. Kept 4.0 because the published policy still allows training on user content.",
+          "source": "https://platform.kimi.ai/docs/agreement/userprivacy.md"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false
+    },
+    {
+      "id": "alibaba-qwen-model-studio",
+      "provider": "Alibaba",
+      "origin": {
+        "iso": "CN",
+        "name": "China"
+      },
+      "scope": "Qwen / Model Studio API",
+      "score": 3.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "verified": "2026-08-25",
+      "default_posture": "Privacy notice: will never use your data for model training. FAQ: Model Studio stores data generated from model and application calls. No published deletion window for standard chat traffic.",
+      "zdr_path": "none found",
+      "carve_outs": "Responses / batch / task APIs store state (batch results 30d; async tasks 24h); region-selectable storage including Beijing",
+      "sources": [
+        "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
+        "https://www.alibabacloud.com/help/en/model-studio/faq-about-alibaba-cloud-model-studio"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "z-ai-api",
+      "provider": "Z.AI",
+      "origin": {
+        "iso": "CN",
+        "name": "China"
+      },
+      "scope": "international Model API (api.z.ai), not mainland BigModel",
+      "score": 3.0,
+      "flags": [
+        "s"
+      ],
+      "evidence": "A",
+      "verified": "2026-12-27",
+      "default_posture": "API DPA: Business User Data in API inputs and outputs is retained as necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or policy violations, comply with law or legal process, or address feedback or troubleshooting requests. No retention window is stated. No training on this data except as necessary to prevent abuse, maintain safety and security, improve safety mechanisms, or address feedback or troubleshooting requests.",
+      "zdr_path": "separate written agreement specifying different storage or retention terms, including zero data retention",
+      "carve_outs": "Consumer chat is a different posture. End User Content may also be used as necessary to operate, maintain, and improve the Services. Abuse and legal uses remain. Mainland bigmodel.cn is not this row. Processing stated generally as Singapore.",
+      "sources": [
+        "https://docs.z.ai/legal-agreement/privacy-policy",
+        "https://docs.z.ai/legal-agreement/terms-of-use"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s"
+          ],
+          "evidence": "A",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "rescore",
+          "score": 3.0,
+          "flags": [
+            "s"
+          ],
+          "evidence": "A",
+          "note": "1.0 (s) A to 3.0 (s) A; lane zdr to api-default. The DPA and Additional Terms (updated 2026-12-05, observed 2026-12-07) no longer say API inputs and outputs are not saved on servers. Z.ai now retains API inputs and outputs as necessary to provide the API, address abuse, fraud, security incidents, or policy violations, comply with law, or address feedback or troubleshooting requests. No retention window is stated. Training is limited to abuse prevention, safety and security, improving safety mechanisms, and feedback or troubleshooting. Graded 3.0 rather than 4.0 because general model training remains prohibited; the limited training exceptions are recorded here. ZDR now requires a separate written agreement.",
+          "source": "https://docs.z.ai/legal-agreement/privacy-policy"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "nvidia-api-catalog",
+      "provider": "NVIDIA",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "API Catalog / hosted NIM trial",
+      "score": 4.0,
+      "flags": [
+        "s",
+        "x"
+      ],
+      "evidence": "A",
+      "verified": "2026-08-25",
+      "default_posture": "Trial ToS: User Content and Generated Content are collected to improve NVIDIA products and services, including AI models.",
+      "zdr_path": null,
+      "carve_outs": "Self-hosted NIM is a different endpoint. Fine-tune uploads may be stored 30 days. Abuse and fraud logging uses subprocessors.",
+      "sources": [
+        "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 4.0,
+          "flags": [
+            "s",
+            "x"
+          ],
+          "evidence": "A",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "cohere-saas-default",
+      "provider": "Cohere",
+      "origin": {
+        "iso": "CA",
+        "name": "Canada"
+      },
+      "scope": "SaaS Platform API, default",
+      "score": 4.0,
+      "flags": [
+        "s",
+        "h",
+        "r",
+        "x"
+      ],
+      "evidence": "B",
+      "verified": "2026-08-25",
+      "default_posture": "SaaS logs prompts and generations for 30 days. Training use is an opt-out dashboard toggle, so prompts train unless turned off.",
+      "zdr_path": "Enterprise-approved ZDR via support@cohere.com",
+      "carve_outs": "Enterprise Data Commitments do not apply to trial keys. Flagged misuse may be retained and reviewed. Private deployments receive no prompts.",
+      "sources": [
+        "https://cohere.com/enterprise-data-commitments"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 4.0,
+          "flags": [
+            "s",
+            "h",
+            "r",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false
+    },
+    {
+      "id": "cohere-zdr",
+      "provider": "Cohere",
+      "origin": {
+        "iso": "CA",
+        "name": "Canada"
+      },
+      "scope": "SaaS API, ZDR approved",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "r"
+      ],
+      "evidence": "B",
+      "verified": "2026-08-25",
+      "default_posture": "Approved enterprise ZDR: Cohere does not log prompts or generations. Usage metadata still collected. Abuse monitoring is weaker.",
+      "zdr_path": null,
+      "carve_outs": "Not self-serve. Usage data still received. Private and partner deployments are a different isolation path.",
+      "sources": [
+        "https://cohere.com/enterprise-data-commitments"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "r"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false
+    },
+    {
+      "id": "perplexity-api",
+      "provider": "Perplexity",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Chat Completions / Sonar API",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "Published ZDR for the Chat Completions API: no prompt or response retain, no training, billing metadata only.",
+      "zdr_path": null,
+      "carve_outs": "Covers the API only, not the consumer search product. Compute hosted on AWS in North America. Perplexity states that ZDR is not the default: it is available only to eligible customers through an account-level configuration under a written agreement. The Embeddings API is a separate feature and applies ZDR by default; it is outside this row.",
+      "sources": [
+        "https://docs.perplexity.ai/docs/resources/privacy-security"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "No score change. Recorded that the Embeddings API applies ZDR by default, as an exception to Perplexity's statement that ZDR is otherwise available only to eligible customers under a written agreement. This row covers Chat Completions / Sonar API. Also noted that Perplexity API models generally apply machine-readable watermarking or Content Credentials under the EU AI Act, which does not change retention.",
+          "source": "https://docs.perplexity.ai/docs/resources/privacy-security"
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false
+    },
+    {
+      "id": "minimax-api",
+      "provider": "MiniMax",
+      "origin": {
+        "iso": "CN",
+        "name": "China"
+      },
+      "scope": "Open Platform first-party API",
+      "score": 4.0,
+      "flags": [
+        "s"
+      ],
+      "evidence": "B",
+      "verified": "2026-08-25",
+      "default_posture": "Terms authorize use of input and generated content to develop and improve services. Privacy gives no fixed deletion window.",
+      "zdr_path": null,
+      "carve_outs": "A line about not using personal data to profile consumers is not a no-training promise. No published ZDR.",
+      "sources": [
+        "https://platform.minimax.io/protocol/terms-of-service",
+        "https://platform.minimax.io/protocol/privacy-policy"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 4.0,
+          "flags": [
+            "s"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "proprietary",
+      "self_host": false
+    },
+    {
+      "id": "huggingface-inference-router",
+      "provider": "Hugging Face",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Inference Providers hop",
+      "score": 3.0,
+      "flags": [
+        "x"
+      ],
+      "evidence": "B",
+      "verified": "2026-08-25",
+      "default_posture": "Hugging Face does not store request bodies or responses when routing and does not store user data for training. Default routing still forwards plaintext to upstream providers.",
+      "zdr_path": null,
+      "carve_outs": "Debug logs up to 30 days without user data. Dedicated Inference Endpoints are a different product. Score is the hop, not each partner.",
+      "sources": [
+        "https://huggingface.co/docs/inference-providers/en/security"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "provider": "Cloudflare",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Workers AI API",
+      "score": 1.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "verified": "2026-12-27",
+      "default_posture": "Published zero data retention for standard inference: inputs and outputs are not retained after they are no longer needed to process the request, subject to limited safety, security and legal exceptions. No training on Customer Content. Operational metadata (ids, timestamps, sizes, token counts) retained, excluding content.",
+      "zdr_path": null,
+      "carve_outs": "Storage you direct or that a selected stateful feature needs is outside the commitment: R2, KV, Durable Objects, Vectorize, AI Gateway logging or caching, application logs, async or batch, file or adapter uploads. AI Gateway routes to third parties retain under their own terms.",
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "rescore",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Page updated Oct 16, 2026 adds a ZDR commitment: 'For standard inference requests that do not invoke a stateful feature, Cloudflare does not retain inputs or outputs after they are no longer needed to process the request and deliver the response, subject to the limited exceptions below.' Closes the seed gap (no deletion window). Policy promise, not an architectural statement, and stateful features are not blocked, so 1.0 not 0.5. Stateful carve-outs keep f. 3.0 (f) B to 1.0 (f) B; lane api-default to zdr. Approved by Pukar on 2026-11-05; published 2026-12-27.",
+          "source": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "replicate-api",
+      "provider": "Replicate",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Predictions API, not the web UI",
+      "score": 2.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "verified": "2026-08-25",
+      "default_posture": "API prediction inputs, outputs, files, and logs are automatically removed after one hour by default.",
+      "zdr_path": null,
+      "carve_outs": "Web-interface predictions are kept indefinitely. Fine-tunes are a different store.",
+      "sources": [
+        "https://replicate.com/docs/topics/predictions/data-retention"
+      ],
+      "lane": "api-default",
+      "ledger": [
+        {
+          "date": "2026-08-24",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from published documentation.",
+          "source": null
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "nodecode-cyber-v1",
+      "provider": "Nodecode",
+      "origin": {
+        "iso": "NL",
+        "name": "Netherlands"
+      },
+      "scope": "Cyber v1",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "C",
+      "default_posture": "Self-attested memory-only ZDR by default on paid Cyber v1 requests: no prompt or output logging, and the KV prefix cache lives in volatile memory only, with a per-organization cache salt and 30-minute idle expiry. Billing and usage metadata (timestamp, key, model, token counts, duration, cost) is kept until the account is closed; free keys also log a TLS handshake fingerprint. Operator: Foresight Labs (Netherlands, KVK 97182214)",
+      "zdr_path": "Default for paid requests on Cyber v1; no toggle or enterprise agreement. The terms say a signed agreement prevails where it differs from them.",
+      "carve_outs": "No DPA and no independent audit or attestation is published; scored from the vendor's own pages (evidence C). Prompt caching is a stateful feature (flag f). Nodecode's privacy policy says the models run on servers it owns or rents in the EU. Its EU LLM API page says paid accounts run on GPU servers it operates in the EU, and also says 'we can keep your account on EU servers'. Several other pages removed earlier statements that requests are processed in Europe. The privacy policy mentions transfers outside the EU under the EU-US Data Privacy Framework or standard contractual clauses. Website and account data include first-visit referral information and a 30-day attribution cookie. With a bring-your-own-key (BYOK) setup, prompts go straight to the customer's own provider under that provider's policy. Serves abliterated DeepSeek V4.1 Flash weights (third-party open weights). Listed on the vendor's submission; not an endorsement",
+      "sources": [
+        "https://nodecode.ai/zero-data-retention",
+        "https://nodecode.ai/eu-llm-api",
+        "https://nodecode.ai/privacy",
+        "https://nodecode.ai/terms"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-12-09",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "C",
+          "note": "Listed from the vendor's own published pages (ZDR page, EU LLM API page, privacy and terms). Self-attested: no DPA, no audit, no attestation. Scored 0.5 (f) with evidence C.",
+          "source": "https://nodecode.ai/zero-data-retention"
+        },
+        {
+          "date": "2026-12-27",
+          "kind": "note",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "C",
+          "note": "No score change. Updated hosting and location wording. Nodecode dropped the earlier EU and US pool description (2026-12-21), then changed 'our own hardware in Europe' to servers it owns or rents in the EU and removed some Europe-specific processing statements (2026-12-24). Memory-only retention claims are unchanged, so the endpoint keeps 0.5 (f) with evidence C. Rented servers alone do not establish that another party receives prompt content, so no subprocessor flag was added. Also recorded referral and attribution data added to the privacy policy on 2026-12-10; this is website and account data, not prompt content.",
+          "source": "https://nodecode.ai/privacy"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true,
+      "verified": "2026-12-27"
+    }
+  ],
+  "vendors": {
+    "OpenAI": {
+      "artifacts": [
+        {
+          "url": "https://trust.openai.com/",
+          "kind": "trust-center",
+          "label": "Trust Portal"
+        },
+        {
+          "url": "https://openai.com/security-and-privacy/",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "Anthropic": {
+      "artifacts": [
+        {
+          "url": "https://trust.anthropic.com/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        }
+      ]
+    },
+    "Google": {
+      "artifacts": [
+        {
+          "url": "https://cloud.google.com/trust-center",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://cloud.google.com/compliance",
+          "kind": "compliance",
+          "label": "Compliance"
+        }
+      ]
+    },
+    "Microsoft": {
+      "artifacts": [
+        {
+          "url": "https://www.microsoft.com/en-us/trust-center",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://servicetrust.microsoft.com/",
+          "kind": "trust-center",
+          "label": "Service Trust Portal"
+        }
+      ]
+    },
+    "AWS": {
+      "artifacts": [
+        {
+          "url": "https://aws.amazon.com/trust-center/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://aws.amazon.com/compliance/",
+          "kind": "compliance",
+          "label": "Compliance"
+        },
+        {
+          "url": "https://aws.amazon.com/security/",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "Groq": {
+      "artifacts": [
+        {
+          "url": "https://trust.groq.com/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://groq.com/security",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "Mistral": {
+      "artifacts": [
+        {
+          "url": "https://trust.mistral.ai/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        }
+      ]
+    },
+    "xAI": {
+      "artifacts": [
+        {
+          "url": "https://trust.x.ai/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://x.ai/security",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "Fireworks AI": {
+      "artifacts": [
+        {
+          "url": "https://trust.fireworks.ai/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://docs.fireworks.ai/guides/security_compliance/data_security",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "Together AI": {
+      "artifacts": [
+        {
+          "url": "https://trust.together.ai/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        }
+      ]
+    },
+    "Cerebras": {
+      "artifacts": [
+        {
+          "url": "https://trust.cerebras.ai/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        }
+      ]
+    },
+    "DeepSeek": {
+      "artifacts": [
+        {
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+          "kind": "privacy",
+          "label": "Privacy"
+        }
+      ]
+    },
+    "Meta": {
+      "artifacts": [],
+      "note": "No public trust center on file."
+    },
+    "Cohere": {
+      "artifacts": [
+        {
+          "url": "https://trustcenter.cohere.com/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://cohere.com/security",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "NVIDIA": {
+      "artifacts": [
+        {
+          "url": "https://www.nvidia.com/en-us/ai-trust-center/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://www.nvidia.com/en-us/ai-trust-center/security-compliance/",
+          "kind": "compliance",
+          "label": "Compliance"
+        },
+        {
+          "url": "https://www.nvidia.com/en-us/security/",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "OpenRouter": {
+      "artifacts": [
+        {
+          "url": "https://trust.openrouter.ai/",
+          "kind": "trust-center",
+          "label": "Trust Portal"
+        }
+      ]
+    },
+    "Moonshot": {
+      "artifacts": [
+        {
+          "url": "https://www.kimi.com/en/help/kimi-api/api-data-security",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "Alibaba": {
+      "artifacts": [
+        {
+          "url": "https://www.alibabacloud.com/en/trust-center",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://www.alibabacloud.com/en/trust-center/compliance",
+          "kind": "compliance",
+          "label": "Compliance"
+        }
+      ]
+    },
+    "Z.AI": {
+      "artifacts": [
+        {
+          "url": "https://docs.z.ai/legal-agreement/privacy-policy",
+          "kind": "privacy",
+          "label": "Privacy"
+        }
+      ]
+    },
+    "Perplexity": {
+      "artifacts": [
+        {
+          "url": "https://trust.perplexity.ai/",
+          "kind": "trust-center",
+          "label": "Trust Center"
+        },
+        {
+          "url": "https://www.perplexity.ai/hub/security",
+          "kind": "security",
+          "label": "Security"
+        }
+      ]
+    },
+    "MiniMax": {
+      "artifacts": [
+        {
+          "url": "https://www.minimax.io/privacy-policy-v2.html",
+          "kind": "privacy",
+          "label": "Privacy"
+        }
+      ]
+    },
+    "Hugging Face": {
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/docs/hub/security",
+          "kind": "security",
+          "label": "Security"
+        },
+        {
+          "url": "https://huggingface.co/docs/inference-endpoints/en/security",
+          "kind": "compliance",
+          "label": "Compliance"
+        }
+      ]
+    },
+    "Cloudflare": {
+      "artifacts": [
+        {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "kind": "trust-center",
+          "label": "Trust Hub"
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/",
+          "kind": "compliance",
+          "label": "Compliance"
+        }
+      ]
+    },
+    "Replicate": {
+      "artifacts": [
+        {
+          "url": "https://replicate.com/privacy",
+          "kind": "privacy",
+          "label": "Privacy"
+        }
+      ]
+    },
+    "Nodecode": {
+      "artifacts": [
+        {
+          "url": "https://nodecode.ai/privacy",
+          "kind": "privacy",
+          "label": "Privacy"
+        },
+        {
+          "url": "https://nodecode.ai/terms",
+          "kind": "terms",
+          "label": "Terms"
+        }
       ]
     }
-  ]
+  }
 }
