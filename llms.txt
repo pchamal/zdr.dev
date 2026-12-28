@@ -13,7 +13,7 @@ Zero data retention (ZDR) is the claim that an AI endpoint does not keep the pro
 - 0.0 Sovereign (earned, never bought; none issued in the seed)
 
 ## Seed
-36 endpoints. Last verified 2026-12-27. No 0.0 issued.
+37 endpoints. Last verified 2026-12-28. No 0.0 issued.
 
 ## Pages
 - https://zdr.dev/
@@ -29,6 +29,7 @@ Zero data retention (ZDR) is the claim that an AI endpoint does not keep the pro
 
 ## Endpoint dossiers
 - https://zdr.dev/e/alibaba-qwen-model-studio.html
+- https://zdr.dev/e/alibaba-qwen-model-studio-zdr.html
 - https://zdr.dev/e/anthropic-api-default.html
 - https://zdr.dev/e/anthropic-api-zdr-noncovered.html
 - https://zdr.dev/e/anthropic-covered-models.html

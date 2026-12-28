@@ -1,5 +1,5 @@
 {
-  "last_verified": "2026-12-27",
+  "last_verified": "2026-12-28",
   "scale_direction": "countdown: lower is better",
   "universal_floor": "legal process, CSAM statutory duties, operational metadata apply at every score above 0.0",
   "scores": [
@@ -1317,17 +1317,19 @@
         "name": "China"
       },
       "scope": "Qwen / Model Studio API",
-      "score": 3.0,
+      "score": 2.0,
       "flags": [
+        "s",
         "f"
       ],
       "evidence": "B",
-      "verified": "2026-08-25",
-      "default_posture": "Privacy notice: will never use your data for model training. FAQ: Model Studio stores data generated from model and application calls. No published deletion window for standard chat traffic.",
-      "zdr_path": "none found",
-      "carve_outs": "Responses / batch / task APIs store state (batch results 30d; async tasks 24h); region-selectable storage including Beijing",
+      "verified": "2026-12-28",
+      "default_posture": "Privacy notice: will never use your data for model training; 'By default, Model Studio retains prompts and responses for model inference.' Data retention policy: 'By default, user data (prompts and responses) of the model inference service is retained for no more than 30 days, and the retention period may be extended where required by law or where necessary to protect the security of the service.'",
+      "zdr_path": "ZDR for enterprise customers on the international site, enabled per workspace through an Alibaba Cloud account manager; scored separately as alibaba-qwen-model-studio-zdr",
+      "carve_outs": "Stateful features (such as conversation storage and files) are retained until the customer deletes them. Content judged non-compliant by content security review may be retained for up to 2 years. Responses / batch / task APIs store state (batch results 30d; async tasks 24h); region-selectable storage including Beijing.",
       "sources": [
         "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
+        "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy",
         "https://www.alibabacloud.com/help/en/model-studio/faq-about-alibaba-cloud-model-studio"
       ],
       "lane": "api-default",
@@ -1342,6 +1344,60 @@
           "evidence": "B",
           "note": "Seeded from published documentation.",
           "source": null
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "rescore",
+          "score": 2.0,
+          "flags": [
+            "s",
+            "f"
+          ],
+          "evidence": "B",
+          "note": "3.0 (f) B to 2.0 (s,f) B. Alibaba published a Model Studio Data Retention Policy (in-page update 2026-12-22) and on 2026-12-28 the privacy notice began linking to it. Default inference prompts and responses are 'retained for no more than 30 days', extendable where required by law or for service security. A defined window under 90 days fits Bounded retention (2.0). Flag s added: content judged non-compliant by content security review is retained for up to 2 years.",
+          "source": "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy"
+        }
+      ],
+      "license": "open-weight",
+      "self_host": true
+    },
+    {
+      "id": "alibaba-qwen-model-studio-zdr",
+      "provider": "Alibaba",
+      "origin": {
+        "iso": "CN",
+        "name": "China"
+      },
+      "scope": "Qwen / Model Studio API, international site, workspace with ZDR enabled, ZDR-supported models",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "f",
+        "r"
+      ],
+      "evidence": "B",
+      "verified": "2026-12-28",
+      "default_posture": "For ZDR-supported models in a ZDR-enabled workspace, 'customer prompts and model responses are not written to persistent storage and are deleted immediately after processing is completed', apart from an encrypted cache window of no more than 24 hours by default. Not used for training without authorization.",
+      "zdr_path": "enterprise customers on the international site (regions outside the Chinese mainland) apply through an Alibaba Cloud account manager; enabled per workspace",
+      "carve_outs": "Encrypted cache window up to 24 hours by default. Stateful features (input and output files, images) retained until deleted, or deleted within 48 hours. Models without ZDR support called from a ZDR workspace fall back to the default policy and are not blocked. Not covered: application calling (Agent, Workflow), RAG / knowledge base, batch and async task APIs, Model Experience Center, and third-party models shown on Model Studio. Content security review stays on; content judged non-compliant may be retained for up to 2 years. Alibaba may suspend ZDR eligibility for specific models or an account after written notice. Metadata and runtime logs follow the international privacy policy.",
+      "sources": [
+        "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy",
+        "https://www.alibabacloud.com/help/en/model-studio/privacy-notice"
+      ],
+      "lane": "zdr",
+      "ledger": [
+        {
+          "date": "2026-12-28",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "f",
+            "r"
+          ],
+          "evidence": "B",
+          "note": "Split from alibaba-qwen-model-studio after Alibaba published a Model Studio Data Retention Policy with a ZDR option. Contractual ZDR (1.0) rather than architectural (0.5): non-ZDR models and unsupported features are not blocked in a ZDR workspace, and a cache window of up to 24 hours applies. Flags: s (non-compliant content retained up to 2 years), f (files, batch, agents, RAG excluded), r (Alibaba may suspend ZDR eligibility after written notice).",
+          "source": "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy"
         }
       ],
       "license": "open-weight",

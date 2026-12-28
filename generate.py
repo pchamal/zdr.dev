@@ -58,6 +58,7 @@ LABELS = {
     "openrouter-zdr-only": "openrouter/api · zdr only",
     "moonshot-kimi-api": "moonshot/kimi-api · first-party",
     "alibaba-qwen-model-studio": "alibaba/qwen · model studio",
+    "alibaba-qwen-model-studio-zdr": "alibaba/qwen · model studio zdr",
     "z-ai-api": "z.ai/api · international",
     "nvidia-api-catalog": "nvidia/api-catalog · trial",
     "cohere-saas-default": "cohere/api · default",
