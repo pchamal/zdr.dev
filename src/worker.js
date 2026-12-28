@@ -1,0 +1,132 @@
+// zdr.dev lead + subscribe handler. Deployed 2026-11-02.
+// Stores each submission in KV (so nothing is lost if mail fails) and sends
+// a plain-text notification through Cloudflare Email Routing.
+import { EmailMessage } from "cloudflare:email";
+
+const FROM = "leads@zdr.dev";
+const MAX = 2000;
+
+function clean(v, n = 300) {
+  return String(v == null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, n).trim();
+}
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  });
+}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Lightweight rate limit: per hashed IP, per path, per hour, counted in KV.
+// No cookies; the raw IP is never stored.
+const RATE_LIMIT = 5;
+async function ipHash(request) {
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const data = new TextEncoder().encode("zdr.dev-rl:" + ip);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function rateLimited(request, env, path) {
+  const hour = new Date().toISOString().slice(0, 13);
+  const key = `rl:${path}:${hour}:${await ipHash(request)}`;
+  const n = parseInt((await env.LEADS.get(key)) || "0", 10);
+  if (n >= RATE_LIMIT) return true;
+  await env.LEADS.put(key, String(n + 1), { expirationTtl: 3600 });
+  return false;
+}
+
+async function readBody(request) {
+  const type = request.headers.get("content-type") || "";
+  if (type.includes("application/json")) return await request.json();
+  const fd = await request.formData();
+  return Object.fromEntries(fd.entries());
+}
+
+async function notify(env, subject, lines) {
+  if (!env.LEAD_MAIL) return;
+  const id = crypto.randomUUID();
+  const raw = [
+    `From: zdr.dev leads <${FROM}>`,
+    `To: ${env.LEAD_MAIL_TO || "expert@zdr.dev"}`,
+    `Subject: ${clean(subject, 200)}`,
+    `Message-ID: <${id}@zdr.dev>`,
+    `Date: ${new Date().toUTCString()}`,
+    "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=utf-8",
+    "",
+    ...lines,
+  ].join("\r\n");
+  // destination is fixed by the send_email binding in wrangler.jsonc
+  await env.LEAD_MAIL.send(new EmailMessage(FROM, env.LEAD_MAIL_TO || "pch@agi.security", raw));
+}
+
+async function handleLead(request, env) {
+  const f = await readBody(request);
+  if (clean(f.company_site)) return json({ ok: true }); // honeypot
+  const email = clean(f.email, 254);
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: "email" }, 400);
+  const rec = {
+    kind: "lead",
+    at: new Date().toISOString(),
+    email,
+    help: clean(f.help),
+    provider: clean(f.provider),
+    endpoint: clean(f.endpoint, 120),
+    decision: clean(f.decision, 40),
+    notes: String(f.notes || "").slice(0, MAX),
+    page: clean(f.page, 300),
+    country: request.cf && request.cf.country,
+  };
+  const key = `lead:${rec.at}:${crypto.randomUUID()}`;
+  await env.LEADS.put(key, JSON.stringify(rec));
+  try {
+    await notify(env, `ZDR conversation request${rec.provider ? " · " + rec.provider : ""}`, [
+      `Email: ${rec.email}`,
+      `Help need: ${rec.help}`,
+      `Provider: ${rec.provider || "(not specified)"}`,
+      `Endpoint: ${rec.endpoint || "(not specified)"}`,
+      `Decision date: ${rec.decision || "(not specified)"}`,
+      `From page: ${rec.page || "(unknown)"}`,
+      "",
+      rec.notes || "(no notes)",
+      "",
+      `KV key: ${key}`,
+    ]);
+    console.log("lead mail sent", key);
+  } catch (e) {
+    console.log("lead mail error", key, e && e.message);
+    // Stored in KV already; do not fail the visitor.
+  }
+  return json({ ok: true });
+}
+
+async function handleSubscribe(request, env) {
+  const f = await readBody(request);
+  if (clean(f.company_site)) return json({ ok: true });
+  const email = clean(f.email, 254);
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: "email" }, 400);
+  const endpoint = clean(f.endpoint, 120) || "all";
+  await env.LEADS.put(`sub:${endpoint}:${email}`, JSON.stringify({ at: new Date().toISOString(), email, endpoint }));
+  try {
+    await notify(env, `zdr.dev alert signup · ${endpoint}`, [`Email: ${email}`, `Endpoint: ${endpoint}`]);
+  } catch (e) {}
+  return json({ ok: true });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/lead" || url.pathname === "/api/subscribe") {
+      if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      try {
+        if (await rateLimited(request, env, url.pathname.slice(5))) {
+          return json({ ok: false, error: "rate" }, 429);
+        }
+        return url.pathname === "/api/lead" ? await handleLead(request, env) : await handleSubscribe(request, env);
+      } catch (e) {
+        return json({ ok: false, error: "server" }, 500);
+      }
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

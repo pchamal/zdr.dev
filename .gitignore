@@ -1,3 +1,14 @@
 node_modules/
 .wrangler/
 .herenow/
+private/
+backups/
+watch/
+patches/
+shots/
+site/
+deploy-assets/
+__pycache__/
+.env
+.env.*
+.dev.vars*

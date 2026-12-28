@@ -1,5 +1,18 @@
 {
   "name": "zdr-dev",
   "compatibility_date": "2026-08-25",
-  "assets": { "directory": "." }
+  // Small Worker in front of the static assets so /api/lead and /api/subscribe
+  // accept POSTs. Every other path is served straight from deploy-assets.
+  "main": "src/worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // KV namespace zdr-dev-LEADS (created 2026-11-02)
+  "kv_namespaces": [{ "binding": "LEADS", "id": "07b7a8de696a4891859d38ef010df7be" }],
+  // Verified Email Routing destination address (verified 2026-08-25)
+  "send_email": [{ "name": "LEAD_MAIL", "destination_address": "pch@agi.security" }],
+  "vars": { "LEAD_MAIL_TO": "pch@agi.security" }
 }

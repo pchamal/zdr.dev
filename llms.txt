@@ -1,0 +1,66 @@
+# zdr.dev
+
+> Independent public registry of zero data retention (ZDR) scores for AI endpoints.
+
+Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes. zdr.dev scores that claim. The unit of grading is the endpoint (model × platform × feature), never the company. Scale: 4.0 → 0.0. Lower is better. Zero doesn’t always mean 0.
+
+## Scale (countdown)
+- 4.0 Open intake
+- 3.0 No-training
+- 2.0 Bounded retention
+- 1.0 Contractual ZDR
+- 0.5 Architectural ZDR
+- 0.0 Sovereign (earned, never bought; none issued in the seed)
+
+## Seed
+36 endpoints. Last verified 2026-12-27. No 0.0 issued.
+
+## Pages
+- https://zdr.dev/
+- https://zdr.dev/rankings
+- https://zdr.dev/registry
+- https://zdr.dev/why.html
+- https://zdr.dev/scale.html
+- https://zdr.dev/methodology.html
+- https://zdr.dev/consulting.html
+- https://zdr.dev/contact.html
+- https://zdr.dev/proxy.html
+- https://zdr.dev/registry.json
+
+## Endpoint dossiers
+- https://zdr.dev/e/alibaba-qwen-model-studio.html
+- https://zdr.dev/e/anthropic-api-default.html
+- https://zdr.dev/e/anthropic-api-zdr-noncovered.html
+- https://zdr.dev/e/anthropic-covered-models.html
+- https://zdr.dev/e/azure-openai-foundry.html
+- https://zdr.dev/e/bedrock-none-mode.html
+- https://zdr.dev/e/cerebras.html
+- https://zdr.dev/e/cloudflare-workers-ai.html
+- https://zdr.dev/e/cohere-saas-default.html
+- https://zdr.dev/e/cohere-zdr.html
+- https://zdr.dev/e/deepseek-api-firstparty.html
+- https://zdr.dev/e/fireworks-open-models.html
+- https://zdr.dev/e/gemini-api-paid.html
+- https://zdr.dev/e/groq-default.html
+- https://zdr.dev/e/groq-zdr.html
+- https://zdr.dev/e/huggingface-inference-router.html
+- https://zdr.dev/e/meta-model-api.html
+- https://zdr.dev/e/minimax-api.html
+- https://zdr.dev/e/mistral-default.html
+- https://zdr.dev/e/mistral-zdr.html
+- https://zdr.dev/e/moonshot-kimi-api.html
+- https://zdr.dev/e/nodecode-cyber-v1.html
+- https://zdr.dev/e/nvidia-api-catalog.html
+- https://zdr.dev/e/openai-api-default.html
+- https://zdr.dev/e/openai-api-zdr.html
+- https://zdr.dev/e/openrouter-default.html
+- https://zdr.dev/e/openrouter-zdr.html
+- https://zdr.dev/e/openrouter-zdr-only.html
+- https://zdr.dev/e/perplexity-api.html
+- https://zdr.dev/e/replicate-api.html
+- https://zdr.dev/e/together-default.html
+- https://zdr.dev/e/together-zdr.html
+- https://zdr.dev/e/vertex-geap.html
+- https://zdr.dev/e/xai-default.html
+- https://zdr.dev/e/xai-zdr.html
+- https://zdr.dev/e/z-ai-api.html
