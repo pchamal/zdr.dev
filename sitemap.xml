@@ -16,35 +16,63 @@
   <url><loc>https://zdr.dev/spec/v1</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/clause</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/api</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/check</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/state-of-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/registry.json</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/feed.xml</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/compare/openai-vs-anthropic-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/compare/bedrock-vs-azure-vs-vertex-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/alibaba</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/alibaba</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/anthropic</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/anthropic</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/aws</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/aws</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/cerebras</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/cerebras</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/cloudflare</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/cloudflare</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/cohere</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/cohere</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/deepseek</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/deepseek</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/fireworks-ai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/fireworks-ai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/google</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/google</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/groq</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/groq</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/huggingface</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/huggingface</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/meta</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/meta</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/microsoft</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/microsoft</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/minimax</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/minimax</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/mistral</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/mistral</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/moonshot</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/moonshot</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/nodecode</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/nodecode</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/nvidia</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/nvidia</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/openai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/openai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/openrouter</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/openrouter</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/perplexity</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/perplexity</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/replicate</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/replicate</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/together-ai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/together-ai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/xai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/xai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/z-ai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/z-ai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/alibaba-qwen-model-studio</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/alibaba-qwen-model-studio-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/anthropic-api-default</loc><lastmod>2026-12-29</lastmod></url>
