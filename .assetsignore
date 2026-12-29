@@ -1,0 +1,16 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+.herenow
+.herenow/**
+.gitignore
+src
+src/**
+seo
+seo/**
+__pycache__
+__pycache__/**
+*.py
+wrangler.jsonc
+README.md
