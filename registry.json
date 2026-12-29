@@ -1,5 +1,5 @@
 {
-  "last_verified": "2026-12-28",
+  "last_verified": "2026-12-29",
   "scale_direction": "countdown: lower is better",
   "universal_floor": "legal process, CSAM statutory duties, operational metadata apply at every score above 0.0",
   "scores": [
@@ -779,7 +779,7 @@
       "evidence": "B",
       "default_posture": "With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn't write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use.",
       "zdr_path": "on by default for new organizations; otherwise self-serve: organization privacy settings, turn Prompt storage off; applies from the moment it is enabled",
-      "carve_outs": "Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.",
+      "carve_outs": "Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning and calibration files are deleted 90 days after they were last used (uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job), or earlier if the customer deletes them; after deletion Together keeps the file record (ID, filename, deletion date). Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.",
       "sources": [
         "https://docs.together.ai/docs/zero-data-retention",
         "https://docs.together.ai/docs/privacy-and-security"
@@ -807,11 +807,22 @@
           "evidence": "B",
           "note": "0.5 (f) B to 1.0 (f) B. On 2026-12-22 Together's ZDR page said: 'Together processes prompts and model responses in volatile memory and doesn't write them to persistent storage. To speed up later inference requests, Together can cache intermediate computations derived from your prompts in memory or on disk for up to 24 hours.' A disk cache is a durable write, so the endpoint no longer meets architectural ZDR (0.5). Together still commits not to store prompts and model responses, with the cache as a typed stateful carve-out, which fits 1.0 with f. Also recorded: new organizations start with ZDR on; batch inference files are kept for 7 days; ZDR covers dedicated model inference.",
           "source": "https://docs.together.ai/docs/zero-data-retention"
+        },
+        {
+          "date": "2026-12-29",
+          "kind": "note",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "No score change. Together's ZDR page replaced 'Fine-tuning files stay stored until you delete them' with 'Fine-tuning and calibration files are deleted 90 days after they were last used: uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job. You can also delete them earlier. Deleting a file removes its contents, and Together keeps its record, including its ID, filename, and deletion date.' Uploaded files now have a bounded lifetime instead of indefinite storage. Files remain a customer-directed stateful feature outside the inference path, so this stays inside flag f and does not move the 1.0 score.",
+          "source": "https://docs.together.ai/docs/zero-data-retention"
         }
       ],
       "license": "open-weight",
       "self_host": true,
-      "verified": "2026-12-27"
+      "verified": "2026-12-29"
     },
     {
       "id": "fireworks-open-models",

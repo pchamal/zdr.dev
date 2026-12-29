@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Together AI serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations) zero data retention (ZDR): terms and exceptions | zdr.dev">
   <meta name="twitter:description" content="Zero data retention (ZDR) review for Together AI (serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)). Score ZDR 1.0 (f) · B. Published promises, exceptions, and evidence on zdr.dev.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://zdr.dev/e/together-zdr.html#webpage", "url": "https://zdr.dev/e/together-zdr.html", "name": "Together AI serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations) zero data retention (ZDR): terms and exceptions | zdr.dev", "description": "Zero data retention (ZDR) review for Together AI (serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)). Score ZDR 1.0 (f) · B. Published promises, exceptions, and evidence on zdr.dev.", "isPartOf": {"@type": "WebSite", "name": "zdr.dev", "url": "https://zdr.dev/"}, "about": {"@type": "DefinedTerm", "name": "zero data retention", "alternateName": "ZDR", "url": "https://zdr.dev/why.html"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the ZDR score for Together AI serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)?", "acceptedAnswer": {"@type": "Answer", "text": "On zdr.dev the published score is ZDR 1.0 (f) · B. With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn't write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models."}}, {"@type": "Question", "name": "What is zero data retention (ZDR)?", "acceptedAnswer": {"@type": "Answer", "text": "Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://zdr.dev/e/together-zdr.html#webpage", "url": "https://zdr.dev/e/together-zdr.html", "name": "Together AI serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations) zero data retention (ZDR): terms and exceptions | zdr.dev", "description": "Zero data retention (ZDR) review for Together AI (serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)). Score ZDR 1.0 (f) · B. Published promises, exceptions, and evidence on zdr.dev.", "isPartOf": {"@type": "WebSite", "name": "zdr.dev", "url": "https://zdr.dev/"}, "about": {"@type": "DefinedTerm", "name": "zero data retention", "alternateName": "ZDR", "url": "https://zdr.dev/why.html"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the ZDR score for Together AI serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)?", "acceptedAnswer": {"@type": "Answer", "text": "On zdr.dev the published score is ZDR 1.0 (f) · B. With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn't write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning and calibration files are deleted 90 days after they were last used (uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job), or earlier if the customer deletes them; after deletion Together keeps the file record (ID, filename, deletion date). Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models."}}, {"@type": "Question", "name": "What is zero data retention (ZDR)?", "acceptedAnswer": {"@type": "Answer", "text": "Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes."}}]}]}</script>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@
 
       <section class="dossier-answer" aria-labelledby="short-answer">
         <h2 id="short-answer">Short answer</h2>
-        <p>With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn&#x27;t write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.</p>
+        <p>With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn&#x27;t write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use. Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning and calibration files are deleted 90 days after they were last used (uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job), or earlier if the customer deletes them; after deletion Together keeps the file record (ID, filename, deletion date). Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.</p>
       </section>
 
       <section class="dossier-scope" aria-labelledby="scope-h">
@@ -84,7 +84,7 @@
             <td><span class="chip c10">ZDR 1.0 (f) · B</span> <span class="fact-note">Contractual ZDR. Paper ZDR: no content retention by agreement, with typed carve-outs in force</span></td>
           </tr>
           <tr><th scope="row">Evidence</th><td>Public documentation reviewed (B: published documentation)</td></tr>
-          <tr><th scope="row">Source-review date</th><td class="mono">2026-12-27</td></tr>
+          <tr><th scope="row">Source-review date</th><td class="mono">2026-12-29</td></tr>
         </table>
       </section>
 
@@ -102,7 +102,7 @@
           <dt>Default posture</dt>
           <dd>With ZDR on, Together processes prompts and model responses in volatile memory and says it doesn&#x27;t write them to persistent storage; it can cache intermediate computations derived from prompts in memory or on disk for up to 24 hours. No training or other secondary use.</dd>
           <dt>Exceptions and carve-outs</dt>
-          <dd>Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning files stay stored until the customer deletes them. Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.</dd>
+          <dd>Intermediate computations derived from prompts may be cached in memory or on disk for up to 24 hours. Fine-tuning and calibration files are deleted 90 days after they were last used (uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job), or earlier if the customer deletes them; after deletion Together keeps the file record (ID, filename, deletion date). Batch inference files are kept for 7 days. Request metadata (token counts, model IDs, timestamps) retained. ZDR is not retroactive. Turning off prompt storage also turns off passthrough models.</dd>
         </dl>
       <h2>Approval and setup path</h2>
       <p>on by default for new organizations; otherwise self-serve: organization privacy settings, turn Prompt storage off; applies from the moment it is enabled</p>
@@ -141,6 +141,12 @@
       <h2>Posture ledger</h2>
       <div class="ledger">
         <article class="ledger-entry">
+          <time datetime="2026-12-29">2026-12-29</time>
+          <p class="ledger-kind">note</p>
+          <p class="ledger-notation"><span class="chip c10">ZDR 1.0 (f) · B</span></p>
+          <p>No score change. Together&#x27;s ZDR page replaced &#x27;Fine-tuning files stay stored until you delete them&#x27; with &#x27;Fine-tuning and calibration files are deleted 90 days after they were last used: uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job. You can also delete them earlier. Deleting a file removes its contents, and Together keeps its record, including its ID, filename, and deletion date.&#x27; Uploaded files now have a bounded lifetime instead of indefinite storage. Files remain a customer-directed stateful feature outside the inference path, so this stays inside flag f and does not move the 1.0 score.</p>
+        </article>
+        <article class="ledger-entry">
           <time datetime="2026-12-27">2026-12-27</time>
           <p class="ledger-kind">rescore</p>
           <div class="diffline ledger-diff"><span class="minus">− ZDR 0.5 (f) · B</span>
@@ -159,7 +165,7 @@
     <footer class="foot">
       <div class="foot-grid">
         <div class="foot-plain">
-          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-28</p>
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
           <p class="dim place">San Francisco, CA</p>
           <p class="dim"><a href="../contact.html">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
         </div>
