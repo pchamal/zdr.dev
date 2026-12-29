@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Zero Data Retention (ZDR) Contract Clause Template | zdr.dev</title>
+  <meta name="description" content="Open model contract clause template referencing The ZDR Scale v1.0 (ZDR 1.0 and ZDR 0.5) for AI vendor DPAs and addenda. Template only, not legal advice.">
+  <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="canonical" href="https://zdr.dev/clause">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/clause#webpage", "url": "https://zdr.dev/clause", "name": "Model Zero Data Retention (ZDR) Contract Clause Template | zdr.dev", "description": "Open model contract clause template referencing The ZDR Scale v1.0 (ZDR 1.0 and ZDR 0.5) for AI vendor DPAs and addenda. Template only, not legal advice.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "Spec v1", "item": "https://zdr.dev/spec/v1"}, {"@type": "ListItem", "position": 3, "name": "Model Contract Clause", "item": "https://zdr.dev/clause"}]}]}</script>
+  <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="wm-lockup" href="/">
+          <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="currentColor" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <div class="nav-panel" id="site-menu">
+          <nav class="links" aria-label="Primary">
+            <a href="rankings">Rankings</a>
+          <a href="registry">Registry</a>
+          <a href="what-is-zdr">What is ZDR?</a>
+          <a href="changelog">Changelog</a>
+          <a href="methodology">Methodology</a>
+          <a href="consulting">Consulting</a>
+          </nav>
+          <div class="nav-cta">
+            <a class="nav-expert" href="contact">Speak to a ZDR expert</a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span></button>
+      </div>
+    </header>
+  <div class="wrap" id="main">
+    <article class="dossier">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">zdr.dev</a>
+        <span aria-hidden="true">/</span>
+        <a href="/spec/v1">Spec v1</a>
+        <span aria-hidden="true">/</span>
+        <span>Model Contract Clause</span>
+      </nav>
+      <header class="dossier-head">
+        <p class="hero-context">Template only · Not legal advice</p>
+        <h1 class="site-h1">Model Zero Data Retention Contract Clause</h1>
+        <p class="site-sub">Draft DPA / addendum language referencing <a href="/spec/v1">The ZDR Scale v1.0</a>. Have qualified legal counsel review and adapt before executing.</p>
+      </header>
+
+      <section class="dossier-alternatives" aria-labelledby="clause-notice-h">
+        <h2 id="clause-notice-h">Notice</h2>
+        <p>This page provides an open template under CC BY 4.0 for discussion with counsel and AI vendors. It is not legal advice and creates no attorney-client relationship.</p>
+      </section>
+
+      <section class="prose" aria-labelledby="clause-10-h">
+        <h2 id="clause-10-h">Option A: Contractual ZDR (ZDR 1.0 · A)</h2>
+        <p>Use when contracting for API-level zero data retention where specific stateful features or statutory exceptions must be enumerated.</p>
+        <pre class="clause-block"><code>Section [X]. Zero Data Retention (ZDR Scale v1.0: ZDR 1.0).
+
+1. Covered Endpoints. This Section applies to the models, API endpoints, regions, and
+   organization/project IDs listed in Schedule [A] ("Covered Endpoints").
+
+2. No Content Retention. For all Customer Inputs and Outputs processed through Covered
+   Endpoints, Provider shall not store, log, cache on durable media, or otherwise retain
+   prompt content, completions, system prompts, tool payloads, or uploaded files after
+   returning the response, and shall not use such content for model training, fine-tuning,
+   or evaluation, consistent with ZDR 1.0 under The ZDR Scale v1.0 (https://zdr.dev/spec/v1).
+
+3. Permitted Exceptions (Explicit Enumeration). No exception applies unless listed in
+   Schedule [A] with its exact retention window:
+   (a) Safety/Abuse Retention (Flag s): [None / strictly limited to X days for automated
+       CSAM or legal-process obligations only].
+   (b) Stateful Features (Flag f): Stateful endpoints (files, batch, threads, server-side
+       storage) are disabled by default for Covered Endpoints unless explicitly enabled by
+       Customer.
+   (c) Human Review (Flag h): Prohibited except where required by binding law.
+   (d) Subprocessors (Flag x): Provider shall flow down equivalent ZDR obligations to all
+       subprocessors handling Covered Endpoint payloads and list them in Schedule [A].
+
+4. No Silent Downgrade (Flag r Mitigation). Provider shall not unilaterally revoke ZDR
+   status, route Covered Endpoint traffic to non-ZDR backends, or alter default retention
+   windows without at least [30] days prior written notice to Customer.</code></pre>
+      </section>
+
+      <section class="prose" aria-labelledby="clause-05-h">
+        <h2 id="clause-05-h">Option B: Architectural ZDR (ZDR 0.5 · A)</h2>
+        <p>Use when requiring that stateful features be rejected at the API boundary and no content touch durable storage.</p>
+        <pre class="clause-block"><code>Section [X]. Architectural Zero Data Retention (ZDR Scale v1.0: ZDR 0.5).
+
+1. Zero Durable Writes. For all Covered Endpoints listed in Schedule [A], Provider
+   represents that Customer Inputs and Outputs are processed solely in volatile memory
+   (RAM) and are never written to disk, object storage, databases, request logs, crash
+   dumps, observability traces, or backups, consistent with ZDR 0.5 under The ZDR Scale
+   v1.0 (https://zdr.dev/spec/v1).
+
+2. Stateful Feature Enforcement. Any request invoking a stateful or persistent feature
+   (including server-side storage, fine-tuning, or disk-backed caching) on a Covered
+   Endpoint shall be rejected with an error rather than silently retaining data.
+
+3. Failover Prohibition. Requests marked for Covered Endpoints shall never fail over to
+   non-ZDR regions, models, or sub-providers.
+
+4. Verification. Upon written request, Provider shall supply its most recent independent
+   ZDR architecture audit summary or equivalent primary documentation covering Covered
+   Endpoints.</code></pre>
+      </section>
+
+      <section class="dossier-consult" aria-labelledby="clause-help-h">
+        <h2 id="clause-help-h">Applying this to your vendor agreements?</h2>
+        <p>We help teams map which clauses and exception flags actually apply to their specific provider and model stack.</p>
+        <p><a class="btn-primary" href="/contact?intent=review">Speak to a ZDR expert</a></p>
+      </section>
+
+      <p class="notation-line">Reference <a href="/spec/v1">The ZDR Scale v1.0</a> · Compare programs in the <a href="/crosswalk">Crosswalk</a> · Check live scores in the <a href="/registry">Registry</a>.</p>
+    </article>
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="foot-plain">
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
+          <p class="dim place">San Francisco, CA</p>
+          <p class="dim"><a href="contact">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Research</p>
+          <p><a href="what-is-zdr">What is ZDR?</a></p>
+          <p><a href="rankings">Rankings</a></p>
+          <p><a href="changelog">Changelog</a> · <a href="feed.xml">Atom</a></p>
+          <p><a href="compare/openai-vs-anthropic-zdr">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="compare/bedrock-vs-azure-vs-vertex-zdr">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="why">Position paper (Why ZDR)</a></p>
+          <p><a href="scale">Scale</a> · <a href="spec/v1">Spec v1</a> · <a href="methodology">Methodology</a></p>
+          <p><a href="crosswalk">ZDR Crosswalk</a> · <a href="clause">Contract clause</a></p>
+          <p><a href="registry.json">registry.json</a> · <a href="llms.txt">llms.txt</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Work with us</p>
+          <p><a href="consulting">Consulting</a></p>
+          <p><a href="contact">Speak to a ZDR expert</a></p>
+        </div>
+      </div>
+      <p class="dict-foot"><i>zero data retention</i> (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.</p>
+      <p class="foot-fine">Sponsored by <a href="https://www.securitypalhq.com/?utm_source=zdr.dev" target="_blank" rel="noopener">SecurityPal AI</a>. zdr.dev is a special product of SecurityPal AI, a San Francisco-based Delaware C corporation. We abide by U.S. law, SOC 2 Type 2 standards, and GDPR requirements.</p>
+    </footer>
+  </div>
+    <div class="mobile-expert-bar" id="mobile-expert-bar" hidden>
+      <a class="btn-primary" href="contact">Speak to a ZDR expert</a>
+    </div>
+<script>
+(function () {
+  var nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  function set() {
+    document.documentElement.style.setProperty("--nav-h", Math.round(nav.getBoundingClientRect().height) + "px");
+  }
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+  window.addEventListener("resize", set);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector(".nav-toggle");
+  var panel = document.getElementById("site-menu");
+  if (btn && panel) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.classList.toggle("is-open", !open);
+      btn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    });
+  }
+  var bar = document.getElementById("mobile-expert-bar");
+  if (!bar) return;
+  var hero = document.querySelector(".hero") || document.querySelector(".hero-compact");
+  function syncBar() {
+    if (window.matchMedia && !window.matchMedia("(max-width: 640px)").matches) {
+      bar.hidden = true;
+      bar.classList.remove("is-on");
+      document.documentElement.classList.remove("has-mobile-expert");
+      return;
+    }
+    var past = true;
+    if (hero) {
+      var r = hero.getBoundingClientRect();
+      past = r.bottom < 8;
+    }
+    bar.hidden = !past;
+    bar.classList.toggle("is-on", past);
+    document.documentElement.classList.toggle("has-mobile-expert", past);
+  }
+  syncBar();
+  window.addEventListener("scroll", syncBar, { passive: true });
+  window.addEventListener("resize", syncBar);
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || h.indexOf("mailto:") === 0) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.origin === location.origin) return;
+    } catch (err) { return; }
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+
+  var rubric = "The ZDR Scale (zdr.dev)\nLower is better. Grade the endpoint (model x platform x feature), never the company.\n\nzero data retention (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.\n\nScale\n4.0 Open intake. Trains on content by default, or retention undefined/indefinite.\n3.0 No-training. No training, but retention unbounded or unspecified.\n2.0 Bounded retention. Content retained a defined window (<=90d) for abuse monitoring, possibly human-reviewed, then deleted.\n1.0 Contractual ZDR. Paper ZDR: no content retention by agreement, with typed carve-outs in force.\n0.5 Architectural ZDR. Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing.\n0.0 Sovereign. No external party ever receives plaintext. Earned by architectural verification, never purchased.\n\nException flags\ns  safety-flag retention beyond base window\nf  stateful-feature carve-outs (files, batch, threads, caching, grounding)\nh  human review possible\nr  revocable: provider reserves unilateral downgrade\nx  subprocessor exposure\n\nEvidence grades\nV  cryptographically verified (TEE attestation, transparency logs)\nA  contractual (DPA/agreement-backed)\nB  published documentation\nC  marketing or support-article claims\n\nMethod\nScore published promises. Cite the sentence. Do not invent scores.\n";
+  document.querySelectorAll(".copy-rubric").forEach(function (btn) {
+    var label = btn.getAttribute("data-label") || "ZDR Assessment Prompt";
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rubric).then(done).catch(function () {
+          window.prompt("ZDR Assessment Prompt", rubric);
+        });
+      } else {
+        window.prompt("ZDR Assessment Prompt", rubric);
+      }
+    });
+  });
+})();
+</script>
+<script src="gloss.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

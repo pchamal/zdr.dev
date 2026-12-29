@@ -14,6 +14,9 @@ Last verified: 2026-12-29. 37 endpoints across 25 providers. Full markdown diges
 - Atom feed: https://zdr.dev/feed.xml
 - Scale & flags: https://zdr.dev/scale
 - Methodology: https://zdr.dev/methodology
+- ZDR Scale Specification v1.0 (CC BY 4.0): https://zdr.dev/spec/v1
+- ZDR Program Crosswalk (OpenRouter Verified, Vercel Audited, Labs): https://zdr.dev/crosswalk
+- Model ZDR Contract Clause (template): https://zdr.dev/clause
 - Raw JSON dataset: https://zdr.dev/registry.json
 
 ## Comparisons

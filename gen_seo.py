@@ -1123,6 +1123,9 @@ def build_sitemap_xml(data: dict) -> str:
         (f"{SITE_URL}/contact", verified),
         (f"{SITE_URL}/subscribe", verified),
         (f"{SITE_URL}/proxy", verified),
+        (f"{SITE_URL}/crosswalk", verified),
+        (f"{SITE_URL}/spec/v1", verified),
+        (f"{SITE_URL}/clause", verified),
         (f"{SITE_URL}/registry.json", verified),
         (f"{SITE_URL}/feed.xml", verified),
     ]
@@ -1179,6 +1182,9 @@ def build_llms_txt(data: dict, *, notation_fn, label_of_fn, summary_fn, pure_ord
         f"- Atom feed: {SITE_URL}/feed.xml\n"
         f"- Scale & flags: {SITE_URL}/scale\n"
         f"- Methodology: {SITE_URL}/methodology\n"
+        f"- ZDR Scale Specification v1.0 (CC BY 4.0): {SITE_URL}/spec/v1\n"
+        f"- ZDR Program Crosswalk (OpenRouter Verified, Vercel Audited, Labs): {SITE_URL}/crosswalk\n"
+        f"- Model ZDR Contract Clause (template): {SITE_URL}/clause\n"
         f"- Raw JSON dataset: {SITE_URL}/registry.json\n\n"
         "## Comparisons\n"
         f"{comp_lines}\n\n"

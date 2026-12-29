@@ -12,6 +12,7 @@ from pathlib import Path
 
 import gen_ux
 import gen_seo
+import gen_plan
 
 ROOT = Path(__file__).resolve().parent
 SITE = Path(os.environ.get("ZDR_SITE", str(ROOT)))
@@ -289,7 +290,8 @@ def footer(prefix: str, verified: str) -> str:
           <p><a href="{prefix}compare/openai-vs-anthropic-zdr">OpenAI vs Anthropic ZDR</a></p>
           <p><a href="{prefix}compare/bedrock-vs-azure-vs-vertex-zdr">Bedrock vs Azure vs Vertex</a></p>
           <p><a href="{prefix}why">Position paper (Why ZDR)</a></p>
-          <p><a href="{prefix}scale">Scale</a> · <a href="{prefix}methodology">Methodology</a></p>
+          <p><a href="{prefix}scale">Scale</a> · <a href="{prefix}spec/v1">Spec v1</a> · <a href="{prefix}methodology">Methodology</a></p>
+          <p><a href="{prefix}crosswalk">ZDR Crosswalk</a> · <a href="{prefix}clause">Contract clause</a></p>
           <p><a href="{prefix}registry.json">registry.json</a> · <a href="{prefix}llms.txt">llms.txt</a></p>
         </div>
         <div class="foot-links">
@@ -1965,6 +1967,39 @@ def main() -> None:
     (SITE / "consulting.html").write_text(consulting_page(data))
     (SITE / "contact.html").write_text(contact_page(data))
     (SITE / "proxy.html").write_text(proxy_page(data))
+    (SITE / "crosswalk.html").write_text(
+        gen_plan.crosswalk_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            chip_fn=chip,
+            fmt_score_fn=fmt_score,
+            notation_fn=notation,
+            label_of_fn=label_of,
+            breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+            org_node_fn=gen_seo.org_node,
+        )
+    )
+    (SITE / "spec").mkdir(exist_ok=True)
+    (SITE / "spec" / "v1.html").write_text(
+        gen_plan.spec_v1_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            fmt_score_fn=fmt_score,
+            breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+            org_node_fn=gen_seo.org_node,
+        )
+    )
+    (SITE / "clause.html").write_text(
+        gen_plan.clause_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+            org_node_fn=gen_seo.org_node,
+        )
+    )
     (SITE / "404.html").write_text(not_found_page(data))
     (SITE / "subscribe.html").write_text(subscribe_page(data))
     if SRC.resolve() != (SITE / "registry.json").resolve():
