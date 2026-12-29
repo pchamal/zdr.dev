@@ -1126,6 +1126,7 @@ def build_sitemap_xml(data: dict) -> str:
         (f"{SITE_URL}/crosswalk", verified),
         (f"{SITE_URL}/spec/v1", verified),
         (f"{SITE_URL}/clause", verified),
+        (f"{SITE_URL}/api", verified),
         (f"{SITE_URL}/registry.json", verified),
         (f"{SITE_URL}/feed.xml", verified),
     ]
@@ -1185,6 +1186,9 @@ def build_llms_txt(data: dict, *, notation_fn, label_of_fn, summary_fn, pure_ord
         f"- ZDR Scale Specification v1.0 (CC BY 4.0): {SITE_URL}/spec/v1\n"
         f"- ZDR Program Crosswalk (OpenRouter Verified, Vercel Audited, Labs): {SITE_URL}/crosswalk\n"
         f"- Model ZDR Contract Clause (template): {SITE_URL}/clause\n"
+        f"- Read-only JSON API (v1): {SITE_URL}/api/v1/endpoints (docs: {SITE_URL}/api)\n"
+        f"- Remote MCP server (JSON-RPC 2.0): {SITE_URL}/mcp\n"
+        f"- Embeddable SVG badges: {SITE_URL}/badge/{{endpoint_id}}.svg\n"
         f"- Raw JSON dataset: {SITE_URL}/registry.json\n\n"
         "## Comparisons\n"
         f"{comp_lines}\n\n"

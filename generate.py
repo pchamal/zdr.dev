@@ -292,6 +292,7 @@ def footer(prefix: str, verified: str) -> str:
           <p><a href="{prefix}why">Position paper (Why ZDR)</a></p>
           <p><a href="{prefix}scale">Scale</a> · <a href="{prefix}spec/v1">Spec v1</a> · <a href="{prefix}methodology">Methodology</a></p>
           <p><a href="{prefix}crosswalk">ZDR Crosswalk</a> · <a href="{prefix}clause">Contract clause</a></p>
+          <p><a href="{prefix}api">API &amp; MCP</a></p>
           <p><a href="{prefix}registry.json">registry.json</a> · <a href="{prefix}llms.txt">llms.txt</a></p>
         </div>
         <div class="foot-links">
@@ -993,6 +994,7 @@ def dossier(data: dict, ep: dict) -> str:
     )
     where_zdr_html = gen_seo.where_to_run_zdr_html(esc, chip, label_of, data, ep)
     claim_html = gen_seo.claim_dossier_html(esc, ep)
+    badge_html = gen_plan.badge_embed_html(esc, ep)
     body = f"""    <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/rankings">Rankings</a>
@@ -1065,6 +1067,8 @@ def dossier(data: dict, ep: dict) -> str:
         <p>We can review the relevant terms, feature choices, and customer commitments, then help your team identify what to clarify or negotiate.</p>
         <p><a class="btn-primary" href="{esc(contact_href)}">Speak to a ZDR expert about {esc(provider)}</a></p>
       </section>
+
+{badge_html}
 
 {claim_html}
 
@@ -1987,6 +1991,15 @@ def main() -> None:
             esc=esc,
             page_fn=page,
             fmt_score_fn=fmt_score,
+            breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+            org_node_fn=gen_seo.org_node,
+        )
+    )
+    (SITE / "api.html").write_text(
+        gen_plan.api_docs_page(
+            data,
+            esc=esc,
+            page_fn=page,
             breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
             org_node_fn=gen_seo.org_node,
         )

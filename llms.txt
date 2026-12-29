@@ -17,6 +17,9 @@ Last verified: 2026-12-29. 37 endpoints across 25 providers. Full markdown diges
 - ZDR Scale Specification v1.0 (CC BY 4.0): https://zdr.dev/spec/v1
 - ZDR Program Crosswalk (OpenRouter Verified, Vercel Audited, Labs): https://zdr.dev/crosswalk
 - Model ZDR Contract Clause (template): https://zdr.dev/clause
+- Read-only JSON API (v1): https://zdr.dev/api/v1/endpoints (docs: https://zdr.dev/api)
+- Remote MCP server (JSON-RPC 2.0): https://zdr.dev/mcp
+- Embeddable SVG badges: https://zdr.dev/badge/{endpoint_id}.svg
 - Raw JSON dataset: https://zdr.dev/registry.json
 
 ## Comparisons

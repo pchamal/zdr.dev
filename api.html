@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zdr.dev API, Remote MCP Server &amp; Live SVG Badges | zdr.dev</title>
+  <meta name="description" content="Read-only v1 JSON API, remote MCP endpoint (/mcp), and embeddable SVG badges for the zdr.dev AI zero data retention registry.">
+  <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="canonical" href="https://zdr.dev/api">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/api#webpage", "url": "https://zdr.dev/api", "name": "zdr.dev API, Remote MCP Server & Live SVG Badges | zdr.dev", "description": "Read-only v1 JSON API, remote MCP endpoint (/mcp), and embeddable SVG badges for the zdr.dev AI zero data retention registry.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "API & MCP", "item": "https://zdr.dev/api"}]}]}<\/script>
+  <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="wm-lockup" href="/">
+          <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="currentColor" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <div class="nav-panel" id="site-menu">
+          <nav class="links" aria-label="Primary">
+            <a href="rankings">Rankings</a>
+          <a href="registry">Registry</a>
+          <a href="what-is-zdr">What is ZDR?</a>
+          <a href="changelog">Changelog</a>
+          <a href="methodology">Methodology</a>
+          <a href="consulting">Consulting</a>
+          </nav>
+          <div class="nav-cta">
+            <a class="nav-expert" href="contact">Speak to a ZDR expert</a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span></button>
+      </div>
+    </header>
+  <div class="wrap" id="main">
+    <article class="dossier">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">zdr.dev</a>
+        <span aria-hidden="true">/</span>
+        <span>API &amp; MCP</span>
+      </nav>
+      <header class="dossier-head">
+        <p class="hero-context">Read-only · Open CORS · No key required</p>
+        <h1 class="site-h1">zdr.dev API, Remote MCP &amp; Badges</h1>
+        <p class="site-sub">Machine-readable access to all 37 verified AI data retention dossiers, updated daily. Last verified <span class="mono">2026-12-29</span>.</p>
+      </header>
+
+      <section class="prose" aria-labelledby="rest-h">
+        <h2 id="rest-h">REST JSON API (v1)</h2>
+        <p>All endpoints return UTF-8 JSON with open CORS (<code>Access-Control-Allow-Origin: *</code>) and edge caching.</p>
+        <div class="regtablewrap">
+          <table class="regtable">
+            <thead><tr><th scope="col">Endpoint</th><th scope="col">Description</th><th scope="col">Query parameters</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /api/v1/endpoints</code></td><td>List all scored endpoints</td><td><code>provider</code>, <code>lane</code>, <code>max_score</code>, <code>q</code></td></tr>
+              <tr><td><code>GET /api/v1/endpoints/{id}</code></td><td>Full dossier record + ledger for one endpoint</td><td>none</td></tr>
+              <tr><td><code>GET /api/v1/providers</code></td><td>Provider summary with endpoint counts and best/worst scores</td><td>none</td></tr>
+              <tr><td><code>GET /api/v1/scale</code></td><td>The ZDR Scale v1.0 definitions, flags, and evidence grades</td><td>none</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="clause-block"><code>curl -s "https://zdr.dev/api/v1/endpoints?max_score=1.0"
+curl -s "https://zdr.dev/api/v1/endpoints/openai-api-zdr"
+curl -s "https://zdr.dev/api/v1/providers"
+curl -s "https://zdr.dev/api/v1/scale"</code></pre>
+      </section>
+
+      <section class="prose" aria-labelledby="mcp-h">
+        <h2 id="mcp-h">Remote MCP Server (<code>POST /mcp</code>)</h2>
+        <p>Connect AI agents and IDEs directly to the live registry over Streamable HTTP JSON-RPC 2.0 at <code>https://zdr.dev/mcp</code>. Read-only, no authentication required.</p>
+        <ul>
+          <li><code>list_endpoints</code>: filter by <code>provider</code>, <code>lane</code>, or <code>max_score</code>.</li>
+          <li><code>get_endpoint</code>: fetch a full dossier and ledger by <code>id</code>.</li>
+          <li><code>search</code>: keyword search across provider, scope, posture, and carve-outs.</li>
+          <li><code>get_scale</code>: fetch The ZDR Scale v1.0 levels, flags, and evidence grades.</li>
+        </ul>
+        <pre class="clause-block"><code>curl -s -X POST https://zdr.dev/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+curl -s -X POST https://zdr.dev/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_endpoint","arguments":{"id":"bedrock-none-mode"}}}'</code></pre>
+      </section>
+
+      <section class="prose" aria-labelledby="badges-h">
+        <h2 id="badges-h">Embeddable SVG Badges</h2>
+        <p>Every endpoint has a live SVG badge at <code>https://zdr.dev/badge/{id}.svg</code> displaying its Scale score, flags, evidence grade, and last-verified date.</p>
+        <p><img src="/badge/bedrock-none-mode.svg" alt="AWS Bedrock mode:none badge" height="22"> <img src="/badge/openai-api-zdr.svg" alt="OpenAI ZDR badge" height="22"> <img src="/badge/openai-api-default.svg" alt="OpenAI default badge" height="22"></p>
+        <pre class="clause-block"><code>[![zdr.dev score](https://zdr.dev/badge/openai-api-zdr.svg)](https://zdr.dev/e/openai-api-zdr)</code></pre>
+      </section>
+
+      <section class="prose" aria-labelledby="raw-h">
+        <h2 id="raw-h">Bulk feeds</h2>
+        <ul>
+          <li>Full JSON snapshot: <a href="/registry.json"><code>https://zdr.dev/registry.json</code></a></li>
+          <li>LLM index: <a href="/llms.txt"><code>https://zdr.dev/llms.txt</code></a> and <a href="/llms-full.txt"><code>https://zdr.dev/llms-full.txt</code></a></li>
+          <li>Policy changelog Atom feed: <a href="/feed.xml"><code>https://zdr.dev/feed.xml</code></a></li>
+        </ul>
+      </section>
+    </article>
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="foot-plain">
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
+          <p class="dim place">San Francisco, CA</p>
+          <p class="dim"><a href="contact">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Research</p>
+          <p><a href="what-is-zdr">What is ZDR?</a></p>
+          <p><a href="rankings">Rankings</a></p>
+          <p><a href="changelog">Changelog</a> · <a href="feed.xml">Atom</a></p>
+          <p><a href="compare/openai-vs-anthropic-zdr">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="compare/bedrock-vs-azure-vs-vertex-zdr">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="why">Position paper (Why ZDR)</a></p>
+          <p><a href="scale">Scale</a> · <a href="spec/v1">Spec v1</a> · <a href="methodology">Methodology</a></p>
+          <p><a href="crosswalk">ZDR Crosswalk</a> · <a href="clause">Contract clause</a></p>
+          <p><a href="api">API &amp; MCP</a></p>
+          <p><a href="registry.json">registry.json</a> · <a href="llms.txt">llms.txt</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Work with us</p>
+          <p><a href="consulting">Consulting</a></p>
+          <p><a href="contact">Speak to a ZDR expert</a></p>
+        </div>
+      </div>
+      <p class="dict-foot"><i>zero data retention</i> (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.</p>
+      <p class="foot-fine">Sponsored by <a href="https://www.securitypalhq.com/?utm_source=zdr.dev" target="_blank" rel="noopener">SecurityPal AI</a>. zdr.dev is a special product of SecurityPal AI, a San Francisco-based Delaware C corporation. We abide by U.S. law, SOC 2 Type 2 standards, and GDPR requirements.</p>
+    </footer>
+  </div>
+    <div class="mobile-expert-bar" id="mobile-expert-bar" hidden>
+      <a class="btn-primary" href="contact">Speak to a ZDR expert</a>
+    </div>
+<script>
+(function () {
+  var nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  function set() {
+    document.documentElement.style.setProperty("--nav-h", Math.round(nav.getBoundingClientRect().height) + "px");
+  }
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+  window.addEventListener("resize", set);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector(".nav-toggle");
+  var panel = document.getElementById("site-menu");
+  if (btn && panel) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.classList.toggle("is-open", !open);
+      btn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    });
+  }
+  var bar = document.getElementById("mobile-expert-bar");
+  if (!bar) return;
+  var hero = document.querySelector(".hero") || document.querySelector(".hero-compact");
+  function syncBar() {
+    if (window.matchMedia && !window.matchMedia("(max-width: 640px)").matches) {
+      bar.hidden = true;
+      bar.classList.remove("is-on");
+      document.documentElement.classList.remove("has-mobile-expert");
+      return;
+    }
+    var past = true;
+    if (hero) {
+      var r = hero.getBoundingClientRect();
+      past = r.bottom < 8;
+    }
+    bar.hidden = !past;
+    bar.classList.toggle("is-on", past);
+    document.documentElement.classList.toggle("has-mobile-expert", past);
+  }
+  syncBar();
+  window.addEventListener("scroll", syncBar, { passive: true });
+  window.addEventListener("resize", syncBar);
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || h.indexOf("mailto:") === 0) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.origin === location.origin) return;
+    } catch (err) { return; }
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+
+  var rubric = "The ZDR Scale (zdr.dev)\nLower is better. Grade the endpoint (model x platform x feature), never the company.\n\nzero data retention (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.\n\nScale\n4.0 Open intake. Trains on content by default, or retention undefined/indefinite.\n3.0 No-training. No training, but retention unbounded or unspecified.\n2.0 Bounded retention. Content retained a defined window (<=90d) for abuse monitoring, possibly human-reviewed, then deleted.\n1.0 Contractual ZDR. Paper ZDR: no content retention by agreement, with typed carve-outs in force.\n0.5 Architectural ZDR. Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing.\n0.0 Sovereign. No external party ever receives plaintext. Earned by architectural verification, never purchased.\n\nException flags\ns  safety-flag retention beyond base window\nf  stateful-feature carve-outs (files, batch, threads, caching, grounding)\nh  human review possible\nr  revocable: provider reserves unilateral downgrade\nx  subprocessor exposure\n\nEvidence grades\nV  cryptographically verified (TEE attestation, transparency logs)\nA  contractual (DPA/agreement-backed)\nB  published documentation\nC  marketing or support-article claims\n\nMethod\nScore published promises. Cite the sentence. Do not invent scores.\n";
+  document.querySelectorAll(".copy-rubric").forEach(function (btn) {
+    var label = btn.getAttribute("data-label") || "ZDR Assessment Prompt";
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rubric).then(done).catch(function () {
+          window.prompt("ZDR Assessment Prompt", rubric);
+        });
+      } else {
+        window.prompt("ZDR Assessment Prompt", rubric);
+      }
+    });
+  });
+})();
+</script>
+<script src="gloss.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>
