@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zdr.dev: subscribe</title>
-  <meta name="description" content="Independent scores for AI data-retention claims. Lower is better.">
+  <title>Subscribe to ZDR Policy Alerts | zdr.dev</title>
+  <meta name="description" content="Subscribe to email or Atom feed alerts when AI providers update their zero data retention (ZDR) terms.">
   <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,10 +27,11 @@
         <div class="nav-panel" id="site-menu">
           <nav class="links" aria-label="Primary">
             <a href="rankings.html">Rankings</a>
-          <a href="registry.html">Provider registry</a>
-          <a href="why.html">ZDR explained</a>
-          <a href="consulting.html">Consulting</a>
+          <a href="registry.html">Registry</a>
+          <a href="what-is-zdr.html">What is ZDR?</a>
+          <a href="changelog.html">Changelog</a>
           <a href="methodology.html">Methodology</a>
+          <a href="consulting.html">Consulting</a>
           </nav>
           <div class="nav-cta">
             <a class="nav-expert" href="contact.html">Speak to a ZDR expert</a>
@@ -39,11 +41,26 @@
       </div>
     </header>
   <div class="wrap" id="main">
-    <h1 class="site-h1">Subscribe</h1>
-    <p class="site-sub">Corrections and score changes.</p>
-    <div class="prose">
-      <p>The list is not connected yet. Write updates@zdr.dev.</p>
-    </div>
+    <article class="dossier">
+      <h1 class="site-h1">Subscribe to ZDR Policy Alerts</h1>
+      <p class="site-sub">Get emailed when AI providers change retention windows, abuse-monitoring policies, or ZDR carve-outs.</p>
+      <section class="alert-box" aria-labelledby="alert-h-all">
+        <div class="alert-box-copy">
+          <h2 id="alert-h-all">Get alerts when any tracked AI provider&#x27;s retention terms change</h2>
+          <p>We watch primary policy pages every day and log verified updates to the public ledger. Leave your email for change alerts on this record, or request a neutral vendor assessment.</p>
+        </div>
+        <form class="alert-form" action="/api/subscribe" method="post">
+          <label class="sr-only" for="alert-email-all">Work email</label>
+          <input id="alert-email-all" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
+          <input type="hidden" name="endpoint" value="all">
+          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <button type="submit" class="btn-primary">Get policy alerts</button>
+          <a class="text-link alert-review-link" href="contact.html?intent=review">Request a provider review</a>
+          <p class="alert-status" role="status" hidden></p>
+        </form>
+      </section>
+      <p class="dim">Prefer RSS? Subscribe to the <a href="feed.xml">Atom feed</a> or read the <a href="changelog.html">public changelog</a>.</p>
+    </article>
     <footer class="foot">
       <div class="foot-grid">
         <div class="foot-plain">
@@ -53,12 +70,14 @@
         </div>
         <div class="foot-links">
           <p class="foot-h">Research</p>
+          <p><a href="what-is-zdr.html">What is ZDR?</a></p>
           <p><a href="rankings.html">Rankings</a></p>
-          <p><a href="why.html">ZDR explained</a></p>
-          <p><a href="scale.html">Scale</a></p>
-          <p><a href="methodology.html">Methodology</a></p>
-          <p><a href="proxy.html">Proxy</a></p>
-          <p><a href="registry.json">registry.json</a></p>
+          <p><a href="changelog.html">Changelog</a> · <a href="feed.xml">Atom</a></p>
+          <p><a href="compare/openai-vs-anthropic-zdr.html">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="compare/bedrock-vs-azure-vs-vertex-zdr.html">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="why.html">Position paper (Why ZDR)</a></p>
+          <p><a href="scale.html">Scale</a> · <a href="methodology.html">Methodology</a></p>
+          <p><a href="registry.json">registry.json</a> · <a href="llms.txt">llms.txt</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-h">Work with us</p>
@@ -153,6 +172,53 @@
   });
 })();
 </script>
+
+<script>
+(function () {
+  var forms = document.querySelectorAll(".alert-form");
+  if (!forms.length) return;
+  forms.forEach(function (form) {
+    var status = form.querySelector(".alert-status");
+    var btn = form.querySelector('button[type="submit"]');
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var emailInput = form.querySelector('input[name="email"]');
+      var epInput = form.querySelector('input[name="endpoint"]');
+      var hpInput = form.querySelector('input[name="company_site"]');
+      var email = emailInput ? emailInput.value.trim() : "";
+      if (!email) return;
+      if (btn) btn.disabled = true;
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Saving alert subscription...";
+      }
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          endpoint: epInput ? epInput.value : "all",
+          company_site: hpInput ? hpInput.value : ""
+        })
+      }).then(function (res) {
+        if (res.ok) {
+          if (status) status.textContent = "Subscribed. We will email you when this retention record changes.";
+          if (emailInput) emailInput.value = "";
+        } else if (res.status === 429) {
+          if (status) status.textContent = "Too many requests from this network. Please try again in an hour.";
+        } else {
+          if (status) status.textContent = "Please enter a valid email address and try again.";
+        }
+      }).catch(function () {
+        if (status) status.textContent = "Could not reach the alert service. Email expert@zdr.dev to subscribe.";
+      }).finally(function () {
+        if (btn) btn.disabled = false;
+      });
+    });
+  });
+})();
+</script>
+
 <script src="gloss.js"></script>
 <script src="theme.js"></script>
 </body>

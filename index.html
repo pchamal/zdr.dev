@@ -17,6 +17,8 @@
   <meta name="twitter:description" content="Independent zero data retention (ZDR) rankings for AI endpoints. Lower is better on the ZDR Scale. Compare residual retention, then get expert help reviewing coverage, configuration, and negotiation questions.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zdr.dev","url":"https://zdr.dev/","description":"Independent public registry of zero data retention (ZDR) scores for AI endpoints.","publisher":{"@id":"https://zdr.dev/#org"}},{"@type":"Organization","@id":"https://zdr.dev/#org","name":"zdr.dev","url":"https://zdr.dev/"},{"@type":"DefinedTerm","name":"zero data retention","alternateName":"ZDR","description":"The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.","url":"https://zdr.dev/why.html","inDefinedTermSet":"https://zdr.dev/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is zero data retention (ZDR)?","acceptedAnswer":{"@type":"Answer","text":"Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes."}}]}]}</script>
   <link rel="alternate" href="https://zdr.dev/rankings" title="ZDR Rankings">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "Dataset", "@id": "https://zdr.dev/#dataset", "name": "zdr.dev AI Zero Data Retention Registry", "description": "Machine-readable registry of 37 graded AI endpoints scored on the ZDR Scale (4.0 open intake down to 0.0 sovereign), with exception flags, evidence grades, primary-source citations, and policy-change ledgers.", "url": "https://zdr.dev/registry.html", "dateModified": "2026-12-29", "creator": {"@id": "https://zdr.dev/#organization"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://zdr.dev/registry.json"}]}]}</script>
+  <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,10 +39,11 @@
         <div class="nav-panel" id="site-menu">
           <nav class="links" aria-label="Primary">
             <a href="rankings.html" aria-current="page">Rankings</a>
-          <a href="registry.html">Provider registry</a>
-          <a href="why.html">ZDR explained</a>
-          <a href="consulting.html">Consulting</a>
+          <a href="registry.html">Registry</a>
+          <a href="what-is-zdr.html">What is ZDR?</a>
+          <a href="changelog.html">Changelog</a>
           <a href="methodology.html">Methodology</a>
+          <a href="consulting.html">Consulting</a>
           </nav>
           <div class="nav-cta">
             <a class="nav-expert" href="contact.html">Speak to a ZDR expert</a>
@@ -56,7 +59,7 @@
           <p class="hero-context">AI data retention research and consulting</p>
           <h1 class="site-h1 hero-line" id="home-h1">Zero doesn’t always mean 0</h1>
           <p class="hero-body">An AI provider&rsquo;s zero data retention promise can depend on the model, feature, configuration, and agreement. Compare residual retention on the ZDR Rankings board, then work with us to review coverage and prepare for negotiations. For <a href="why.html">why ZDR matters</a> beyond the marketing claim, read the position paper.</p>
-          <p class="hero-dict"><i>zero data retention</i> (ZDR), <span class="pos">n.</span> The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes. <a href="why.html">Read the position paper</a>.</p>
+          <p class="hero-dict"><i>zero data retention</i> (ZDR), <span class="pos">n.</span> The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes. <a href="what-is-zdr.html">What is ZDR?</a> · <a href="why.html">Position paper</a> · <a href="changelog.html">Daily changelog</a>.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="contact.html">Speak to a ZDR expert</a>
             <a class="text-link" href="#rankings">See ZDR Rankings</a>
@@ -1080,12 +1083,14 @@
         </div>
         <div class="foot-links">
           <p class="foot-h">Research</p>
+          <p><a href="what-is-zdr.html">What is ZDR?</a></p>
           <p><a href="rankings.html">Rankings</a></p>
-          <p><a href="why.html">ZDR explained</a></p>
-          <p><a href="scale.html">Scale</a></p>
-          <p><a href="methodology.html">Methodology</a></p>
-          <p><a href="proxy.html">Proxy</a></p>
-          <p><a href="registry.json">registry.json</a></p>
+          <p><a href="changelog.html">Changelog</a> · <a href="feed.xml">Atom</a></p>
+          <p><a href="compare/openai-vs-anthropic-zdr.html">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="compare/bedrock-vs-azure-vs-vertex-zdr.html">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="why.html">Position paper (Why ZDR)</a></p>
+          <p><a href="scale.html">Scale</a> · <a href="methodology.html">Methodology</a></p>
+          <p><a href="registry.json">registry.json</a> · <a href="llms.txt">llms.txt</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-h">Work with us</p>
