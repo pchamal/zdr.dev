@@ -17,7 +17,7 @@
   <meta name="twitter:description" content="Independent zero data retention (ZDR) rankings for AI endpoints. Lower is better on the ZDR Scale. Compare residual retention, then get expert help reviewing coverage, configuration, and negotiation questions.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"zdr.dev","url":"https://zdr.dev/","description":"Independent public registry of zero data retention (ZDR) scores for AI endpoints.","publisher":{"@id":"https://zdr.dev/#org"}},{"@type":"Organization","@id":"https://zdr.dev/#org","name":"zdr.dev","url":"https://zdr.dev/"},{"@type":"DefinedTerm","name":"zero data retention","alternateName":"ZDR","description":"The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.","url":"https://zdr.dev/why","inDefinedTermSet":"https://zdr.dev/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is zero data retention (ZDR)?","acceptedAnswer":{"@type":"Answer","text":"Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes."}}]}]}</script>
   <link rel="alternate" href="https://zdr.dev/rankings" title="ZDR Rankings">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "Dataset", "@id": "https://zdr.dev/#dataset", "name": "zdr.dev AI Zero Data Retention Registry", "description": "Machine-readable registry of 37 graded AI endpoints scored on the ZDR Scale (4.0 open intake down to 0.0 sovereign), with exception flags, evidence grades, primary-source citations, and policy-change ledgers.", "url": "https://zdr.dev/registry", "dateModified": "2026-12-29", "creator": {"@id": "https://zdr.dev/#organization"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://zdr.dev/registry.json"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "Dataset", "@id": "https://zdr.dev/#dataset", "name": "zdr.dev AI Zero Data Retention Registry", "description": "Machine-readable registry of 62 graded AI endpoints scored on the ZDR Scale (4.0 open intake down to 0.0 sovereign), with exception flags, evidence grades, primary-source citations, and policy-change ledgers.", "url": "https://zdr.dev/registry", "dateModified": "2026-12-29", "creator": {"@id": "https://zdr.dev/#organization"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://zdr.dev/registry.json"}]}]}</script>
   <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,60 +80,92 @@
     </section>
 
     <section class="coverage" aria-label="Labs on the register">
-      <p class="coverage-caption">37 endpoints · 25 labs on the register</p>
+      <p class="coverage-caption">62 endpoints · 41 labs on the register</p>
       <div class="coverage-rail">
         <div class="coverage-track">
           <div class="coverage-set">
           <a class="coverage-item" href="/e/alibaba-qwen-model-studio-zdr" title="Alibaba · ZDR 1.0"><img src="assets/providers/alibaba.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Alibaba</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/anthropic-api-zdr-noncovered" title="Anthropic · ZDR 1.0"><img src="assets/providers/anthropic.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Anthropic</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/assemblyai-api-default" title="AssemblyAI · ZDR 4.0"><img src="assets/providers/assemblyai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">AssemblyAI</span><span class="chip c40">ZDR 4.0</span></a>
           <a class="coverage-item" href="/e/bedrock-none-mode" title="AWS · ZDR 0.5"><img src="assets/providers/aws.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">AWS</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/baseten-dedicated-sync" title="Baseten · ZDR 0.5"><img src="assets/providers/baseten.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Baseten</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/brave-search-api-zdr" title="Brave · ZDR 1.0"><img src="assets/providers/brave.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Brave</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/cartesia-enterprise-zdr" title="Cartesia · ZDR 1.0"><img src="assets/providers/cartesia.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cartesia</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/cerebras" title="Cerebras · ZDR 0.5"><img src="assets/providers/cerebras.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cerebras</span><span class="chip c05">ZDR 0.5</span></a>
-          <a class="coverage-item" href="/e/cloudflare-workers-ai" title="Cloudflare · ZDR 1.0"><img src="assets/providers/cloudflare.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cloudflare</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/cloudflare-ai-gateway-logs-off" title="Cloudflare · ZDR 1.0"><img src="assets/providers/cloudflare.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cloudflare</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/cohere-zdr" title="Cohere · ZDR 1.0"><img src="assets/providers/cohere.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cohere</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/cursor-privacy-mode" title="Cursor · ZDR 1.0"><img src="assets/providers/cursor.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cursor</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/deepgram-llm-think-fast" title="Deepgram · ZDR 4.0"><img src="assets/providers/deepgram.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Deepgram</span><span class="chip c40">ZDR 4.0</span></a>
+          <a class="coverage-item" href="/e/deepinfra-open-models" title="DeepInfra · ZDR 0.5"><img src="assets/providers/deepinfra.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">DeepInfra</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/deepseek-api-firstparty" title="DeepSeek · ZDR 4.0"><img src="assets/providers/deepseek.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">DeepSeek</span><span class="chip c40">ZDR 4.0</span></a>
+          <a class="coverage-item" href="/e/elevenlabs-zrm-enterprise" title="ElevenLabs · ZDR 1.0"><img src="assets/providers/elevenlabs.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">ElevenLabs</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/exa-api-zdr" title="Exa · ZDR 1.0"><img src="assets/providers/exa.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Exa</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/firecrawl-enterprise-zdr" title="Firecrawl · ZDR 1.0"><img src="assets/providers/firecrawl.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Firecrawl</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/fireworks-open-models" title="Fireworks AI · ZDR 0.5"><img src="assets/providers/fireworks.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Fireworks AI</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/github-copilot-business-enterprise" title="GitHub · ZDR 1.0"><img src="assets/providers/github.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">GitHub</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/vertex-geap" title="Google · ZDR 1.0"><img src="assets/providers/google.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Google</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/groq-zdr" title="Groq · ZDR 0.5"><img src="assets/providers/groq.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Groq</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/huggingface-inference-router" title="Hugging Face · ZDR 3.0"><img src="assets/providers/huggingface.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Hugging Face</span><span class="chip c30">ZDR 3.0</span></a>
+          <a class="coverage-item" href="/e/hyperbolic-inference" title="Hyperbolic · ZDR 1.0"><img src="assets/providers/hyperbolic.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Hyperbolic</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/meta-model-api" title="Meta · ZDR 3.0"><img src="assets/providers/meta.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Meta</span><span class="chip c30">ZDR 3.0</span></a>
           <a class="coverage-item" href="/e/azure-openai-foundry" title="Microsoft · ZDR 1.0"><img src="assets/providers/microsoft.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Microsoft</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/minimax-api" title="MiniMax · ZDR 4.0"><img src="assets/providers/minimax.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">MiniMax</span><span class="chip c40">ZDR 4.0</span></a>
           <a class="coverage-item" href="/e/mistral-zdr" title="Mistral · ZDR 1.0"><img src="assets/providers/mistral.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Mistral</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/modal-model-apis-zdr" title="Modal · ZDR 0.5"><img src="assets/providers/modal.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Modal</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/moonshot-kimi-api" title="Moonshot · ZDR 4.0"><img src="assets/providers/moonshot.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Moonshot</span><span class="chip c40">ZDR 4.0</span></a>
+          <a class="coverage-item" href="/e/nebius-token-factory-zdr" title="Nebius · ZDR 1.0"><img src="assets/providers/nebius.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Nebius</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/nodecode-cyber-v1" title="Nodecode · ZDR 0.5"><img src="assets/providers/nodecode.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Nodecode</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/nvidia-api-catalog" title="NVIDIA · ZDR 4.0"><img src="assets/providers/nvidia.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">NVIDIA</span><span class="chip c40">ZDR 4.0</span></a>
           <a class="coverage-item" href="/e/openai-api-zdr" title="OpenAI · ZDR 1.0"><img src="assets/providers/openai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">OpenAI</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/openrouter-zdr-only" title="OpenRouter · ZDR 0.5"><img src="assets/providers/openrouter.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">OpenRouter</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/perplexity-api" title="Perplexity · ZDR 0.5"><img src="assets/providers/perplexity.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Perplexity</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/portkey-hybrid-vpc" title="Portkey · ZDR 1.0"><img src="assets/providers/portkey.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Portkey</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/replicate-api" title="Replicate · ZDR 2.0"><img src="assets/providers/replicate.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Replicate</span><span class="chip c20">ZDR 2.0</span></a>
           <a class="coverage-item" href="/e/together-zdr" title="Together AI · ZDR 1.0"><img src="assets/providers/together.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Together AI</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/vercel-ai-gateway-audited-zdr" title="Vercel · ZDR 0.5"><img src="assets/providers/vercel.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Vercel</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/xai-zdr" title="xAI · ZDR 0.5"><img src="assets/providers/xai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">xAI</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/z-ai-api" title="Z.AI · ZDR 3.0"><img src="assets/providers/z-ai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Z.AI</span><span class="chip c30">ZDR 3.0</span></a>
           </div>
           <div class="coverage-set" aria-hidden="true">
           <a class="coverage-item" href="/e/alibaba-qwen-model-studio-zdr" title="Alibaba · ZDR 1.0"><img src="assets/providers/alibaba.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Alibaba</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/anthropic-api-zdr-noncovered" title="Anthropic · ZDR 1.0"><img src="assets/providers/anthropic.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Anthropic</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/assemblyai-api-default" title="AssemblyAI · ZDR 4.0"><img src="assets/providers/assemblyai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">AssemblyAI</span><span class="chip c40">ZDR 4.0</span></a>
           <a class="coverage-item" href="/e/bedrock-none-mode" title="AWS · ZDR 0.5"><img src="assets/providers/aws.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">AWS</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/baseten-dedicated-sync" title="Baseten · ZDR 0.5"><img src="assets/providers/baseten.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Baseten</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/brave-search-api-zdr" title="Brave · ZDR 1.0"><img src="assets/providers/brave.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Brave</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/cartesia-enterprise-zdr" title="Cartesia · ZDR 1.0"><img src="assets/providers/cartesia.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cartesia</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/cerebras" title="Cerebras · ZDR 0.5"><img src="assets/providers/cerebras.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cerebras</span><span class="chip c05">ZDR 0.5</span></a>
-          <a class="coverage-item" href="/e/cloudflare-workers-ai" title="Cloudflare · ZDR 1.0"><img src="assets/providers/cloudflare.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cloudflare</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/cloudflare-ai-gateway-logs-off" title="Cloudflare · ZDR 1.0"><img src="assets/providers/cloudflare.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cloudflare</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/cohere-zdr" title="Cohere · ZDR 1.0"><img src="assets/providers/cohere.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cohere</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/cursor-privacy-mode" title="Cursor · ZDR 1.0"><img src="assets/providers/cursor.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Cursor</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/deepgram-llm-think-fast" title="Deepgram · ZDR 4.0"><img src="assets/providers/deepgram.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Deepgram</span><span class="chip c40">ZDR 4.0</span></a>
+          <a class="coverage-item" href="/e/deepinfra-open-models" title="DeepInfra · ZDR 0.5"><img src="assets/providers/deepinfra.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">DeepInfra</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/deepseek-api-firstparty" title="DeepSeek · ZDR 4.0"><img src="assets/providers/deepseek.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">DeepSeek</span><span class="chip c40">ZDR 4.0</span></a>
+          <a class="coverage-item" href="/e/elevenlabs-zrm-enterprise" title="ElevenLabs · ZDR 1.0"><img src="assets/providers/elevenlabs.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">ElevenLabs</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/exa-api-zdr" title="Exa · ZDR 1.0"><img src="assets/providers/exa.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Exa</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/firecrawl-enterprise-zdr" title="Firecrawl · ZDR 1.0"><img src="assets/providers/firecrawl.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Firecrawl</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/fireworks-open-models" title="Fireworks AI · ZDR 0.5"><img src="assets/providers/fireworks.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Fireworks AI</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/github-copilot-business-enterprise" title="GitHub · ZDR 1.0"><img src="assets/providers/github.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">GitHub</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/vertex-geap" title="Google · ZDR 1.0"><img src="assets/providers/google.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Google</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/groq-zdr" title="Groq · ZDR 0.5"><img src="assets/providers/groq.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Groq</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/huggingface-inference-router" title="Hugging Face · ZDR 3.0"><img src="assets/providers/huggingface.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Hugging Face</span><span class="chip c30">ZDR 3.0</span></a>
+          <a class="coverage-item" href="/e/hyperbolic-inference" title="Hyperbolic · ZDR 1.0"><img src="assets/providers/hyperbolic.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Hyperbolic</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/meta-model-api" title="Meta · ZDR 3.0"><img src="assets/providers/meta.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Meta</span><span class="chip c30">ZDR 3.0</span></a>
           <a class="coverage-item" href="/e/azure-openai-foundry" title="Microsoft · ZDR 1.0"><img src="assets/providers/microsoft.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Microsoft</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/minimax-api" title="MiniMax · ZDR 4.0"><img src="assets/providers/minimax.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">MiniMax</span><span class="chip c40">ZDR 4.0</span></a>
           <a class="coverage-item" href="/e/mistral-zdr" title="Mistral · ZDR 1.0"><img src="assets/providers/mistral.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Mistral</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/modal-model-apis-zdr" title="Modal · ZDR 0.5"><img src="assets/providers/modal.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Modal</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/moonshot-kimi-api" title="Moonshot · ZDR 4.0"><img src="assets/providers/moonshot.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Moonshot</span><span class="chip c40">ZDR 4.0</span></a>
+          <a class="coverage-item" href="/e/nebius-token-factory-zdr" title="Nebius · ZDR 1.0"><img src="assets/providers/nebius.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Nebius</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/nodecode-cyber-v1" title="Nodecode · ZDR 0.5"><img src="assets/providers/nodecode.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Nodecode</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/nvidia-api-catalog" title="NVIDIA · ZDR 4.0"><img src="assets/providers/nvidia.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">NVIDIA</span><span class="chip c40">ZDR 4.0</span></a>
           <a class="coverage-item" href="/e/openai-api-zdr" title="OpenAI · ZDR 1.0"><img src="assets/providers/openai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">OpenAI</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/openrouter-zdr-only" title="OpenRouter · ZDR 0.5"><img src="assets/providers/openrouter.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">OpenRouter</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/perplexity-api" title="Perplexity · ZDR 0.5"><img src="assets/providers/perplexity.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Perplexity</span><span class="chip c05">ZDR 0.5</span></a>
+          <a class="coverage-item" href="/e/portkey-hybrid-vpc" title="Portkey · ZDR 1.0"><img src="assets/providers/portkey.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Portkey</span><span class="chip c10">ZDR 1.0</span></a>
           <a class="coverage-item" href="/e/replicate-api" title="Replicate · ZDR 2.0"><img src="assets/providers/replicate.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Replicate</span><span class="chip c20">ZDR 2.0</span></a>
           <a class="coverage-item" href="/e/together-zdr" title="Together AI · ZDR 1.0"><img src="assets/providers/together.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Together AI</span><span class="chip c10">ZDR 1.0</span></a>
+          <a class="coverage-item" href="/e/vercel-ai-gateway-audited-zdr" title="Vercel · ZDR 0.5"><img src="assets/providers/vercel.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Vercel</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/xai-zdr" title="xAI · ZDR 0.5"><img src="assets/providers/xai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">xAI</span><span class="chip c05">ZDR 0.5</span></a>
           <a class="coverage-item" href="/e/z-ai-api" title="Z.AI · ZDR 3.0"><img src="assets/providers/z-ai.svg" alt="" height="28" loading="lazy" decoding="async"><span class="coverage-name">Z.AI</span><span class="chip c30">ZDR 3.0</span></a>
           </div>
@@ -176,6 +208,71 @@
             <td class="col-lic"><span class="lic-badge">open-weight</span></td>
             <td class="col-delta"><span class="delta flat" title="Score unchanged (0.5 → 0.5)">0.0</span></td>
             <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">1</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/modal-model-apis-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/modal.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Modal</span></span><span class="svc-scope">Model APIs (independently audited ZDR)</span></a>
+              <span class="svc-id mono">modal/model-apis · audited zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5 · A</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">open-weights</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">1</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/vercel-ai-gateway-audited-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/vercel.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Vercel</span></span><span class="svc-scope">AI Gateway (Audited ZDR enabled)</span></a>
+              <span class="svc-id mono">vercel/ai-gateway · audited zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5 (x) · A</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">mixed</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">1</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/baseten-dedicated-sync"><span class="svc-provider"><img class="prov-logo" src="assets/providers/baseten.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Baseten</span></span><span class="svc-scope">Dedicated Inference (synchronous requests)</span></a>
+              <span class="svc-id mono">baseten/dedicated · sync</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5 (f) · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">open-weights</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">1</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/baseten-model-apis"><span class="svc-provider"><img class="prov-logo" src="assets/providers/baseten.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Baseten</span></span><span class="svc-scope">Model APIs (serverless, ZDR default)</span></a>
+              <span class="svc-id mono">baseten/model-apis · zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5 · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">open-weights</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">1</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/deepinfra-open-models"><span class="svc-provider"><img class="prov-logo" src="assets/providers/deepinfra.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">DeepInfra</span></span><span class="svc-scope">Inference API (open-weights text models)</span></a>
+              <span class="svc-id mono">deepinfra/api · open models</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5 (f) · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">open-weights</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
           </tr>
           <tr>
             <td class="col-rank mono">1</td>
@@ -271,6 +368,19 @@
           <tr>
             <td class="col-rank mono">2</td>
             <td class="col-service">
+              <a class="service-link" href="/e/claude-code-enterprise-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Anthropic</span></span><span class="svc-scope">Claude Code (Claude for Enterprise with ZDR)</span></a>
+              <span class="svc-id mono">anthropic/claude-code · ent zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (s,f) · A</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
               <a class="service-link" href="/e/anthropic-api-zdr-noncovered"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Anthropic</span></span><span class="svc-scope">ZDR org, non-covered models</span></a>
               <span class="svc-id mono">anthropic/api · zdr org, non-covered</span>
             </td>
@@ -280,6 +390,32 @@
             <td class="col-lic"><span class="lic-badge">proprietary</span></td>
             <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
             <td class="col-sources mono">2026-11-02</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/cartesia-enterprise-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cartesia.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cartesia</span></span><span class="svc-scope">TTS &amp; STT APIs (Enterprise ZDR)</span></a>
+              <span class="svc-id mono">cartesia/api · ent zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 · A</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/elevenlabs-zrm-enterprise"><span class="svc-provider"><img class="prov-logo" src="assets/providers/elevenlabs.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">ElevenLabs</span></span><span class="svc-scope">Voice / Audio API (Enterprise Zero Retention Mode)</span></a>
+              <span class="svc-id mono">elevenlabs/api · ent zrm</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (f) · A</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
           </tr>
           <tr>
             <td class="col-rank mono">2</td>
@@ -310,6 +446,32 @@
           <tr>
             <td class="col-rank mono">2</td>
             <td class="col-service">
+              <a class="service-link" href="/e/brave-search-api-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/brave.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Brave</span></span><span class="svc-scope">Brave Search API (Zero Data Retention)</span></a>
+              <span class="svc-id mono">brave/search-api · zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/cloudflare-ai-gateway-logs-off"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cloudflare</span></span><span class="svc-scope">AI Gateway (logging disabled)</span></a>
+              <span class="svc-id mono">cloudflare/ai-gateway · logs off</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (x) · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">mixed</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
               <a class="service-link" href="/e/cloudflare-workers-ai"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cloudflare</span></span><span class="svc-scope">Workers AI API</span></a>
               <span class="svc-id mono">cloudflare/workers-ai</span>
             </td>
@@ -336,6 +498,58 @@
           <tr>
             <td class="col-rank mono">2</td>
             <td class="col-service">
+              <a class="service-link" href="/e/cursor-privacy-mode"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cursor.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cursor</span></span><span class="svc-scope">IDE / Agent (Privacy Mode enabled)</span></a>
+              <span class="svc-id mono">cursor/ide · privacy mode</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (s,x) · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/exa-api-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/exa.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Exa</span></span><span class="svc-scope">Search, Contents, Agent, Answer APIs (Growth / Enterprise ZDR)</span></a>
+              <span class="svc-id mono">exa/api · zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (f) · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/firecrawl-enterprise-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/firecrawl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Firecrawl</span></span><span class="svc-scope">Scrape, Crawl, Search, Parse, Agent APIs (Enterprise ZDR)</span></a>
+              <span class="svc-id mono">firecrawl/api · ent zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (f,x) · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/github-copilot-business-enterprise"><span class="svc-provider"><img class="prov-logo" src="assets/providers/github.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">GitHub</span></span><span class="svc-scope">Copilot Business / Enterprise (standard ZDR models)</span></a>
+              <span class="svc-id mono">github/copilot · business/ent</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (s,x) · B</span></a></td>
+            <td class="col-lane">Enterprise</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
               <a class="service-link" href="/e/vertex-geap"><span class="svc-provider"><img class="prov-logo" src="assets/providers/google.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Google</span></span><span class="svc-scope">Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs</span></a>
               <span class="svc-id mono">google/vertex · geap</span>
             </td>
@@ -345,6 +559,19 @@
             <td class="col-lic"><span class="lic-badge">proprietary</span></td>
             <td class="col-delta"><span class="delta flat" title="Score unchanged (1.0 → 1.0)">0.0</span></td>
             <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/hyperbolic-inference"><span class="svc-provider"><img class="prov-logo" src="assets/providers/hyperbolic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Hyperbolic</span></span><span class="svc-scope">Inference API (open models)</span></a>
+              <span class="svc-id mono">hyperbolic/api · inference</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">open-weights</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
           </tr>
           <tr>
             <td class="col-rank mono">2</td>
@@ -375,6 +602,32 @@
           <tr>
             <td class="col-rank mono">2</td>
             <td class="col-service">
+              <a class="service-link" href="/e/nebius-token-factory-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nebius.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="Netherlands"><img class="flag" src="https://flagcdn.com/w20/nl.png" srcset="https://flagcdn.com/w40/nl.png 2x" width="20" height="15" alt="Netherlands"><span class="visually-hidden">Netherlands</span></span><span class="svc-name">Nebius</span></span><span class="svc-scope">Token Factory API (ZDR enabled)</span></a>
+              <span class="svc-id mono">nebius/token-factory · zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">open-weights</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/portkey-hybrid-vpc"><span class="svc-provider"><img class="prov-logo" src="assets/providers/portkey.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Portkey</span></span><span class="svc-scope">AI Gateway (Hybrid / VPC)</span></a>
+              <span class="svc-id mono">portkey/gateway · hybrid vpc</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (x) · B</span></a></td>
+            <td class="col-lane">Enterprise</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">mixed</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
               <a class="service-link" href="/e/together-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/together.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Together AI</span></span><span class="svc-scope">serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)</span></a>
               <span class="svc-id mono">together/api · zdr on</span>
             </td>
@@ -383,6 +636,19 @@
             <td class="col-host"><span class="host-badge host-self">Self-host</span></td>
             <td class="col-lic"><span class="lic-badge">open-weight</span></td>
             <td class="col-delta"><span class="delta flat" title="Score unchanged (1.0 → 1.0)">0.0</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">2</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/vercel-ai-gateway-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/vercel.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Vercel</span></span><span class="svc-scope">AI Gateway (ZDR routing enabled)</span></a>
+              <span class="svc-id mono">vercel/ai-gateway · zdr</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c10">ZDR 1.0 (f,x) · B</span></a></td>
+            <td class="col-lane">ZDR</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">mixed</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
             <td class="col-sources mono">2026-12-29</td>
           </tr>
           <tr>
@@ -423,6 +689,32 @@
             <td class="col-lic"><span class="lic-badge">proprietary</span></td>
             <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
             <td class="col-sources mono">2026-11-02</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">3</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/brave-search-api-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/brave.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Brave</span></span><span class="svc-scope">Brave Search API (standard)</span></a>
+              <span class="svc-id mono">brave/search-api · default</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0 · B</span></a></td>
+            <td class="col-lane">API default</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">3</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/cloudflare-ai-gateway-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cloudflare</span></span><span class="svc-scope">AI Gateway (default logging on)</span></a>
+              <span class="svc-id mono">cloudflare/ai-gateway · default</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0 (f,x) · B</span></a></td>
+            <td class="col-lane">API default</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">mixed</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
           </tr>
           <tr>
             <td class="col-rank mono">3</td>
@@ -479,6 +771,19 @@
           <tr>
             <td class="col-rank mono">3</td>
             <td class="col-service">
+              <a class="service-link" href="/e/portkey-saas-enterprise"><span class="svc-provider"><img class="prov-logo" src="assets/providers/portkey.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Portkey</span></span><span class="svc-scope">AI Gateway (SaaS Enterprise)</span></a>
+              <span class="svc-id mono">portkey/gateway · saas enterprise</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c20">ZDR 2.0 (f,x) · B</span></a></td>
+            <td class="col-lane">Enterprise</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">mixed</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">3</td>
+            <td class="col-service">
               <a class="service-link" href="/e/replicate-api"><span class="svc-provider"><img class="prov-logo" src="assets/providers/replicate.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Replicate</span></span><span class="svc-scope">Predictions API, not the web UI</span></a>
               <span class="svc-id mono">replicate/api · predictions</span>
             </td>
@@ -518,6 +823,19 @@
           <tr>
             <td class="col-rank mono">4</td>
             <td class="col-service">
+              <a class="service-link" href="/e/elevenlabs-api-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/elevenlabs.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">ElevenLabs</span></span><span class="svc-scope">Voice / Audio API (default)</span></a>
+              <span class="svc-id mono">elevenlabs/api · default</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0 (f) · B</span></a></td>
+            <td class="col-lane">API default</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">4</td>
+            <td class="col-service">
               <a class="service-link" href="/e/huggingface-inference-router"><span class="svc-provider"><img class="prov-logo" src="assets/providers/huggingface.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Hugging Face</span></span><span class="svc-scope">Inference Providers hop</span></a>
               <span class="svc-id mono">huggingface/inference · router</span>
             </td>
@@ -527,6 +845,19 @@
             <td class="col-lic"><span class="lic-badge">open-weight</span></td>
             <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
             <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">4</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/nebius-token-factory-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nebius.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="Netherlands"><img class="flag" src="https://flagcdn.com/w20/nl.png" srcset="https://flagcdn.com/w40/nl.png 2x" width="20" height="15" alt="Netherlands"><span class="visually-hidden">Netherlands</span></span><span class="svc-name">Nebius</span></span><span class="svc-scope">Token Factory API (default, Speculative Decoding on)</span></a>
+              <span class="svc-id mono">nebius/token-factory · default</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0 (f) · B</span></a></td>
+            <td class="col-lane">API default</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">open-weights</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
           </tr>
           <tr>
             <td class="col-rank mono">4</td>
@@ -596,6 +927,19 @@
           <tr>
             <td class="col-rank mono">5</td>
             <td class="col-service">
+              <a class="service-link" href="/e/assemblyai-api-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/assemblyai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">AssemblyAI</span></span><span class="svc-scope">Speech-to-Text API (default, US servers)</span></a>
+              <span class="svc-id mono">assemblyai/api · default</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c40">ZDR 4.0 (f) · B</span></a></td>
+            <td class="col-lane">API default</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">5</td>
+            <td class="col-service">
               <a class="service-link" href="/e/cohere-saas-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cohere.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="Canada"><img class="flag" src="https://flagcdn.com/w20/ca.png" srcset="https://flagcdn.com/w40/ca.png 2x" width="20" height="15" alt="Canada"><span class="visually-hidden">Canada</span></span><span class="svc-name">Cohere</span></span><span class="svc-scope">SaaS Platform API, default</span></a>
               <span class="svc-id mono">cohere/api · default</span>
             </td>
@@ -605,6 +949,19 @@
             <td class="col-lic"><span class="lic-badge">proprietary</span></td>
             <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
             <td class="col-sources mono">2026-08-25</td>
+          </tr>
+          <tr>
+            <td class="col-rank mono">5</td>
+            <td class="col-service">
+              <a class="service-link" href="/e/deepgram-llm-think-fast"><span class="svc-provider"><img class="prov-logo" src="assets/providers/deepgram.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Deepgram</span></span><span class="svc-scope">/v1/think LLM API (Early Access, Think-Fast / MIP)</span></a>
+              <span class="svc-id mono">deepgram/think · think-fast</span>
+            </td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c40">ZDR 4.0 (f) · B</span></a></td>
+            <td class="col-lane">API default</td>
+            <td class="col-host"><span class="host-badge host-provider">Provider-hosted</span></td>
+            <td class="col-lic"><span class="lic-badge">proprietary</span></td>
+            <td class="col-delta"><span class="delta seeded" title="No scored change since seed">seeded</span></td>
+            <td class="col-sources mono">2026-12-29</td>
           </tr>
           <tr>
             <td class="col-rank mono">5</td>
@@ -658,6 +1015,61 @@
             <span class="lic-badge">open-weight</span><span class="host-badge host-self">Self-host</span>
             <span class="delta flat" title="Score unchanged (0.5 → 0.5)">0.0</span>
             <span class="mono muted">2026-12-27</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#1</span>
+          <a class="service-link" href="/e/modal-model-apis-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/modal.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Modal</span></span><span class="svc-scope">Model APIs (independently audited ZDR)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c05">ZDR 0.5 · A</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">open-weights</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#1</span>
+          <a class="service-link" href="/e/vercel-ai-gateway-audited-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/vercel.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Vercel</span></span><span class="svc-scope">AI Gateway (Audited ZDR enabled)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c05">ZDR 0.5 (x) · A</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">mixed</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#1</span>
+          <a class="service-link" href="/e/baseten-dedicated-sync"><span class="svc-provider"><img class="prov-logo" src="assets/providers/baseten.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Baseten</span></span><span class="svc-scope">Dedicated Inference (synchronous requests)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c05">ZDR 0.5 (f) · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">open-weights</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#1</span>
+          <a class="service-link" href="/e/baseten-model-apis"><span class="svc-provider"><img class="prov-logo" src="assets/providers/baseten.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Baseten</span></span><span class="svc-scope">Model APIs (serverless, ZDR default)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c05">ZDR 0.5 · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">open-weights</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#1</span>
+          <a class="service-link" href="/e/deepinfra-open-models"><span class="svc-provider"><img class="prov-logo" src="assets/providers/deepinfra.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">DeepInfra</span></span><span class="svc-scope">Inference API (open-weights text models)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c05">ZDR 0.5 (f) · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">open-weights</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
           </div>
         </li>
         <li class="rank-item">
@@ -739,6 +1151,17 @@
         </li>
         <li class="rank-item">
           <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/claude-code-enterprise-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Anthropic</span></span><span class="svc-scope">Claude Code (Claude for Enterprise with ZDR)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (s,f) · A</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
           <a class="service-link" href="/e/anthropic-api-zdr-noncovered"><span class="svc-provider"><img class="prov-logo" src="assets/providers/anthropic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Anthropic</span></span><span class="svc-scope">ZDR org, non-covered models</span></a>
           <div class="rank-meta">
             <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></a>
@@ -746,6 +1169,28 @@
             <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
             <span class="delta seeded" title="No scored change since seed">seeded</span>
             <span class="mono muted">2026-11-02</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/cartesia-enterprise-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cartesia.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cartesia</span></span><span class="svc-scope">TTS &amp; STT APIs (Enterprise ZDR)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 · A</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/elevenlabs-zrm-enterprise"><span class="svc-provider"><img class="prov-logo" src="assets/providers/elevenlabs.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">ElevenLabs</span></span><span class="svc-scope">Voice / Audio API (Enterprise Zero Retention Mode)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (f) · A</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
           </div>
         </li>
         <li class="rank-item">
@@ -772,6 +1217,28 @@
         </li>
         <li class="rank-item">
           <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/brave-search-api-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/brave.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Brave</span></span><span class="svc-scope">Brave Search API (Zero Data Retention)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/cloudflare-ai-gateway-logs-off"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cloudflare</span></span><span class="svc-scope">AI Gateway (logging disabled)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (x) · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">mixed</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
           <a class="service-link" href="/e/cloudflare-workers-ai"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cloudflare</span></span><span class="svc-scope">Workers AI API</span></a>
           <div class="rank-meta">
             <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (f) · B</span></a>
@@ -794,6 +1261,50 @@
         </li>
         <li class="rank-item">
           <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/cursor-privacy-mode"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cursor.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cursor</span></span><span class="svc-scope">IDE / Agent (Privacy Mode enabled)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (s,x) · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/exa-api-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/exa.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Exa</span></span><span class="svc-scope">Search, Contents, Agent, Answer APIs (Growth / Enterprise ZDR)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (f) · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/firecrawl-enterprise-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/firecrawl.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Firecrawl</span></span><span class="svc-scope">Scrape, Crawl, Search, Parse, Agent APIs (Enterprise ZDR)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (f,x) · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/github-copilot-business-enterprise"><span class="svc-provider"><img class="prov-logo" src="assets/providers/github.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">GitHub</span></span><span class="svc-scope">Copilot Business / Enterprise (standard ZDR models)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (s,x) · B</span></a>
+            <span class="lane-tag">Enterprise</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
           <a class="service-link" href="/e/vertex-geap"><span class="svc-provider"><img class="prov-logo" src="assets/providers/google.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Google</span></span><span class="svc-scope">Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs</span></a>
           <div class="rank-meta">
             <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (s,f,r) · B</span></a>
@@ -801,6 +1312,17 @@
             <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
             <span class="delta flat" title="Score unchanged (1.0 → 1.0)">0.0</span>
             <span class="mono muted">2026-12-27</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/hyperbolic-inference"><span class="svc-provider"><img class="prov-logo" src="assets/providers/hyperbolic.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Hyperbolic</span></span><span class="svc-scope">Inference API (open models)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">open-weights</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
           </div>
         </li>
         <li class="rank-item">
@@ -827,12 +1349,45 @@
         </li>
         <li class="rank-item">
           <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/nebius-token-factory-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nebius.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="Netherlands"><img class="flag" src="https://flagcdn.com/w20/nl.png" srcset="https://flagcdn.com/w40/nl.png 2x" width="20" height="15" alt="Netherlands"><span class="visually-hidden">Netherlands</span></span><span class="svc-name">Nebius</span></span><span class="svc-scope">Token Factory API (ZDR enabled)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">open-weights</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/portkey-hybrid-vpc"><span class="svc-provider"><img class="prov-logo" src="assets/providers/portkey.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Portkey</span></span><span class="svc-scope">AI Gateway (Hybrid / VPC)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (x) · B</span></a>
+            <span class="lane-tag">Enterprise</span>
+            <span class="lic-badge">mixed</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
           <a class="service-link" href="/e/together-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/together.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Together AI</span></span><span class="svc-scope">serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)</span></a>
           <div class="rank-meta">
             <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (f) · B</span></a>
             <span class="lane-tag">ZDR</span>
             <span class="lic-badge">open-weight</span><span class="host-badge host-self">Self-host</span>
             <span class="delta flat" title="Score unchanged (1.0 → 1.0)">0.0</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#2</span>
+          <a class="service-link" href="/e/vercel-ai-gateway-zdr"><span class="svc-provider"><img class="prov-logo" src="assets/providers/vercel.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Vercel</span></span><span class="svc-scope">AI Gateway (ZDR routing enabled)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c10">ZDR 1.0 (f,x) · B</span></a>
+            <span class="lane-tag">ZDR</span>
+            <span class="lic-badge">mixed</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
             <span class="mono muted">2026-12-29</span>
           </div>
         </li>
@@ -867,6 +1422,28 @@
             <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
             <span class="delta seeded" title="No scored change since seed">seeded</span>
             <span class="mono muted">2026-11-02</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#3</span>
+          <a class="service-link" href="/e/brave-search-api-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/brave.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Brave</span></span><span class="svc-scope">Brave Search API (standard)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c20">ZDR 2.0 · B</span></a>
+            <span class="lane-tag">API default</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#3</span>
+          <a class="service-link" href="/e/cloudflare-ai-gateway-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cloudflare.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Cloudflare</span></span><span class="svc-scope">AI Gateway (default logging on)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c20">ZDR 2.0 (f,x) · B</span></a>
+            <span class="lane-tag">API default</span>
+            <span class="lic-badge">mixed</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
           </div>
         </li>
         <li class="rank-item">
@@ -915,6 +1492,17 @@
         </li>
         <li class="rank-item">
           <span class="rank-num mono">#3</span>
+          <a class="service-link" href="/e/portkey-saas-enterprise"><span class="svc-provider"><img class="prov-logo" src="assets/providers/portkey.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Portkey</span></span><span class="svc-scope">AI Gateway (SaaS Enterprise)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c20">ZDR 2.0 (f,x) · B</span></a>
+            <span class="lane-tag">Enterprise</span>
+            <span class="lic-badge">mixed</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#3</span>
           <a class="service-link" href="/e/replicate-api"><span class="svc-provider"><img class="prov-logo" src="assets/providers/replicate.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Replicate</span></span><span class="svc-scope">Predictions API, not the web UI</span></a>
           <div class="rank-meta">
             <a class="chip-link" href="/scale"><span class="chip c20">ZDR 2.0 (f) · B</span></a>
@@ -948,6 +1536,17 @@
         </li>
         <li class="rank-item">
           <span class="rank-num mono">#4</span>
+          <a class="service-link" href="/e/elevenlabs-api-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/elevenlabs.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">ElevenLabs</span></span><span class="svc-scope">Voice / Audio API (default)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c30">ZDR 3.0 (f) · B</span></a>
+            <span class="lane-tag">API default</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#4</span>
           <a class="service-link" href="/e/huggingface-inference-router"><span class="svc-provider"><img class="prov-logo" src="assets/providers/huggingface.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Hugging Face</span></span><span class="svc-scope">Inference Providers hop</span></a>
           <div class="rank-meta">
             <a class="chip-link" href="/scale"><span class="chip c30">ZDR 3.0 (x) · B</span></a>
@@ -955,6 +1554,17 @@
             <span class="lic-badge">open-weight</span><span class="host-badge host-self">Self-host</span>
             <span class="delta seeded" title="No scored change since seed">seeded</span>
             <span class="mono muted">2026-08-25</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#4</span>
+          <a class="service-link" href="/e/nebius-token-factory-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/nebius.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="Netherlands"><img class="flag" src="https://flagcdn.com/w20/nl.png" srcset="https://flagcdn.com/w40/nl.png 2x" width="20" height="15" alt="Netherlands"><span class="visually-hidden">Netherlands</span></span><span class="svc-name">Nebius</span></span><span class="svc-scope">Token Factory API (default, Speculative Decoding on)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c30">ZDR 3.0 (f) · B</span></a>
+            <span class="lane-tag">API default</span>
+            <span class="lic-badge">open-weights</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
           </div>
         </li>
         <li class="rank-item">
@@ -1014,6 +1624,17 @@
         </li>
         <li class="rank-item">
           <span class="rank-num mono">#5</span>
+          <a class="service-link" href="/e/assemblyai-api-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/assemblyai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">AssemblyAI</span></span><span class="svc-scope">Speech-to-Text API (default, US servers)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c40">ZDR 4.0 (f) · B</span></a>
+            <span class="lane-tag">API default</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#5</span>
           <a class="service-link" href="/e/cohere-saas-default"><span class="svc-provider"><img class="prov-logo" src="assets/providers/cohere.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="Canada"><img class="flag" src="https://flagcdn.com/w20/ca.png" srcset="https://flagcdn.com/w40/ca.png 2x" width="20" height="15" alt="Canada"><span class="visually-hidden">Canada</span></span><span class="svc-name">Cohere</span></span><span class="svc-scope">SaaS Platform API, default</span></a>
           <div class="rank-meta">
             <a class="chip-link" href="/scale"><span class="chip c40">ZDR 4.0 (s,h,r,x) · B</span></a>
@@ -1021,6 +1642,17 @@
             <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
             <span class="delta seeded" title="No scored change since seed">seeded</span>
             <span class="mono muted">2026-08-25</span>
+          </div>
+        </li>
+        <li class="rank-item">
+          <span class="rank-num mono">#5</span>
+          <a class="service-link" href="/e/deepgram-llm-think-fast"><span class="svc-provider"><img class="prov-logo" src="assets/providers/deepgram.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="origin-flag" title="United States"><img class="flag" src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="15" alt="United States"><span class="visually-hidden">United States</span></span><span class="svc-name">Deepgram</span></span><span class="svc-scope">/v1/think LLM API (Early Access, Think-Fast / MIP)</span></a>
+          <div class="rank-meta">
+            <a class="chip-link" href="/scale"><span class="chip c40">ZDR 4.0 (f) · B</span></a>
+            <span class="lane-tag">API default</span>
+            <span class="lic-badge">proprietary</span><span class="host-badge host-provider">Provider-hosted</span>
+            <span class="delta seeded" title="No scored change since seed">seeded</span>
+            <span class="mono muted">2026-12-29</span>
           </div>
         </li>
         <li class="rank-item">

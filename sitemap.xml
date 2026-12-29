@@ -27,24 +27,48 @@
   <url><loc>https://zdr.dev/kit/alibaba</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/anthropic</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/anthropic</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/assemblyai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/assemblyai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/aws</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/aws</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/baseten</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/baseten</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/brave</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/brave</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/cartesia</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/cartesia</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/cerebras</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/cerebras</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/cloudflare</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/cloudflare</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/cohere</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/cohere</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/cursor</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/cursor</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/deepgram</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/deepgram</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/deepinfra</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/deepinfra</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/deepseek</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/deepseek</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/elevenlabs</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/elevenlabs</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/exa</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/exa</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/firecrawl</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/firecrawl</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/fireworks-ai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/fireworks-ai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/github</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/github</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/google</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/google</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/groq</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/groq</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/huggingface</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/huggingface</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/hyperbolic</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/hyperbolic</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/meta</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/meta</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/microsoft</loc><lastmod>2026-12-29</lastmod></url>
@@ -53,8 +77,12 @@
   <url><loc>https://zdr.dev/kit/minimax</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/mistral</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/mistral</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/modal</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/modal</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/moonshot</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/moonshot</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/nebius</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/nebius</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/nodecode</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/nodecode</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/nvidia</loc><lastmod>2026-12-29</lastmod></url>
@@ -65,10 +93,14 @@
   <url><loc>https://zdr.dev/kit/openrouter</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/perplexity</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/perplexity</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/portkey</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/portkey</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/replicate</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/replicate</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/together-ai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/together-ai</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/p/vercel</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/kit/vercel</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/xai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/kit/xai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/z-ai</loc><lastmod>2026-12-29</lastmod></url>
@@ -78,23 +110,44 @@
   <url><loc>https://zdr.dev/e/anthropic-api-default</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/anthropic-api-zdr-noncovered</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/anthropic-covered-models</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/assemblyai-api-default</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/azure-openai-foundry</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/baseten-dedicated-sync</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/baseten-model-apis</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/bedrock-none-mode</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/brave-search-api-default</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/brave-search-api-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/cartesia-enterprise-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/cerebras</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/claude-code-enterprise-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/cloudflare-ai-gateway-default</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/cloudflare-ai-gateway-logs-off</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/cloudflare-workers-ai</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/cohere-saas-default</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/cohere-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/cursor-privacy-mode</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/deepgram-llm-think-fast</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/deepinfra-open-models</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/deepseek-api-firstparty</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/elevenlabs-api-default</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/elevenlabs-zrm-enterprise</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/exa-api-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/firecrawl-enterprise-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/fireworks-open-models</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/gemini-api-paid</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/github-copilot-business-enterprise</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/groq-default</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/groq-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/huggingface-inference-router</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/hyperbolic-inference</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/meta-model-api</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/minimax-api</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/mistral-default</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/mistral-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/modal-model-apis-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/moonshot-kimi-api</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/nebius-token-factory-default</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/nebius-token-factory-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/nodecode-cyber-v1</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/nvidia-api-catalog</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/openai-api-default</loc><lastmod>2026-12-29</lastmod></url>
@@ -103,9 +156,13 @@
   <url><loc>https://zdr.dev/e/openrouter-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/openrouter-zdr-only</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/perplexity-api</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/portkey-hybrid-vpc</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/portkey-saas-enterprise</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/replicate-api</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/together-default</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/together-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/vercel-ai-gateway-audited-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/e/vercel-ai-gateway-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/vertex-geap</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/xai-default</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/e/xai-zdr</loc><lastmod>2026-12-29</lastmod></url>

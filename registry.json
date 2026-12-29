@@ -4,22 +4,22 @@
   "universal_floor": "legal process, CSAM statutory duties, operational metadata apply at every score above 0.0",
   "scores": [
     {
-      "score": 4.0,
+      "score": 4,
       "name": "Open intake",
       "definition": "Trains on content by default, or retention undefined/indefinite"
     },
     {
-      "score": 3.0,
+      "score": 3,
       "name": "No-training",
       "definition": "No training, but retention unbounded or unspecified"
     },
     {
-      "score": 2.0,
+      "score": 2,
       "name": "Bounded retention",
       "definition": "Content retained a defined window (<=90d) for abuse monitoring, possibly human-reviewed, then deleted"
     },
     {
-      "score": 1.0,
+      "score": 1,
       "name": "Contractual ZDR",
       "definition": "Paper ZDR: no content retention by agreement, with typed carve-outs in force"
     },
@@ -29,7 +29,7 @@
       "definition": "Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing"
     },
     {
-      "score": 0.0,
+      "score": 0,
       "name": "Sovereign",
       "definition": "No external party ever receives plaintext. The badge tier is earned via architectural verification, never purchased"
     }
@@ -56,7 +56,7 @@
         "name": "United States"
       },
       "scope": "first-party API, default",
-      "score": 2.0,
+      "score": 2,
       "flags": [
         "f",
         "h"
@@ -74,7 +74,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f",
             "h"
@@ -86,7 +86,7 @@
         {
           "date": "2026-11-02",
           "kind": "note",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f",
             "h"
@@ -98,7 +98,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f",
             "h"
@@ -120,7 +120,7 @@
         "name": "United States"
       },
       "scope": "first-party API, ZDR approved",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "s",
         "f",
@@ -141,7 +141,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -154,7 +154,7 @@
         {
           "date": "2026-11-02",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -167,7 +167,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -190,7 +190,7 @@
         "name": "United States"
       },
       "scope": "first-party API, default",
-      "score": 2.0,
+      "score": 2,
       "flags": [
         "s"
       ],
@@ -206,7 +206,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "s"
           ],
@@ -227,7 +227,7 @@
         "name": "United States"
       },
       "scope": "ZDR org, non-covered models",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "s",
         "f",
@@ -245,7 +245,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -268,7 +268,7 @@
         "name": "United States"
       },
       "scope": "Fable 5 / 5.1 / 5.2, Mythos 5 / 5.1 / 5.2, and Claude Opus 5.6, all platforms",
-      "score": 2.0,
+      "score": 2,
       "flags": [
         "s",
         "h"
@@ -286,7 +286,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "s",
             "h"
@@ -298,7 +298,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "s",
             "h"
@@ -320,7 +320,7 @@
         "name": "United States"
       },
       "scope": "Gemini Developer API, paid tier",
-      "score": 2.0,
+      "score": 2,
       "flags": [
         "f",
         "h"
@@ -338,7 +338,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f",
             "h"
@@ -350,7 +350,7 @@
         {
           "date": "2026-11-02",
           "kind": "note",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f",
             "h"
@@ -362,7 +362,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f",
             "h"
@@ -384,7 +384,7 @@
         "name": "United States"
       },
       "scope": "Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "s",
         "f",
@@ -403,7 +403,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -416,7 +416,7 @@
         {
           "date": "2026-11-02",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -429,7 +429,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -452,7 +452,7 @@
         "name": "United States"
       },
       "scope": "Azure OpenAI / Foundry, modified abuse monitoring (models made available before 2027-01-15 for existing approvals)",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "s",
         "f",
@@ -471,7 +471,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -485,7 +485,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -560,7 +560,7 @@
         "name": "France"
       },
       "scope": "ZDR approved",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "f"
       ],
@@ -577,7 +577,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "f"
           ],
@@ -588,7 +588,7 @@
         {
           "date": "2026-11-02",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "f"
           ],
@@ -599,7 +599,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "f"
           ],
@@ -610,7 +610,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "f"
           ],
@@ -712,7 +712,7 @@
         "name": "United States"
       },
       "scope": "serverless, organizations with prompt storage on",
-      "score": 3.0,
+      "score": 3,
       "flags": [
         "x"
       ],
@@ -740,7 +740,7 @@
         {
           "date": "2026-11-02",
           "kind": "rescore",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "x"
           ],
@@ -751,7 +751,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "x"
           ],
@@ -772,7 +772,7 @@
         "name": "United States"
       },
       "scope": "serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "f"
       ],
@@ -800,7 +800,7 @@
         {
           "date": "2026-12-27",
           "kind": "rescore",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "f"
           ],
@@ -811,7 +811,7 @@
         {
           "date": "2026-12-29",
           "kind": "note",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "f"
           ],
@@ -913,7 +913,7 @@
         "name": "United States"
       },
       "scope": "Meta Model API",
-      "score": 3.0,
+      "score": 3,
       "flags": [],
       "evidence": "C",
       "default_posture": "no-training and encryption claims in launch material; no published retention schedule",
@@ -926,7 +926,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 3.0,
+          "score": 3,
           "flags": [],
           "evidence": "C",
           "note": "Seeded from published documentation.",
@@ -945,7 +945,7 @@
         "name": "China"
       },
       "scope": "first-party API",
-      "score": 4.0,
+      "score": 4,
       "flags": [],
       "evidence": "B",
       "default_posture": "API policy (DeepSeek Open Platform Privacy Policy, zh-CN, effective 2026-11-11): inputs and outputs submitted through the API may be used to train and improve models by default, after encryption processing and de-identification, unless there is a separate written agreement; no API opt-out is described. Retention is purpose-based (the shortest time necessary), with network logs kept at least 6 months. A disk context cache is on by default and is usually cleared within a few hours to a few days. Storage is in the PRC; group affiliates may support storage, research and model training",
@@ -961,7 +961,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 4.0,
+          "score": 4,
           "flags": [],
           "evidence": "B",
           "note": "Seeded from published documentation.",
@@ -970,7 +970,7 @@
         {
           "date": "2026-12-09",
           "kind": "note",
-          "score": 4.0,
+          "score": 4,
           "flags": [],
           "evidence": "B",
           "note": "No score change. Added the Open Platform Privacy Policy (zh-CN; published 2026-11-04, effective 2026-11-11), the API-specific policy, as a source. Section 7.2: inputs and outputs submitted through the Open Platform may be used to develop, train, evaluate and improve models unless otherwise agreed in writing, after encryption processing and de-identification; no API opt-out is described. Retention is purpose-based, with network logs kept at least 6 months; storage is in the PRC. The context caching guide says the disk cache is enabled by default and cleared 'usually within a few hours to a few days'. The general en-US policy is now labeled the consumer/app policy; the email opt-out and account-lifetime retention in the old note came from it. 4.0 (open intake) already fits. Prompted by a third-party tip.",
@@ -989,7 +989,7 @@
         "name": "France"
       },
       "scope": "first-party API, default",
-      "score": 2.0,
+      "score": 2,
       "flags": [
         "f"
       ],
@@ -1006,7 +1006,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f"
           ],
@@ -1017,7 +1017,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f"
           ],
@@ -1037,7 +1037,7 @@
         "name": "United States"
       },
       "scope": "first-party API, default",
-      "score": 2.0,
+      "score": 2,
       "flags": [],
       "evidence": "B",
       "verified": "2026-12-27",
@@ -1052,7 +1052,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [],
           "evidence": "B",
           "note": "Seeded from published documentation.",
@@ -1061,7 +1061,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 2.0,
+          "score": 2,
           "flags": [],
           "evidence": "B",
           "note": "No score change. The security FAQ renamed the default endpoint to the global endpoint and moved hostnames from api.x.ai to api.grok.com (observed 2026-12-18). Processing-region terms and retention are unchanged. The FAQ recovered on 2026-12-03 after a fetch failure on 2026-12-02.",
@@ -1079,7 +1079,7 @@
         "name": "United States"
       },
       "scope": "first-party API, default",
-      "score": 2.0,
+      "score": 2,
       "flags": [],
       "evidence": "B",
       "verified": "2026-08-25",
@@ -1094,7 +1094,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [],
           "evidence": "B",
           "note": "Seeded from published documentation.",
@@ -1112,7 +1112,7 @@
         "name": "United States"
       },
       "scope": "hop, default routing",
-      "score": 3.0,
+      "score": 3,
       "flags": [
         "x"
       ],
@@ -1130,7 +1130,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "x"
           ],
@@ -1141,7 +1141,7 @@
         {
           "date": "2026-11-02",
           "kind": "note",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "x"
           ],
@@ -1152,7 +1152,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "x"
           ],
@@ -1172,7 +1172,7 @@
         "name": "United States"
       },
       "scope": "hop, zdr enforced, self-serve default (Safety Retention allowed)",
-      "score": 3.0,
+      "score": 3,
       "flags": [
         "s",
         "f",
@@ -1204,7 +1204,7 @@
         {
           "date": "2026-12-27",
           "kind": "rescore",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "s",
             "f",
@@ -1217,7 +1217,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "s",
             "f",
@@ -1279,7 +1279,7 @@
         "name": "China"
       },
       "scope": "Kimi API, first-party",
-      "score": 4.0,
+      "score": 4,
       "flags": [
         "f"
       ],
@@ -1297,7 +1297,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 4.0,
+          "score": 4,
           "flags": [
             "f"
           ],
@@ -1308,7 +1308,7 @@
         {
           "date": "2026-12-27",
           "kind": "note",
-          "score": 4.0,
+          "score": 4,
           "flags": [
             "f"
           ],
@@ -1328,7 +1328,7 @@
         "name": "China"
       },
       "scope": "Qwen / Model Studio API",
-      "score": 2.0,
+      "score": 2,
       "flags": [
         "s",
         "f"
@@ -1348,7 +1348,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "f"
           ],
@@ -1359,7 +1359,7 @@
         {
           "date": "2026-12-28",
           "kind": "rescore",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "s",
             "f"
@@ -1380,7 +1380,7 @@
         "name": "China"
       },
       "scope": "Qwen / Model Studio API, international site, workspace with ZDR enabled, ZDR-supported models",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "s",
         "f",
@@ -1400,7 +1400,7 @@
         {
           "date": "2026-12-28",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "f",
@@ -1422,7 +1422,7 @@
         "name": "China"
       },
       "scope": "international Model API (api.z.ai), not mainland BigModel",
-      "score": 3.0,
+      "score": 3,
       "flags": [
         "s"
       ],
@@ -1440,7 +1440,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s"
           ],
@@ -1451,7 +1451,7 @@
         {
           "date": "2026-12-27",
           "kind": "rescore",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "s"
           ],
@@ -1471,7 +1471,7 @@
         "name": "United States"
       },
       "scope": "API Catalog / hosted NIM trial",
-      "score": 4.0,
+      "score": 4,
       "flags": [
         "s",
         "x"
@@ -1489,7 +1489,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 4.0,
+          "score": 4,
           "flags": [
             "s",
             "x"
@@ -1510,7 +1510,7 @@
         "name": "Canada"
       },
       "scope": "SaaS Platform API, default",
-      "score": 4.0,
+      "score": 4,
       "flags": [
         "s",
         "h",
@@ -1530,7 +1530,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 4.0,
+          "score": 4,
           "flags": [
             "s",
             "h",
@@ -1553,7 +1553,7 @@
         "name": "Canada"
       },
       "scope": "SaaS API, ZDR approved",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "s",
         "r"
@@ -1571,7 +1571,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "s",
             "r"
@@ -1634,7 +1634,7 @@
         "name": "China"
       },
       "scope": "Open Platform first-party API",
-      "score": 4.0,
+      "score": 4,
       "flags": [
         "s"
       ],
@@ -1652,7 +1652,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 4.0,
+          "score": 4,
           "flags": [
             "s"
           ],
@@ -1672,7 +1672,7 @@
         "name": "United States"
       },
       "scope": "Inference Providers hop",
-      "score": 3.0,
+      "score": 3,
       "flags": [
         "x"
       ],
@@ -1689,7 +1689,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "x"
           ],
@@ -1709,7 +1709,7 @@
         "name": "United States"
       },
       "scope": "Workers AI API",
-      "score": 1.0,
+      "score": 1,
       "flags": [
         "f"
       ],
@@ -1726,7 +1726,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 3.0,
+          "score": 3,
           "flags": [
             "f"
           ],
@@ -1737,7 +1737,7 @@
         {
           "date": "2026-12-27",
           "kind": "rescore",
-          "score": 1.0,
+          "score": 1,
           "flags": [
             "f"
           ],
@@ -1757,7 +1757,7 @@
         "name": "United States"
       },
       "scope": "Predictions API, not the web UI",
-      "score": 2.0,
+      "score": 2,
       "flags": [
         "f"
       ],
@@ -1774,7 +1774,7 @@
         {
           "date": "2026-08-24",
           "kind": "seeded",
-          "score": 2.0,
+          "score": 2,
           "flags": [
             "f"
           ],
@@ -1836,6 +1836,923 @@
       "license": "open-weight",
       "self_host": true,
       "verified": "2026-12-27"
+    },
+    {
+      "id": "baseten-model-apis",
+      "provider": "Baseten",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Model APIs (serverless, ZDR default)",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Zero data retention by default: prompts and outputs are not written to persistent storage once served; no training",
+      "zdr_path": "default on Model APIs",
+      "carve_outs": "KV cache is held in volatile memory only while serving; separate Dedicated Inference async jobs and Training/Loops checkpoints have distinct retention.",
+      "sources": [
+        "https://docs.baseten.co/security",
+        "https://docs.baseten.co/development/model-apis/overview"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from primary Baseten docs: 'Model APIs run under the zero data retention (ZDR) policy in Baseten's Security Practices. Baseten doesn't write your prompts or outputs to persistent storage once it has served the request.'",
+          "source": "https://docs.baseten.co/development/model-apis/overview"
+        }
+      ]
+    },
+    {
+      "id": "baseten-dedicated-sync",
+      "provider": "Baseten",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Dedicated Inference (synchronous requests)",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Synchronous requests run under ZDR by default without storing inputs or outputs; no training",
+      "zdr_path": "default for synchronous Dedicated Inference",
+      "carve_outs": "Asynchronous inference payloads, training jobs, and Loops checkpoints are retained until deleted or expired (flag f).",
+      "sources": [
+        "https://docs.baseten.co/security"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from primary Baseten security docs: 'Dedicated Inference: Synchronous requests run under ZDR by default, so Baseten processes your model inputs and outputs without storing them.'",
+          "source": "https://docs.baseten.co/security"
+        }
+      ]
+    },
+    {
+      "id": "modal-model-apis-zdr",
+      "provider": "Modal",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Model APIs (independently audited ZDR)",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "A",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Independently audited ZDR (Doyensec, Nov 2026) for Modal Model APIs; no durable retention of prompts or outputs",
+      "zdr_path": "default on Model APIs; audit report available via Trust Center",
+      "carve_outs": "Audit scope covers Modal Model APIs serving path; report available to customers through Modal Trust Center.",
+      "sources": [
+        "https://modal.com/zdr"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "A",
+          "note": "Seeded from Modal ZDR announcement (2026-11-30): 'We recently concluded an independent audit of Modal's zero data retention (ZDR) compliance for Model APIs... In partnership with Doyensec, we've produced an audit report verifying our systems as ZDR-compliant.'",
+          "source": "https://modal.com/zdr"
+        }
+      ]
+    },
+    {
+      "id": "deepinfra-open-models",
+      "provider": "DeepInfra",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Inference API (open-weights text models)",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Inputs held in memory only during inference and not stored to disk; outputs deleted from memory after sent; no training",
+      "zdr_path": "default for DeepInfra-hosted open-weights text models",
+      "carve_outs": "Image generation outputs are stored briefly for access (flag f). Google and Anthropic models routed through DeepInfra follow their own separate terms.",
+      "sources": [
+        "https://docs.deepinfra.com/account/data-privacy"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from DeepInfra Data Privacy docs: 'When using DeepInfra inference APIs, we do not store the data you submit to our APIs on disk. We only hold it in memory during the inference process. Once inference is complete, the data is deleted from memory.'",
+          "source": "https://docs.deepinfra.com/account/data-privacy"
+        }
+      ]
+    },
+    {
+      "id": "hyperbolic-inference",
+      "provider": "Hyperbolic",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Inference API (open models)",
+      "score": 1,
+      "flags": [],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Inputs processed only to return output and discarded after completion; no storage or training on user-submitted data",
+      "zdr_path": "default on Hyperbolic Inference API",
+      "carve_outs": "Published in Privacy FAQ (documentation-backed, evidence grade B).",
+      "sources": [
+        "https://www.hyperbolic.ai/privacy/faq",
+        "https://hyperbolic.ai/docs/general/security-compliance"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Hyperbolic Privacy FAQ: 'This data is used solely for the purpose of processing your request and is never stored or retained after the task is completed. We do not use, retain, or train our models on any user-submitted data.'",
+          "source": "https://www.hyperbolic.ai/privacy/faq"
+        }
+      ]
+    },
+    {
+      "id": "nebius-token-factory-default",
+      "provider": "Nebius",
+      "origin": {
+        "iso": "NL",
+        "name": "Netherlands"
+      },
+      "scope": "Token Factory API (default, Speculative Decoding on)",
+      "score": 3,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Prompts and outputs may be stored and used for Speculative Decoding draft-model optimization by default; opt-out via ZDR toggle",
+      "zdr_path": "self-serve Zero Data Retention toggle in account settings",
+      "carve_outs": "Speculative Decoding is enabled by default for performance and stores inputs/outputs unless ZDR is enabled.",
+      "sources": [
+        "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+      ],
+      "lane": "api-default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Nebius Token Factory Legal Quick Guide: 'Speculative Decoding: to improve output speed, your inputs (prompts) and the corresponding outputs may be stored and used for Speculative Decoding... enabled by default.'",
+          "source": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+        }
+      ]
+    },
+    {
+      "id": "nebius-token-factory-zdr",
+      "provider": "Nebius",
+      "origin": {
+        "iso": "NL",
+        "name": "Netherlands"
+      },
+      "scope": "Token Factory API (ZDR enabled)",
+      "score": 1,
+      "flags": [],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Organization-wide Zero Data Retention toggle disables Speculative Decoding storage and retains no prompt/completion content",
+      "zdr_path": "self-serve toggle in Nebius Token Factory account settings",
+      "carve_outs": "Enabling ZDR disables Speculative Decoding and may affect inference speed.",
+      "sources": [
+        "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Nebius Token Factory Legal Quick Guide: 'Zero Data Retention (ZDR): For maximum privacy and control, you can enable Zero Data Retention in your account settings.'",
+          "source": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+        }
+      ]
+    },
+    {
+      "id": "vercel-ai-gateway-zdr",
+      "provider": "Vercel",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "AI Gateway (ZDR routing enabled)",
+      "score": 1,
+      "flags": [
+        "f",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "provider-hosted",
+      "default_posture": "Restricts routing to downstream providers committing to ZDR for the selected model (team-wide or per-request zeroDataRetention: true)",
+      "zdr_path": "self-serve Restrictions setting on Pro/Enterprise or purchased credits",
+      "carve_outs": "Some tools and request types fall outside the ZDR commitment (flag f); gateway routes to third-party downstream providers (flag x).",
+      "sources": [
+        "https://vercel.com/docs/ai-gateway/zdr"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Vercel AI Gateway ZDR docs: 'Zero data retention (ZDR) restricts AI Gateway routing to providers that commit to zero data retention for the selected model. Some tools and request types fall outside that commitment.'",
+          "source": "https://vercel.com/docs/ai-gateway/zdr"
+        }
+      ]
+    },
+    {
+      "id": "vercel-ai-gateway-audited-zdr",
+      "provider": "Vercel",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "AI Gateway (Audited ZDR enabled)",
+      "score": 0.5,
+      "flags": [
+        "x"
+      ],
+      "evidence": "A",
+      "license": "mixed",
+      "hosting": "provider-hosted",
+      "default_posture": "Routes only to providers with published independent code, infra, and live-traffic ZDR audits confirming zero durable writes and RAM-only KV cache",
+      "zdr_path": "self-serve Audited ZDR toggle in AI Gateway Restrictions card",
+      "carve_outs": "Gateway acts as routing intermediary to audited downstream hosts (flag x); launch partners (Baseten, Modal, Wafer) announced Nov 23, 2026.",
+      "sources": [
+        "https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway",
+        "https://vercel.com/docs/ai-gateway/zdr"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "x"
+          ],
+          "evidence": "A",
+          "note": "Seeded from Vercel Audited ZDR announcement (2026-11-23): 'A provider is labeled Audited ZDR only after an independent security firm tests its zero data retention claims against its code, infrastructure, and live traffic, then publishes the report.'",
+          "source": "https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-ai-gateway-default",
+      "provider": "Cloudflare",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "AI Gateway (default logging on)",
+      "score": 2,
+      "flags": [
+        "f",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "provider-hosted",
+      "default_posture": "Gateway logging is enabled by default and stores prompts, responses, and Guardrails/DLP evaluation calls",
+      "zdr_path": "disable Logs in AI Gateway settings or per-request header",
+      "carve_outs": "Logs retain request/response bodies by default (flag f); downstream model provider retention applies separately (flag x).",
+      "sources": [
+        "https://developers.cloudflare.com/ai-gateway/observability/logging"
+      ],
+      "lane": "api-default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2,
+          "flags": [
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Cloudflare AI Gateway Logging docs: 'Logs are enabled by default for each gateway... Each log can include the prompt, response, provider, timestamp, status, token usage, cost, duration, and user agent.'",
+          "source": "https://developers.cloudflare.com/ai-gateway/observability/logging"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-ai-gateway-logs-off",
+      "provider": "Cloudflare",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "AI Gateway (logging disabled)",
+      "score": 1,
+      "flags": [
+        "x"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "provider-hosted",
+      "default_posture": "Gateway log collection disabled so request and response bodies are not logged by Cloudflare AI Gateway",
+      "zdr_path": "self-serve Settings toggle or per-request log override",
+      "carve_outs": "Unified Billing / x402 requests still log billing metadata (without request/response bodies); downstream model provider retention applies separately (flag x).",
+      "sources": [
+        "https://developers.cloudflare.com/ai-gateway/observability/logging"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Cloudflare AI Gateway Logging docs: 'You can turn off collection for privacy or compliance requirements... Unified Billing log entry includes metadata and billing details, but not the request and response bodies.'",
+          "source": "https://developers.cloudflare.com/ai-gateway/observability/logging"
+        }
+      ]
+    },
+    {
+      "id": "portkey-saas-enterprise",
+      "provider": "Portkey",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "AI Gateway (SaaS Enterprise)",
+      "score": 2,
+      "flags": [
+        "f",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "provider-hosted",
+      "default_posture": "SaaS Enterprise gateway retains request logs for 90 days in region-specific shards",
+      "zdr_path": "deploy Portkey Hybrid (VPC/on-prem) to keep requests and logs inside customer network",
+      "carve_outs": "Logs retained up to 90 days on SaaS Enterprise (flag f); downstream LLM providers process payloads under their own terms (flag x).",
+      "sources": [
+        "https://docs.portkey.ai/docs/enterprise/security"
+      ],
+      "lane": "enterprise",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2,
+          "flags": [
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Portkey Enterprise Security docs: 'Logs & retention: Logs 90 days' on SaaS Enterprise.",
+          "source": "https://docs.portkey.ai/docs/enterprise/security"
+        }
+      ]
+    },
+    {
+      "id": "portkey-hybrid-vpc",
+      "provider": "Portkey",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "AI Gateway (Hybrid / VPC)",
+      "score": 1,
+      "flags": [
+        "x"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "self-host",
+      "default_posture": "Gateway runs inside customer VPC/on-prem; requests, responses, and logs stay inside customer network",
+      "zdr_path": "Enterprise Hybrid deployment",
+      "carve_outs": "Control-plane metrics are sent to Portkey ClickHouse (IP/URL redaction supported); downstream model provider retention applies separately (flag x).",
+      "sources": [
+        "https://docs.portkey.ai/docs/enterprise/security"
+      ],
+      "lane": "enterprise",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Portkey Enterprise Security docs: 'All data (requests, responses, logs) stays in your VPC/on-prem; control-plane metrics region is customer's choice.'",
+          "source": "https://docs.portkey.ai/docs/enterprise/security"
+        }
+      ]
+    },
+    {
+      "id": "cursor-privacy-mode",
+      "provider": "Cursor",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "IDE / Agent (Privacy Mode enabled)",
+      "score": 1,
+      "flags": [
+        "s",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "No training by Cursor; ZDR agreements with AI model providers so prompts/code are not stored or trained on",
+      "zdr_path": "self-serve Privacy Mode toggle (on by default and admin-enforceable for Teams)",
+      "carve_outs": "Model providers and Cursor may run abuse/risk classifiers and store flagged prompts for investigation (flag s); routes prompts to third-party model providers (flag x); non-ZDR models are labeled separately.",
+      "sources": [
+        "https://cursor.com/data-use",
+        "https://cursor.com/help/security-and-privacy/privacy"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "s",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Cursor Data Use overview (updated 2026-09-03): 'Cursor maintains zero data retention (ZDR) agreements with all providers... if your prompts or conversations trigger abuse detectors your data may be stored for investigation.'",
+          "source": "https://cursor.com/data-use"
+        }
+      ]
+    },
+    {
+      "id": "github-copilot-business-enterprise",
+      "provider": "GitHub",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Copilot Business / Enterprise (standard ZDR models)",
+      "score": 1,
+      "flags": [
+        "s",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Zero data retention agreements with OpenAI and standard hosted model providers; no training on customer business data",
+      "zdr_path": "included on Copilot Business and Enterprise for standard models",
+      "carve_outs": "Requests pass through GitHub Copilot content filtering systems (flag s); routes to downstream model hosts (flag x). Covered Anthropic models (Claude Fable 5.1/5.2, Opus 5.6) retain prompts/outputs by default for safety classifiers unless separately approved.",
+      "sources": [
+        "https://docs.github.com/copilot/reference/ai-models/model-hosting"
+      ],
+      "lane": "enterprise",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "s",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from GitHub Copilot Model Hosting docs: 'GitHub maintains a zero data retention agreement with OpenAI... When Claude Fable 5.1, Claude Fable 5.2, or Claude Opus 5.6 is used, Anthropic retains data by default to operate safety classifiers.'",
+          "source": "https://docs.github.com/copilot/reference/ai-models/model-hosting"
+        }
+      ]
+    },
+    {
+      "id": "claude-code-enterprise-zdr",
+      "provider": "Anthropic",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Claude Code (Claude for Enterprise with ZDR)",
+      "score": 1,
+      "flags": [
+        "s",
+        "f"
+      ],
+      "evidence": "A",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Prompts and model responses in Claude Code sessions processed in real time and not stored after response is returned",
+      "zdr_path": "qualified Claude for Enterprise accounts; requires separate sales enablement by Anthropic",
+      "carve_outs": "Retained where needed to comply with law or combat misuse (flag s); certain stateful features are disabled when ZDR is enabled (flag f); not included in standard Claude for Enterprise by default.",
+      "sources": [
+        "https://code.claude.com/docs/en/zero-data-retention"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "s",
+            "f"
+          ],
+          "evidence": "A",
+          "note": "Seeded from Claude Code ZDR docs: 'When ZDR is enabled, prompts and model responses generated during Claude Code sessions are processed in real time and not stored by Anthropic after the response is returned, except where needed to comply with law or combat misuse.'",
+          "source": "https://code.claude.com/docs/en/zero-data-retention"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-api-default",
+      "provider": "ElevenLabs",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Voice / Audio API (default)",
+      "score": 3,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Retains request/response data by default per Privacy Policy to enhance services, troubleshoot, and secure systems; third-party LLM subprocessors barred from training",
+      "zdr_path": "Enterprise Zero Retention Mode (ZRM)",
+      "carve_outs": "Default retention window is governed by Privacy Policy without a short fixed API cap.",
+      "sources": [
+        "https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode"
+      ],
+      "lane": "api-default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from ElevenLabs ZRM docs: 'By default, ElevenLabs retains data, in accordance with the Privacy Policy, to enhance services, troubleshoot issues, and ensure the security of ElevenLabs' systems.'",
+          "source": "https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-zrm-enterprise",
+      "provider": "ElevenLabs",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Voice / Audio API (Enterprise Zero Retention Mode)",
+      "score": 1,
+      "flags": [
+        "f"
+      ],
+      "evidence": "A",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Eligible API request and response payloads are immediately deleted upon completion; input/output logging restricted",
+      "zdr_path": "sales-gated Enterprise Zero Retention Mode",
+      "carve_outs": "Applies to specific eligible products only; certain features/history remain outside ZRM scope (flag f).",
+      "sources": [
+        "https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "f"
+          ],
+          "evidence": "A",
+          "note": "Seeded from ElevenLabs ZRM docs: 'In this Zero Retention Mode, most data in requests and responses are immediately deleted once the request is completed.'",
+          "source": "https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode"
+        }
+      ]
+    },
+    {
+      "id": "deepgram-llm-think-fast",
+      "provider": "Deepgram",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "/v1/think LLM API (Early Access, Think-Fast / MIP)",
+      "score": 4,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Stores request, model response, and stream timing in short-term storage and uses them for training under the Model Improvement Program (MIP)",
+      "zdr_path": "phoneLLM mini supports mip_opt_out: true with MIP opt-out add-on; Think-Fast cannot opt out",
+      "carve_outs": "Think-Fast rejects mip_opt_out: true with HTTP 400 and is always enrolled in training.",
+      "sources": [
+        "https://developers.deepgram.com/docs/llm/data-retention"
+      ],
+      "lane": "api-default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 4,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Deepgram /v1/think docs: 'Think-Fast requests are always part of the Model Improvement Program (MIP): you cannot opt them out... Deepgram stores the request and the model's response... and uses it for training.'",
+          "source": "https://developers.deepgram.com/docs/llm/data-retention"
+        }
+      ]
+    },
+    {
+      "id": "assemblyai-api-default",
+      "provider": "AssemblyAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Speech-to-Text API (default, US servers)",
+      "score": 4,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Eligible submitted files may be redacted for PII and used for model training unless opted out, on EU servers, or under a BAA",
+      "zdr_path": "opt out of model training, use EU servers, or execute a BAA",
+      "carve_outs": "LLM Gateway providers are opted out of training, but core US API files train by default unless opted out.",
+      "sources": [
+        "https://www.assemblyai.com/docs/data-retention-and-model-training"
+      ],
+      "lane": "api-default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 4,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from AssemblyAI Data Retention docs: 'Only certain files submitted to the API, as permitted by the applicable contract, are used for model training... We will not use files you submit for model training if you are subject to a BAA, utilizing our European servers, or have opted out.'",
+          "source": "https://www.assemblyai.com/docs/data-retention-and-model-training"
+        }
+      ]
+    },
+    {
+      "id": "cartesia-enterprise-zdr",
+      "provider": "Cartesia",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "TTS & STT APIs (Enterprise ZDR)",
+      "score": 1,
+      "flags": [],
+      "evidence": "A",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Customer-provided and model-generated text and audio payloads are not retained",
+      "zdr_path": "opt-in for Cartesia Enterprise customers",
+      "carve_outs": "Available on Enterprise plan for Text-to-Speech and Speech-to-Text APIs.",
+      "sources": [
+        "https://docs.cartesia.ai/enterprise/zero-data-retention"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [],
+          "evidence": "A",
+          "note": "Seeded from Cartesia ZDR docs: 'Zero Data Retention (ZDR) is available to Cartesia Enterprise customers for our Text-to-Speech (TTS) and Speech-to-Text (STT) APIs... Content means the customer-provided or model-generated text/audio payloads... Not retained.'",
+          "source": "https://docs.cartesia.ai/enterprise/zero-data-retention"
+        }
+      ]
+    },
+    {
+      "id": "exa-api-zdr",
+      "provider": "Exa",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Search, Contents, Agent, Answer APIs (Growth / Enterprise ZDR)",
+      "score": 1,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Zero Data Retention enabled per team on Growth and Enterprise plans for Search, Contents, Agent, and Answer endpoints",
+      "zdr_path": "team-level enablement on Growth and Enterprise plans",
+      "carve_outs": "Websets is not currently supported under ZDR; on Agent runs, previousRunId is disabled (flag f).",
+      "sources": [
+        "https://exa.ai/docs/admin/security/zero-data-retention.md"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Exa ZDR docs: 'Zero Data Retention (ZDR) is available on Growth and Enterprise plans and enabled per team. Search, Contents, Agent, Answer: Available; Websets: Not currently supported.'",
+          "source": "https://exa.ai/docs/admin/security/zero-data-retention.md"
+        }
+      ]
+    },
+    {
+      "id": "firecrawl-enterprise-zdr",
+      "provider": "Firecrawl",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Scrape, Crawl, Search, Parse, Agent APIs (Enterprise ZDR)",
+      "score": 1,
+      "flags": [
+        "f",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Does not keep page content, extracted data, or search queries beyond request lifetime when Enterprise ZDR is enabled",
+      "zdr_path": "Enterprise plan ZDR enablement",
+      "carve_outs": "Agent results remain retrievable for 24 hours before deletion (flag f); Search offers End-to-End ZDR or Anonymized upstream mode (flag x).",
+      "sources": [
+        "https://www.firecrawl.dev/blog/zero-data-retention",
+        "https://docs.firecrawl.dev/security"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Firecrawl ZDR announcement (2026-10-19): 'With ZDR on, we do not keep page content, extracted data, or search queries beyond the lifetime of the request, apart from an agent result, which stays retrievable for 24 hours and is then deleted.'",
+          "source": "https://www.firecrawl.dev/blog/zero-data-retention"
+        }
+      ]
+    },
+    {
+      "id": "brave-search-api-default",
+      "provider": "Brave",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Brave Search API (standard)",
+      "score": 2,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Retained for a maximum of 90 days for billing and troubleshooting; no identifiers linking queries to end users",
+      "zdr_path": "Zero Data Retention plan",
+      "carve_outs": "Standard accounts retain API logs up to 90 days for billing and troubleshooting.",
+      "sources": [
+        "https://api-dashboard.search.brave.com/privacy-policy"
+      ],
+      "lane": "api-default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Brave Search API Privacy Notice (updated 2026-11-03): 'retained for a maximum of 90 days for the purpose of billing Search API account holders and for troubleshooting.'",
+          "source": "https://api-dashboard.search.brave.com/privacy-policy"
+        }
+      ]
+    },
+    {
+      "id": "brave-search-api-zdr",
+      "provider": "Brave",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Brave Search API (Zero Data Retention)",
+      "score": 1,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Zero Data Retention search API tier; no storage of search queries or end-user identifiers",
+      "zdr_path": "Brave Search API ZDR tier",
+      "carve_outs": "Applies to Brave Search API ZDR tier; billing/account metadata subject to universal floor.",
+      "sources": [
+        "https://brave.com/blog/search-api-zero-data-retention/",
+        "https://api-dashboard.search.brave.com/privacy-policy"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Brave Search API ZDR announcement (2026-01-26): 'Brave is the only search API offering true Zero Data Retention, unlocking growth and privacy compliance for AI companies.'",
+          "source": "https://brave.com/blog/search-api-zero-data-retention/"
+        }
+      ]
     }
   ],
   "vendors": {

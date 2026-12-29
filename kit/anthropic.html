@@ -64,6 +64,7 @@
             <thead><tr><th scope="col">Endpoint</th><th scope="col">Score</th><th scope="col">Lane</th><th scope="col">Flags</th><th scope="col">ZDR path</th></tr></thead>
             <tbody>
           <tr><td><a href="/e/anthropic-api-zdr-noncovered"><strong>anthropic/api · zdr org, non-covered</strong></a></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></td><td><code>zdr</code></td><td><code>s, f, r</code></td><td></td></tr>
+          <tr><td><a href="/e/claude-code-enterprise-zdr"><strong>anthropic/claude-code · ent zdr</strong></a></td><td><span class="chip c10">ZDR 1.0 (s,f) · A</span></td><td><code>zdr</code></td><td><code>s, f</code></td><td>qualified Claude for Enterprise accounts; requires separate sales enablement by Anthropic</td></tr>
           <tr><td><a href="/e/anthropic-api-default"><strong>anthropic/api · default</strong></a></td><td><span class="chip c20">ZDR 2.0 (s) · B</span></td><td><code>api-default</code></td><td><code>s</code></td><td>contractual, via sales, per-organization</td></tr>
           <tr><td><a href="/e/anthropic-covered-models"><strong>anthropic/claude-covered · all platforms</strong></a></td><td><span class="chip c20">ZDR 2.0 (s,h) · A</span></td><td><code>enterprise</code></td><td><code>s, h</code></td><td>Enterprise Frontier Safeguards (EFS), public beta for eligible customers notified by Anthropic, for Fable. Claude Opus 5.6 only: eligible enterprises can keep Legacy ZDR for their own internal use and for products whose users can&#x27;t prompt Claude; on Amazon Bedrock and Google Cloud, only once ZDR for Claude Opus 5.6 is active on the account or project.</td></tr>
             </tbody>
@@ -75,6 +76,7 @@
         <h2 id="kit-ex-h">2. Documented exceptions and carve-outs</h2>
         <ul>
           <li><strong>anthropic/api · zdr org, non-covered:</strong> safety carve-outs survive ZDR; stateful features step outside ZDR and are NOT blocked; classifier results retained</li>
+          <li><strong>anthropic/claude-code · ent zdr:</strong> Retained where needed to comply with law or combat misuse (flag s); certain stateful features are disabled when ZDR is enabled (flag f); not included in standard Claude for Enterprise by default.</li>
           <li><strong>anthropic/api · default:</strong> flagged content &lt;=2y; classifier scores &lt;=7y</li>
           <li><strong>anthropic/claude-covered · all platforms:</strong> flagged-content human-review path; defining example of flag r. The 30-day policy described by Anthropic applies to legacy ZDR and does not describe EFS handling. On Amazon Bedrock, if data retention is already on, Claude Opus 5.6 prompts and responses are retained unless the Opus 5.6 ZDR exception applies; if retention is off and the account or project isn&#x27;t confirmed for ZDR, Opus 5.6 requests return an error until retention (Bedrock) or data sharing (Google Cloud) is turned on, after which prompts and responses are retained for at least 30 days.</li>
         </ul>
