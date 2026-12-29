@@ -10,6 +10,7 @@ import shutil
 from pathlib import Path
 
 import gen_ux
+import gen_seo
 
 ROOT = Path("/workspace/zdr-dev")
 SITE = ROOT / "site"
@@ -233,10 +234,11 @@ def flags_cell(flags) -> str:
 def nav(prefix: str, current: str, *, home: bool = False) -> str:
     items = [
         (f"{prefix}rankings.html", "Rankings", current == "rankings"),
-        (f"{prefix}registry.html", "Provider registry", current == "registry"),
-        (f"{prefix}why.html", "ZDR explained", current == "why"),
-        (f"{prefix}consulting.html", "Consulting", current == "consulting"),
+        (f"{prefix}registry.html", "Registry", current == "registry"),
+        (f"{prefix}what-is-zdr.html", "What is ZDR?", current == "what-is-zdr"),
+        (f"{prefix}changelog.html", "Changelog", current == "changelog"),
         (f"{prefix}methodology.html", "Methodology", current == "methodology"),
+        (f"{prefix}consulting.html", "Consulting", current == "consulting"),
     ]
     links = []
     for href, label, here in items:
@@ -280,12 +282,14 @@ def footer(prefix: str, verified: str) -> str:
         </div>
         <div class="foot-links">
           <p class="foot-h">Research</p>
+          <p><a href="{prefix}what-is-zdr.html">What is ZDR?</a></p>
           <p><a href="{prefix}rankings.html">Rankings</a></p>
-          <p><a href="{prefix}why.html">ZDR explained</a></p>
-          <p><a href="{prefix}scale.html">Scale</a></p>
-          <p><a href="{prefix}methodology.html">Methodology</a></p>
-          <p><a href="{prefix}proxy.html">Proxy</a></p>
-          <p><a href="{prefix}registry.json">registry.json</a></p>
+          <p><a href="{prefix}changelog.html">Changelog</a> · <a href="{prefix}feed.xml">Atom</a></p>
+          <p><a href="{prefix}compare/openai-vs-anthropic-zdr.html">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="{prefix}compare/bedrock-vs-azure-vs-vertex-zdr.html">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="{prefix}why.html">Position paper (Why ZDR)</a></p>
+          <p><a href="{prefix}scale.html">Scale</a> · <a href="{prefix}methodology.html">Methodology</a></p>
+          <p><a href="{prefix}registry.json">registry.json</a> · <a href="{prefix}llms.txt">llms.txt</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-h">Work with us</p>
@@ -336,7 +340,8 @@ def page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-{extra}  <link rel="icon" href="{prefix}mark.svg" type="image/svg+xml">
+{extra}  <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="{prefix}feed.xml">
+  <link rel="icon" href="{prefix}mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{FONT_HREF}" rel="stylesheet">
@@ -728,7 +733,7 @@ def index_page(data: dict, endpoints: list[dict]) -> str:
           <p class="hero-context">AI data retention research and consulting</p>
           <h1 class="site-h1 hero-line" id="home-h1">{esc(H1_HOME)}</h1>
           <p class="hero-body">An AI provider&rsquo;s zero data retention promise can depend on the model, feature, configuration, and agreement. Compare residual retention on the ZDR Rankings board, then work with us to review coverage and prepare for negotiations. For <a href="why.html">why ZDR matters</a> beyond the marketing claim, read the position paper.</p>
-          <p class="hero-dict"><i>zero data retention</i> (ZDR), <span class="pos">n.</span> The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes. <a href="why.html">Read the position paper</a>.</p>
+          <p class="hero-dict"><i>zero data retention</i> (ZDR), <span class="pos">n.</span> The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes. <a href="what-is-zdr.html">What is ZDR?</a> · <a href="why.html">Position paper</a> · <a href="changelog.html">Daily changelog</a>.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="contact.html">Speak to a ZDR expert</a>
             <a class="text-link" href="#rankings">See ZDR Rankings</a>
@@ -770,6 +775,7 @@ def index_page(data: dict, endpoints: list[dict]) -> str:
     home_head = (
         INDEX_HEAD
         + '  <link rel="alternate" href="https://zdr.dev/rankings" title="ZDR Rankings">\n'
+        + gen_seo.ld_script([gen_seo.org_node(), gen_seo.dataset_ld(data)])
     )
     return page(
         INDEX_TITLE,
@@ -802,12 +808,19 @@ def registry_page(data: dict, endpoints: list[dict]) -> str:
         '  <meta name="twitter:card" content="summary">\n'
         f'  <meta name="twitter:title" content="{esc(title)}">\n'
         f'  <meta name="twitter:description" content="{esc(desc)}">\n'
-        '  <script type="application/ld+json">'
-        '{"@context":"https://schema.org","@type":"CollectionPage",'
-        '"name":"Provider Registry","url":"https://zdr.dev/registry",'
-        '"description":' + json.dumps(desc) + ","
-        '"isPartOf":{"@type":"WebSite","name":"zdr.dev","url":"https://zdr.dev/"}}'
-        "}</script>\n"
+        + gen_seo.ld_script([
+            gen_seo.org_node(),
+            gen_seo.dataset_ld(data),
+            {
+                "@type": "CollectionPage",
+                "@id": "https://zdr.dev/registry#webpage",
+                "name": "Provider Registry",
+                "url": "https://zdr.dev/registry",
+                "description": desc,
+                "dateModified": verified,
+                "isPartOf": {"@type": "WebSite", "name": "zdr.dev", "url": "https://zdr.dev/"},
+            },
+        ])
     )
     body = f"""    <header class="rankings-head">
       <p class="hero-context">Searchable endpoint register</p>
@@ -948,16 +961,31 @@ def dossier(data: dict, ep: dict) -> str:
     ev_plain = gen_ux.evidence_plain(ev)
     sources_label = esc(sources_date_label(ep, data))
     summary = gen_ux.retention_summary(ep)
-    h1 = gen_ux.dossier_h1(ep)
+    seo_meta = gen_seo.endpoint_seo(
+        ep,
+        data,
+        notation_fn=notation,
+        fmt_score_fn=fmt_score,
+        summary_fn=gen_ux.retention_summary,
+    )
+    h1 = seo_meta["h1"]
     provider = ep.get("provider") or ""
+    pslug = gen_seo.provider_slug(provider)
     contact_href = f"../contact.html?provider={quote(provider)}&endpoint={quote(ep.get('id') or '')}&intent=review"
+    alert_html = gen_seo.alert_box_html(
+        esc,
+        endpoint_key=ep["id"],
+        subject_label=seo_meta["short_name"],
+        lead_href=contact_href,
+        lead_label=f"Request a {provider} vendor assessment",
+    )
     body = f"""    <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../rankings.html">Rankings</a>
         <span aria-hidden="true">/</span>
         <a href="../registry.html">Registry</a>
         <span aria-hidden="true">/</span>
-        <span>{esc(provider)}</span>
+        <a href="../p/{esc(pslug)}.html">{esc(provider)}</a>
       </nav>
       <header class="dossier-head">
         <div class="dossier-title-row">
@@ -1021,32 +1049,31 @@ def dossier(data: dict, ep: dict) -> str:
         <p><a class="btn-primary" href="{esc(contact_href)}">Speak to a ZDR expert about {esc(provider)}</a></p>
       </section>
 
+{alert_html}
+
       <h2>Sources</h2>
       <ol class="sources">
 {sources}
       </ol>
 {artifacts}
 {gen_ux.ledger_block(esc, chip_class, fmt_score, ep)}
-      <p class="notation-line">Full key on the <a href="../scale.html">scale</a>. Method notes on <a href="../methodology.html">methodology</a>. Notation is always <code>ZDR 1.0 (s,f,r) · A</code>.</p>
+      <p class="notation-line">See all <a href="../p/{esc(pslug)}.html">{esc(provider)} ZDR endpoints</a> · <a href="../what-is-zdr.html">What is ZDR?</a> · <a href="../changelog.html">Daily changelog</a> · <a href="../scale.html">Scale</a> · <a href="../methodology.html">Methodology</a>. Notation is always <code>ZDR 1.0 (s,f,r) · A</code>.</p>
     </article>"""
-    title = (
-        f"{ep['provider']} {ep['scope']} zero data retention (ZDR): "
-        f"terms and exceptions | zdr.dev"
-    )
-    desc = (
-        f"Zero data retention (ZDR) review for {ep['provider']} ({ep['scope']}). "
-        f"Score {notation(ep)}. Published promises, exceptions, and evidence on zdr.dev."
-    )
+    title = seo_meta["title"]
+    desc = seo_meta["description"]
     canon = f"https://zdr.dev/e/{ep['id']}.html"
     ld_obj = {
         "@context": "https://schema.org",
         "@graph": [
+            gen_seo.org_node(),
             {
                 "@type": "WebPage",
                 "@id": canon + "#webpage",
                 "url": canon,
                 "name": title,
                 "description": desc,
+                "dateModified": seo_meta["verified"],
+                "publisher": {"@id": "https://zdr.dev/#organization"},
                 "isPartOf": {
                     "@type": "WebSite",
                     "name": "zdr.dev",
@@ -1056,36 +1083,16 @@ def dossier(data: dict, ep: dict) -> str:
                     "@type": "DefinedTerm",
                     "name": "zero data retention",
                     "alternateName": "ZDR",
-                    "url": "https://zdr.dev/why.html",
+                    "url": "https://zdr.dev/what-is-zdr.html",
                 },
             },
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": f"What is the ZDR score for {ep['provider']} {ep['scope']}?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": (
-                                f"On zdr.dev the published score is {notation(ep)}. {summary}"
-                            ),
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "What is zero data retention (ZDR)?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": (
-                                "Zero data retention (ZDR) is the claim that an AI endpoint "
-                                "does not keep the prompt, the completion, or other residue "
-                                "of a request after the call finishes."
-                            ),
-                        },
-                    },
-                ],
-            },
+            gen_seo.breadcrumb_ld([
+                ("zdr.dev", "https://zdr.dev/"),
+                ("Registry", "https://zdr.dev/registry.html"),
+                (provider, f"https://zdr.dev/p/{pslug}.html"),
+                (seo_meta["short_name"], canon),
+            ]),
+            gen_seo.faq_ld(seo_meta["faqs"]),
         ],
     }
     ld = (
@@ -1110,6 +1117,7 @@ def dossier(data: dict, ep: dict) -> str:
         body,
         prefix="../",
         verified=data["last_verified"],
+        script=gen_seo.SUBSCRIBE_JS,
         description=desc,
         extra_head=head,
     )
@@ -1348,12 +1356,19 @@ def proxy_page(data: dict) -> str:
 
 
 def subscribe_page(data: dict) -> str:
-    body = """    <h1 class="site-h1">Subscribe</h1>
-    <p class="site-sub">Corrections and score changes.</p>
-    <div class="prose">
-      <p>The list is not connected yet. Write updates@zdr.dev.</p>
-    </div>"""
-    return page("zdr.dev: subscribe", body, verified=data["last_verified"])
+    body = f"""    <article class="dossier">
+      <h1 class="site-h1">Subscribe to ZDR Policy Alerts</h1>
+      <p class="site-sub">Get emailed when AI providers change retention windows, abuse-monitoring policies, or ZDR carve-outs.</p>
+{gen_seo.alert_box_html(esc, endpoint_key="all", subject_label="any tracked AI provider's", lead_href="contact.html?intent=review", lead_label="Request a provider review")}
+      <p class="dim">Prefer RSS? Subscribe to the <a href="feed.xml">Atom feed</a> or read the <a href="changelog.html">public changelog</a>.</p>
+    </article>"""
+    return page(
+        "Subscribe to ZDR Policy Alerts | zdr.dev",
+        body,
+        verified=data["last_verified"],
+        script=gen_seo.SUBSCRIBE_JS,
+        description="Subscribe to email or Atom feed alerts when AI providers update their zero data retention (ZDR) terms.",
+    )
 
 
 
@@ -1840,74 +1855,28 @@ def write_mark() -> None:
 
 
 def write_seo(data: dict) -> None:
-    (SITE / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\n\nSitemap: https://zdr.dev/sitemap.xml\n"
-    )
-    pages = [
-        "https://zdr.dev/",
-        "https://zdr.dev/rankings",
-        "https://zdr.dev/rankings.html",
-        "https://zdr.dev/registry",
-        "https://zdr.dev/registry.html",
-        "https://zdr.dev/why.html",
-        "https://zdr.dev/zero-data-retention.html",
-        "https://zdr.dev/scale.html",
-        "https://zdr.dev/methodology.html",
-        "https://zdr.dev/consulting.html",
-        "https://zdr.dev/contact.html",
-        "https://zdr.dev/proxy.html",
-        "https://zdr.dev/identity.html",
-        "https://zdr.dev/registry.json",
-    ]
-    for ep in sorted(data["endpoints"], key=lambda e: e["id"]):
-        pages.append(f"https://zdr.dev/e/{ep['id']}.html")
-    urls = "\n".join(f"  <url><loc>{loc}</loc></url>" for loc in pages)
-    (SITE / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{urls}\n"
-        "</urlset>\n"
-    )
-    verified = data.get("last_verified", "2026-08-24")
-    dossier_lines = "\n".join(
-        f"- https://zdr.dev/e/{ep['id']}.html"
-        for ep in sorted(data["endpoints"], key=lambda e: e["id"])
-    )
+    (SITE / "robots.txt").write_text(gen_seo.build_robots_txt())
+    (SITE / "sitemap.xml").write_text(gen_seo.build_sitemap_xml(data))
     (SITE / "llms.txt").write_text(
-        "# zdr.dev\n"
-        "\n"
-        "> Independent public registry of zero data retention (ZDR) scores for AI endpoints.\n"
-        "\n"
-        "Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, "
-        "the completion, or other residue of a request after the call finishes. zdr.dev scores "
-        "that claim. The unit of grading is the endpoint (model × platform × feature), never the "
-        "company. Scale: 4.0 → 0.0. Lower is better. Zero doesn’t always mean 0.\n"
-        "\n"
-        "## Scale (countdown)\n"
-        "- 4.0 Open intake\n"
-        "- 3.0 No-training\n"
-        "- 2.0 Bounded retention\n"
-        "- 1.0 Contractual ZDR\n"
-        "- 0.5 Architectural ZDR\n"
-        "- 0.0 Sovereign (earned, never bought; none issued in the seed)\n"
-        "\n"
-        "## Seed\n"
-        f"{len(data.get('endpoints') or [])} endpoints. Last verified {verified}. No 0.0 issued.\n"
-        "\n"
-        "## Pages\n"
-        "- https://zdr.dev/\n"
-        "- https://zdr.dev/rankings\n"
-        "- https://zdr.dev/registry\n"
-        "- https://zdr.dev/why.html\n"
-        "- https://zdr.dev/scale.html\n"
-        "- https://zdr.dev/methodology.html\n"
-        "- https://zdr.dev/consulting.html\n"
-        "- https://zdr.dev/contact.html\n"
-        "- https://zdr.dev/proxy.html\n"
-        "- https://zdr.dev/registry.json\n"
-        "\n"
-        "## Endpoint dossiers\n"
-        f"{dossier_lines}\n"
+        gen_seo.build_llms_txt(
+            data,
+            notation_fn=notation,
+            label_of_fn=label_of,
+            summary_fn=gen_ux.retention_summary,
+            pure_order_fn=pure_score_order,
+        )
+    )
+    (SITE / "llms-full.txt").write_text(
+        gen_seo.build_llms_full_txt(
+            data,
+            notation_fn=notation,
+            label_of_fn=label_of,
+            summary_fn=gen_ux.retention_summary,
+            pure_order_fn=pure_score_order,
+        )
+    )
+    (SITE / "feed.xml").write_text(
+        gen_seo.build_atom_feed(data, label_of_fn=label_of, fmt_score_fn=fmt_score)
     )
 
 
@@ -1960,22 +1929,80 @@ def main() -> None:
     write_mark()
     write_identity()
     write_seo(data)
+    (SITE / "what-is-zdr.html").write_text(
+        gen_seo.what_is_zdr_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            chip_fn=chip,
+            fmt_score_fn=fmt_score,
+            label_of_fn=label_of,
+            pure_order_fn=pure_score_order,
+            summary_fn=gen_ux.retention_summary,
+            lane_label_fn=gen_ux.lane_label,
+        )
+    )
     (SITE / "zero-data-retention.html").write_text(
         "<!DOCTYPE html>\n"
         '<html lang="en">\n'
         "<head>\n"
         '  <meta charset="utf-8">\n'
-        '  <meta http-equiv="refresh" content="0; url=why.html">\n'
-        '  <link rel="canonical" href="https://zdr.dev/why.html">\n'
-        "  <title>Zero data retention (ZDR) explained | zdr.dev</title>\n"
-        '  <meta name="description" content="What zero data retention (ZDR) means for AI endpoints, and why the claim is narrower than marketing often suggests.">\n'
-        '  <script>location.replace("why.html");</script>\n'
+        '  <meta http-equiv="refresh" content="0; url=what-is-zdr.html">\n'
+        '  <link rel="canonical" href="https://zdr.dev/what-is-zdr.html">\n'
+        "  <title>What is Zero Data Retention (ZDR)? | zdr.dev</title>\n"
+        '  <meta name="description" content="Plain definition of zero data retention (ZDR) for AI endpoints, the ZDR Scale, and live scores.">\n'
+        '  <script>location.replace("what-is-zdr.html");</script>\n'
         "</head>\n"
         "<body>\n"
-        '  <p>Moved to <a href="why.html">why.html</a> (ZDR explained).</p>\n'
+        '  <p>Moved to <a href="what-is-zdr.html">what-is-zdr.html</a> (What is ZDR?).</p>\n'
         "</body>\n"
         "</html>\n"
     )
+    (SITE / "changelog.html").write_text(
+        gen_seo.changelog_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            chip_parts_fn=gen_ux.chip_parts,
+            chip_class_fn=chip_class,
+            fmt_score_fn=fmt_score,
+            label_of_fn=label_of,
+        )
+    )
+    (SITE / "p").mkdir(exist_ok=True)
+    for prov, prov_eps in gen_seo.group_providers(data).items():
+        pslug = gen_seo.provider_slug(prov)
+        (SITE / "p" / f"{pslug}.html").write_text(
+            gen_seo.provider_hub_page(
+                data,
+                prov,
+                prov_eps,
+                esc=esc,
+                page_fn=page,
+                chip_fn=chip,
+                fmt_score_fn=fmt_score,
+                notation_fn=notation,
+                label_of_fn=label_of,
+                summary_fn=gen_ux.retention_summary,
+                lane_label_fn=gen_ux.lane_label,
+                provider_logo_fn=gen_ux.provider_logo_img,
+            )
+        )
+    (SITE / "compare").mkdir(exist_ok=True)
+    for comp in gen_seo.COMPARISONS:
+        (SITE / "compare" / f"{comp['slug']}.html").write_text(
+            gen_seo.comparison_page(
+                data,
+                comp,
+                esc=esc,
+                page_fn=page,
+                chip_fn=chip,
+                notation_fn=notation,
+                label_of_fn=label_of,
+                summary_fn=gen_ux.retention_summary,
+                lane_label_fn=gen_ux.lane_label,
+            )
+        )
     for ep in data["endpoints"]:
         (SITE / "e" / f"{ep['id']}.html").write_text(dossier(data, ep))
     files = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*") if p.is_file())
