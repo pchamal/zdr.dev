@@ -65,26 +65,32 @@ async function handleLead(request, env) {
   if (clean(f.company_site)) return json({ ok: true }); // honeypot
   const email = clean(f.email, 254);
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "email" }, 400);
+  const leadType = clean(f.type, 40) || "lead";
   const rec = {
     kind: "lead",
+    type: leadType,
     at: new Date().toISOString(),
     email,
     help: clean(f.help),
     provider: clean(f.provider),
     endpoint: clean(f.endpoint, 120),
+    source_url: clean(f.source_url, 500),
     decision: clean(f.decision, 40),
     notes: String(f.notes || "").slice(0, MAX),
     page: clean(f.page, 300),
     country: request.cf && request.cf.country,
   };
-  const key = `lead:${rec.at}:${crypto.randomUUID()}`;
+  const key = `lead:${leadType}:${rec.at}:${crypto.randomUUID()}`;
   await env.LEADS.put(key, JSON.stringify(rec));
+  const subjPrefix = leadType === "lead" ? "ZDR conversation request" : `zdr.dev [${leadType}]`;
   try {
-    await notify(env, `ZDR conversation request${rec.provider ? " · " + rec.provider : ""}`, [
+    await notify(env, `${subjPrefix}${rec.provider ? " · " + rec.provider : ""}`, [
+      `Type: ${rec.type}`,
       `Email: ${rec.email}`,
-      `Help need: ${rec.help}`,
+      `Help need: ${rec.help || "(not specified)"}`,
       `Provider: ${rec.provider || "(not specified)"}`,
       `Endpoint: ${rec.endpoint || "(not specified)"}`,
+      `Source URL: ${rec.source_url || "(not specified)"}`,
       `Decision date: ${rec.decision || "(not specified)"}`,
       `From page: ${rec.page || "(unknown)"}`,
       "",

@@ -72,6 +72,23 @@
         <p>No content retention; store forced false. CSAM image scan retains flagged inputs; Eyes Off / Safety Retention allow per-model downgrade with notice; stateful endpoints ineligible; videos endpoint blocked. Background mode: ZDR projects can use 2h and 8h completion windows; store is treated as false, but OpenAI temporarily stores application state, and the cited page does not state how long. Hosted video processing deletes its temporary copy after each read under ZDR; original Files API uploads remain until deleted or expired. Audio output application state is stored for up to 24 hours on Chat Completions; the page does not say explicitly whether this applies under ZDR. Image ZDR: gpt-image-2.6-sunburst and gpt-image-2.6-flare support generation and editing; gpt-image-2.5-sunburst, gpt-image-2.5-sunburst-2026-09-08, gpt-image-2.5-flare, gpt-image-2.5-flare-2026-09-08, and gpt-image-2 are listed for generation. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.</p>
       </section>
 
+      <section class="alert-box" aria-labelledby="alert-h-openai-api-zdr">
+        <div class="alert-box-copy">
+          <h2 id="alert-h-openai-api-zdr">Get alerts when OpenAI API ZDR retention terms change</h2>
+          <p>We watch primary policy pages every day and log verified updates to the public ledger. Leave your email for change alerts on this record, or request a neutral vendor assessment.</p>
+        </div>
+        <form class="alert-form" action="/api/subscribe" method="post">
+          <label class="sr-only" for="alert-email-openai-api-zdr">Work email</label>
+          <input id="alert-email-openai-api-zdr" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
+          <input type="hidden" name="endpoint" value="openai-api-zdr">
+          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <button type="submit" class="btn-primary">Get policy alerts</button>
+          <a class="text-link alert-review-link" href="/contact?provider=OpenAI&amp;endpoint=openai-api-zdr&amp;intent=review">Request a OpenAI vendor assessment</a>
+          <p class="alert-status" role="status" hidden></p>
+        </form>
+      </section>
+
+
       <section class="dossier-scope" aria-labelledby="scope-h">
         <h2 id="scope-h">Scope and evidence</h2>
         <table class="facts">
@@ -135,20 +152,24 @@
         <p><a class="btn-primary" href="/contact?provider=OpenAI&amp;endpoint=openai-api-zdr&amp;intent=review">Speak to a ZDR expert about OpenAI</a></p>
       </section>
 
-      <section class="alert-box" aria-labelledby="alert-h-openai-api-zdr">
-        <div class="alert-box-copy">
-          <h2 id="alert-h-openai-api-zdr">Get alerts when OpenAI API ZDR retention terms change</h2>
-          <p>We watch primary policy pages every day and log verified updates to the public ledger. Leave your email for change alerts on this record, or request a neutral vendor assessment.</p>
-        </div>
-        <form class="alert-form" action="/api/subscribe" method="post">
-          <label class="sr-only" for="alert-email-openai-api-zdr">Work email</label>
-          <input id="alert-email-openai-api-zdr" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
-          <input type="hidden" name="endpoint" value="openai-api-zdr">
-          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-          <button type="submit" class="btn-primary">Get policy alerts</button>
-          <a class="text-link alert-review-link" href="/contact?provider=OpenAI&amp;endpoint=openai-api-zdr&amp;intent=review">Request a OpenAI vendor assessment</a>
-          <p class="alert-status" role="status" hidden></p>
-        </form>
+      <section class="dossier-claim" aria-labelledby="claim-h">
+        <details>
+          <summary id="claim-h">Claim this dossier or submit primary evidence</summary>
+          <p>Work on the security, privacy, or legal team at OpenAI? Submit a primary policy URL, DPA clause, or technical correction to update this record. Scores change only on verifiable primary sources.</p>
+          <form class="inline-lead-form" action="/api/lead" method="post" data-success="Evidence submitted. We will verify the primary source and log any confirmed update to the public ledger.">
+            <input type="hidden" name="type" value="claim-dossier">
+            <input type="hidden" name="provider" value="OpenAI">
+            <input type="hidden" name="endpoint" value="openai-api-zdr">
+            <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <div class="inline-lead-grid">
+              <label>Work email <input name="email" type="email" required placeholder="security@provider.com" autocomplete="email"></label>
+              <label>Primary source URL <input name="source_url" type="url" placeholder="https://docs.provider.com/data-retention"></label>
+            </div>
+            <label>Correction or evidence note <textarea name="notes" rows="3" required placeholder="Quote the relevant clause, carve-out, or effective date."></textarea></label>
+            <button type="submit" class="btn-primary">Submit evidence</button>
+            <p class="inline-lead-status" role="status" hidden></p>
+          </form>
+        </details>
       </section>
 
       <h2>Sources</h2>
@@ -344,6 +365,37 @@
 })();
 </script>
 
+<script>
+(function () {
+  document.querySelectorAll("form.inline-lead-form").forEach(function (form) {
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var st = form.querySelector(".inline-lead-status");
+      var btn = form.querySelector("button[type=submit]");
+      if (st) { st.hidden = false; st.textContent = "Submitting..."; }
+      if (btn) btn.disabled = true;
+      try {
+        var fd = new FormData(form);
+        fd.set("page", location.pathname);
+        var res = await fetch("/api/lead", { method: "POST", body: fd });
+        var j = await res.json().catch(function () { return {}; });
+        if (res.ok && j.ok) {
+          if (st) st.textContent = form.dataset.success || "Received. Our team will review and follow up by email.";
+          form.reset();
+        } else if (res.status === 429) {
+          if (st) st.textContent = "Too many requests from this address. Try again in an hour.";
+        } else {
+          if (st) st.textContent = "Check that your email address is valid and try again.";
+        }
+      } catch (e) {
+        if (st) st.textContent = "Network error. Try again or email expert@zdr.dev.";
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+})();
+</script>
 <script src="../gloss.js"></script>
 <script src="../theme.js"></script>
 </body>

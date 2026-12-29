@@ -72,6 +72,34 @@
         <p>Kimi privacy policy (updated 2026-11-25, operated by NOVASCENT PRIVATE LIMITED): user content, including prompts, is processed to provide and improve the services, including training and optimizing AI models. The policy applies to Kimi Open Platform to the extent Kimi processes personal information as a controller for limited purposes. Retention is purpose-based (only as long as necessary); no storage country is named. The privacy policy does not apply to processing on behalf of enterprise customers, including Kimi Business and Kimi Open Platform. The API help page previously said API inputs and outputs will not be used to train or improve Kimi models; as of the 2026-12-25 check that URL shows the help search page, so the earlier claim could not be rechecked. Files persist until deleted. Content safety review exists. Mainland moonshot.cn not scored separately.</p>
       </section>
 
+      <section class="alert-box" aria-labelledby="alert-h-moonshot-kimi-api">
+        <div class="alert-box-copy">
+          <h2 id="alert-h-moonshot-kimi-api">Get alerts when Moonshot Kimi API retention terms change</h2>
+          <p>We watch primary policy pages every day and log verified updates to the public ledger. Leave your email for change alerts on this record, or request a neutral vendor assessment.</p>
+        </div>
+        <form class="alert-form" action="/api/subscribe" method="post">
+          <label class="sr-only" for="alert-email-moonshot-kimi-api">Work email</label>
+          <input id="alert-email-moonshot-kimi-api" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
+          <input type="hidden" name="endpoint" value="moonshot-kimi-api">
+          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <button type="submit" class="btn-primary">Get policy alerts</button>
+          <a class="text-link alert-review-link" href="/contact?provider=Moonshot&amp;endpoint=moonshot-kimi-api&amp;intent=review">Request a Moonshot vendor assessment</a>
+          <p class="alert-status" role="status" hidden></p>
+        </form>
+      </section>
+      <section class="dossier-alternatives" aria-labelledby="where-zdr-h">
+        <h2 id="where-zdr-h">Where can I run this with ZDR?</h2>
+        <p>This endpoint scores <code>ZDR 4.0</code> (not ZDR). Lower-retention registry endpoints for this model family or compatible open-weights hosting:</p>
+        <ul class="alt-list">
+          <li><a href="/e/bedrock-none-mode"><strong>aws/bedrock · mode:none</strong></a> <span class="chip c05">ZDR 0.5 · A</span> <span class="alt-reason">Lower-retention ZDR host (AWS)</span></li>
+          <li><a href="/e/fireworks-open-models"><strong>fireworks/api · open models</strong></a> <span class="chip c05">ZDR 0.5 (f) · B</span> <span class="alt-reason">Lower-retention ZDR host (Fireworks AI)</span></li>
+          <li><a href="/e/groq-zdr"><strong>groq/api · zdr toggled</strong></a> <span class="chip c05">ZDR 0.5 · B</span> <span class="alt-reason">Lower-retention ZDR host (Groq)</span></li>
+          <li><a href="/e/openrouter-zdr-only"><strong>openrouter/api · zdr only</strong></a> <span class="chip c05">ZDR 0.5 (f,x) · B</span> <span class="alt-reason">Lower-retention ZDR host (OpenRouter)</span></li>
+          <li><a href="/e/cerebras"><strong>cerebras/api · inference</strong></a> <span class="chip c05">ZDR 0.5 · C</span> <span class="alt-reason">Lower-retention ZDR host (Cerebras)</span></li>
+          <li><a href="/e/nodecode-cyber-v1"><strong>nodecode/api · cyber v1</strong></a> <span class="chip c05">ZDR 0.5 (f) · C</span> <span class="alt-reason">Lower-retention ZDR host (Nodecode)</span></li>
+        </ul>
+      </section>
+
       <section class="dossier-scope" aria-labelledby="scope-h">
         <h2 id="scope-h">Scope and evidence</h2>
         <table class="facts">
@@ -130,20 +158,24 @@
         <p><a class="btn-primary" href="/contact?provider=Moonshot&amp;endpoint=moonshot-kimi-api&amp;intent=review">Speak to a ZDR expert about Moonshot</a></p>
       </section>
 
-      <section class="alert-box" aria-labelledby="alert-h-moonshot-kimi-api">
-        <div class="alert-box-copy">
-          <h2 id="alert-h-moonshot-kimi-api">Get alerts when Moonshot Kimi API retention terms change</h2>
-          <p>We watch primary policy pages every day and log verified updates to the public ledger. Leave your email for change alerts on this record, or request a neutral vendor assessment.</p>
-        </div>
-        <form class="alert-form" action="/api/subscribe" method="post">
-          <label class="sr-only" for="alert-email-moonshot-kimi-api">Work email</label>
-          <input id="alert-email-moonshot-kimi-api" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
-          <input type="hidden" name="endpoint" value="moonshot-kimi-api">
-          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-          <button type="submit" class="btn-primary">Get policy alerts</button>
-          <a class="text-link alert-review-link" href="/contact?provider=Moonshot&amp;endpoint=moonshot-kimi-api&amp;intent=review">Request a Moonshot vendor assessment</a>
-          <p class="alert-status" role="status" hidden></p>
-        </form>
+      <section class="dossier-claim" aria-labelledby="claim-h">
+        <details>
+          <summary id="claim-h">Claim this dossier or submit primary evidence</summary>
+          <p>Work on the security, privacy, or legal team at Moonshot? Submit a primary policy URL, DPA clause, or technical correction to update this record. Scores change only on verifiable primary sources.</p>
+          <form class="inline-lead-form" action="/api/lead" method="post" data-success="Evidence submitted. We will verify the primary source and log any confirmed update to the public ledger.">
+            <input type="hidden" name="type" value="claim-dossier">
+            <input type="hidden" name="provider" value="Moonshot">
+            <input type="hidden" name="endpoint" value="moonshot-kimi-api">
+            <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <div class="inline-lead-grid">
+              <label>Work email <input name="email" type="email" required placeholder="security@provider.com" autocomplete="email"></label>
+              <label>Primary source URL <input name="source_url" type="url" placeholder="https://docs.provider.com/data-retention"></label>
+            </div>
+            <label>Correction or evidence note <textarea name="notes" rows="3" required placeholder="Quote the relevant clause, carve-out, or effective date."></textarea></label>
+            <button type="submit" class="btn-primary">Submit evidence</button>
+            <p class="inline-lead-status" role="status" hidden></p>
+          </form>
+        </details>
       </section>
 
       <h2>Sources</h2>
@@ -330,6 +362,37 @@
 })();
 </script>
 
+<script>
+(function () {
+  document.querySelectorAll("form.inline-lead-form").forEach(function (form) {
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var st = form.querySelector(".inline-lead-status");
+      var btn = form.querySelector("button[type=submit]");
+      if (st) { st.hidden = false; st.textContent = "Submitting..."; }
+      if (btn) btn.disabled = true;
+      try {
+        var fd = new FormData(form);
+        fd.set("page", location.pathname);
+        var res = await fetch("/api/lead", { method: "POST", body: fd });
+        var j = await res.json().catch(function () { return {}; });
+        if (res.ok && j.ok) {
+          if (st) st.textContent = form.dataset.success || "Received. Our team will review and follow up by email.";
+          form.reset();
+        } else if (res.status === 429) {
+          if (st) st.textContent = "Too many requests from this address. Try again in an hour.";
+        } else {
+          if (st) st.textContent = "Check that your email address is valid and try again.";
+        }
+      } catch (e) {
+        if (st) st.textContent = "Network error. Try again or email expert@zdr.dev.";
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+})();
+</script>
 <script src="../gloss.js"></script>
 <script src="../theme.js"></script>
 </body>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zdr.dev: proxy</title>
-  <meta name="description" content="Independent scores for AI data-retention claims. Lower is better.">
+  <title>ZDR Proxy Waitlist | zdr.dev</title>
+  <meta name="description" content="Join the waitlist for the zdr.dev Proxy: policy-enforced routing for zero data retention AI endpoints.">
   <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="canonical" href="https://zdr.dev/proxy">
   <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
@@ -42,12 +42,27 @@
       </div>
     </header>
   <div class="wrap" id="main">
-    <h1 class="site-h1">Proxy</h1>
-    <p class="site-sub">coming soon</p>
-    <div class="prose">
-      <p>This route is retained while traffic and backlinks are reviewed. It is not part of primary navigation.</p>
-      <p><a href="/registry">Browse the provider registry</a> or <a href="/contact">speak to a ZDR expert</a>.</p>
-    </div>
+    <article class="dossier">
+      <h1 class="site-h1">ZDR Proxy Waitlist</h1>
+      <p class="site-sub">Policy-enforced routing and retention checks for teams running AI endpoints in production.</p>
+      <section class="proxy-waitlist" aria-labelledby="proxy-waitlist-h">
+        <h2 id="proxy-waitlist-h">Join the waitlist</h2>
+        <p>Leave your work email and the providers or models you need covered. We will reach out as early access opens.</p>
+        <form class="inline-lead-form" action="/api/lead" method="post" data-success="You are on the ZDR Proxy waitlist. We will follow up by email.">
+          <input type="hidden" name="type" value="proxy-waitlist">
+          <input type="hidden" name="help" value="proxy-waitlist">
+          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <div class="inline-lead-grid">
+            <label>Work email <input name="email" type="email" required placeholder="you@company.com" autocomplete="email"></label>
+            <label>Primary AI providers <input name="provider" type="text" placeholder="e.g. OpenAI, Anthropic, Bedrock"></label>
+          </div>
+          <label>Notes (optional) <textarea name="notes" rows="2" placeholder="Models, compliance requirements, or target timeline."></textarea></label>
+          <button type="submit" class="btn-primary">Join proxy waitlist</button>
+          <p class="inline-lead-status" role="status" hidden></p>
+        </form>
+      </section>
+      <p><a href="/registry">Browse the provider registry</a> · <a href="/rankings">View ZDR Rankings</a> · <a href="/contact">Speak to a ZDR expert</a></p>
+    </article>
     <footer class="foot">
       <div class="foot-grid">
         <div class="foot-plain">
@@ -154,6 +169,38 @@
         });
       } else {
         window.prompt("ZDR Assessment Prompt", rubric);
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  document.querySelectorAll("form.inline-lead-form").forEach(function (form) {
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var st = form.querySelector(".inline-lead-status");
+      var btn = form.querySelector("button[type=submit]");
+      if (st) { st.hidden = false; st.textContent = "Submitting..."; }
+      if (btn) btn.disabled = true;
+      try {
+        var fd = new FormData(form);
+        fd.set("page", location.pathname);
+        var res = await fetch("/api/lead", { method: "POST", body: fd });
+        var j = await res.json().catch(function () { return {}; });
+        if (res.ok && j.ok) {
+          if (st) st.textContent = form.dataset.success || "Received. Our team will review and follow up by email.";
+          form.reset();
+        } else if (res.status === 429) {
+          if (st) st.textContent = "Too many requests from this address. Try again in an hour.";
+        } else {
+          if (st) st.textContent = "Check that your email address is valid and try again.";
+        }
+      } catch (e) {
+        if (st) st.textContent = "Network error. Try again or email expert@zdr.dev.";
+      } finally {
+        if (btn) btn.disabled = false;
       }
     });
   });

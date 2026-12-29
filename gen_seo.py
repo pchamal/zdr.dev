@@ -1225,3 +1225,144 @@ def build_llms_full_txt(data: dict, *, notation_fn, label_of_fn, summary_fn, pur
         if ep.get("sources"):
             lines.append("- Sources: " + ", ".join(ep["sources"]))
     return "\n".join(lines) + "\n"
+
+
+LEAD_INLINE_JS = """<script>
+(function () {
+  document.querySelectorAll("form.inline-lead-form").forEach(function (form) {
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var st = form.querySelector(".inline-lead-status");
+      var btn = form.querySelector("button[type=submit]");
+      if (st) { st.hidden = false; st.textContent = "Submitting..."; }
+      if (btn) btn.disabled = true;
+      try {
+        var fd = new FormData(form);
+        fd.set("page", location.pathname);
+        var res = await fetch("/api/lead", { method: "POST", body: fd });
+        var j = await res.json().catch(function () { return {}; });
+        if (res.ok && j.ok) {
+          if (st) st.textContent = form.dataset.success || "Received. Our team will review and follow up by email.";
+          form.reset();
+        } else if (res.status === 429) {
+          if (st) st.textContent = "Too many requests from this address. Try again in an hour.";
+        } else {
+          if (st) st.textContent = "Check that your email address is valid and try again.";
+        }
+      } catch (e) {
+        if (st) st.textContent = "Network error. Try again or email expert@zdr.dev.";
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+})();
+</script>"""
+
+
+OPEN_WEIGHT_PROVIDERS = {"Meta", "DeepSeek", "Alibaba", "Mistral", "Moonshot", "Z.ai", "MiniMax"}
+OPEN_WEIGHT_HOST_IDS = {
+    "bedrock-none-mode",
+    "vertex-geap",
+    "fireworks-open-models",
+    "together-zdr",
+    "groq-zdr",
+    "cerebras",
+    "openrouter-zdr-only",
+}
+MODEL_FAMILY_ZDR_HOSTS = {
+    "OpenAI": ["openai-api-zdr", "azure-openai-foundry", "bedrock-none-mode", "openrouter-zdr-only"],
+    "Anthropic": ["anthropic-api-zdr-noncovered", "bedrock-none-mode", "vertex-geap", "openrouter-zdr-only"],
+    "Google": ["vertex-geap", "openrouter-zdr-only"],
+    "Cohere": ["cohere-zdr", "bedrock-none-mode", "openrouter-zdr-only"],
+    "Mistral": ["mistral-zdr", "bedrock-none-mode", "vertex-geap", "openrouter-zdr-only"],
+    "xAI": ["xai-zdr", "openrouter-zdr-only"],
+    "Alibaba": ["alibaba-qwen-model-studio-zdr", "bedrock-none-mode", "fireworks-open-models", "together-zdr", "cerebras", "openrouter-zdr-only"],
+}
+
+
+def where_to_run_zdr_html(esc, chip_fn, label_of_fn, data: dict, ep: dict) -> str:
+    score = float(ep["score"])
+    if score < 2.0:
+        return ""
+    by_id = {e["id"]: e for e in data["endpoints"]}
+    prov = ep.get("provider") or ""
+    cand_ids: list[tuple[str, str]] = []
+    seen = {ep["id"]}
+
+    # 1. Same provider lower-score endpoints
+    for other in data["endpoints"]:
+        if other["id"] in seen:
+            continue
+        if other.get("provider") == prov and float(other["score"]) < score and float(other["score"]) <= 1.0:
+            cand_ids.append((other["id"], f"Same provider ({prov}), ZDR lane"))
+            seen.add(other["id"])
+
+    # 2. Explicit model-family hosts
+    for cid in MODEL_FAMILY_ZDR_HOSTS.get(prov, []):
+        if cid in by_id and cid not in seen and float(by_id[cid]["score"]) < score and float(by_id[cid]["score"]) <= 1.0:
+            c = by_id[cid]
+            reason = f"Same provider ({prov}), ZDR lane" if c.get("provider") == prov else f"Third-party ZDR host ({c.get('provider')})"
+            cand_ids.append((cid, reason))
+            seen.add(cid)
+
+    # 3. Open-weights model families or multi-model routers
+    lic = (ep.get("license") or "").lower()
+    is_open = prov in OPEN_WEIGHT_PROVIDERS or "open" in lic or prov in {"OpenRouter", "HuggingFace", "Cloudflare", "NVIDIA", "Replicate", "Together AI", "Groq"}
+    if is_open:
+        for other in data["endpoints"]:
+            if other["id"] in seen:
+                continue
+            if float(other["score"]) <= 1.0 and (other["id"] in OPEN_WEIGHT_HOST_IDS or (other.get("lane") == "zdr" and "open" in (other.get("license") or "").lower())):
+                cand_ids.append((other["id"], f"Lower-retention ZDR host ({other.get('provider')})"))
+                seen.add(other["id"])
+
+    if not cand_ids:
+        return ""
+
+    ev_order = {"V": 0, "A": 1, "B": 2, "C": 3}
+    cands = sorted(
+        [(by_id[cid], reason) for cid, reason in cand_ids],
+        key=lambda item: (float(item[0]["score"]), ev_order.get(item[0].get("evidence", "C"), 9), item[0]["provider"]),
+    )[:6]
+
+    rows = []
+    for c, reason in cands:
+        rows.append(
+            f'          <li>'
+            f'<a href="/e/{esc(c["id"])}"><strong>{esc(label_of_fn(c))}</strong></a> '
+            f'{chip_fn(c)} '
+            f'<span class="alt-reason">{esc(reason)}</span>'
+            f'</li>'
+        )
+    return f"""      <section class="dossier-alternatives" aria-labelledby="where-zdr-h">
+        <h2 id="where-zdr-h">Where can I run this with ZDR?</h2>
+        <p>This endpoint scores <code>ZDR {score:.1f}</code> (not ZDR). Lower-retention registry endpoints for this model family or compatible open-weights hosting:</p>
+        <ul class="alt-list">
+{chr(10).join(rows)}
+        </ul>
+      </section>"""
+
+
+def claim_dossier_html(esc, ep: dict) -> str:
+    eid = ep["id"]
+    prov = ep.get("provider") or ""
+    return f"""      <section class="dossier-claim" aria-labelledby="claim-h">
+        <details>
+          <summary id="claim-h">Claim this dossier or submit primary evidence</summary>
+          <p>Work on the security, privacy, or legal team at {esc(prov)}? Submit a primary policy URL, DPA clause, or technical correction to update this record. Scores change only on verifiable primary sources.</p>
+          <form class="inline-lead-form" action="/api/lead" method="post" data-success="Evidence submitted. We will verify the primary source and log any confirmed update to the public ledger.">
+            <input type="hidden" name="type" value="claim-dossier">
+            <input type="hidden" name="provider" value="{esc(prov)}">
+            <input type="hidden" name="endpoint" value="{esc(eid)}">
+            <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <div class="inline-lead-grid">
+              <label>Work email <input name="email" type="email" required placeholder="security@provider.com" autocomplete="email"></label>
+              <label>Primary source URL <input name="source_url" type="url" placeholder="https://docs.provider.com/data-retention"></label>
+            </div>
+            <label>Correction or evidence note <textarea name="notes" rows="3" required placeholder="Quote the relevant clause, carve-out, or effective date."></textarea></label>
+            <button type="submit" class="btn-primary">Submit evidence</button>
+            <p class="inline-lead-status" role="status" hidden></p>
+          </form>
+        </details>
+      </section>"""
