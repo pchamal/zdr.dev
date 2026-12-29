@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What is Zero Data Retention (ZDR)? AI Scale &amp; Guide | zdr.dev</title>
-  <meta name="description" content="Plain definition of zero data retention (ZDR) for AI and LLM APIs, the 4.0 to 0.0 ZDR Scale, live scores across 37 endpoints and 25 providers, and FAQs.">
+  <meta name="description" content="Plain definition of zero data retention (ZDR) for AI and LLM APIs, the 4.0 to 0.0 ZDR Scale, live scores across 62 endpoints and 41 providers, and FAQs.">
   <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="canonical" href="https://zdr.dev/what-is-zdr">
   <meta property="og:title" content="What is Zero Data Retention (ZDR)? AI Scale &amp; Guide | zdr.dev">
-  <meta property="og:description" content="Plain definition of zero data retention (ZDR) for AI and LLM APIs, the 4.0 to 0.0 ZDR Scale, live scores across 37 endpoints and 25 providers, and FAQs.">
+  <meta property="og:description" content="Plain definition of zero data retention (ZDR) for AI and LLM APIs, the 4.0 to 0.0 ZDR Scale, live scores across 62 endpoints and 41 providers, and FAQs.">
   <meta property="og:url" content="https://zdr.dev/what-is-zdr">
   <meta property="og:type" content="article">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/what-is-zdr#webpage", "url": "https://zdr.dev/what-is-zdr", "name": "What is Zero Data Retention (ZDR)? AI Scale & Guide | zdr.dev", "description": "Plain definition of zero data retention (ZDR) for AI and LLM APIs, the 4.0 to 0.0 ZDR Scale, live scores across 37 endpoints and 25 providers, and FAQs.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "What is ZDR?", "item": "https://zdr.dev/what-is-zdr"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is zero data retention (ZDR) in AI?", "acceptedAnswer": {"@type": "Answer", "text": "Zero data retention (ZDR) is the claim that an AI endpoint does not retain your prompt, completion, or other request payload after the API call finishes. On zdr.dev, endpoints are graded from 4.0 (open intake) down to 0.0 (sovereign) because contractual ZDR often still permits narrow safety, abuse, or stateful-feature retention."}}, {"@type": "Question", "name": "Which LLM APIs currently score best for zero data retention?", "acceptedAnswer": {"@type": "Answer", "text": "As of Dec 29, 2026, 8 endpoints achieve score 0.5 (architectural ZDR), including AWS Bedrock (mode none), Fireworks AI, Cerebras, Groq ZDR, xAI ZDR, OpenRouter ZDR-only, Perplexity API, and Nodecode. Another 9 endpoints achieve score 1.0 (contractual ZDR), including OpenAI API ZDR, Anthropic Claude ZDR, Azure OpenAI, Google Vertex AI, Mistral ZDR, Cohere ZDR, Together AI ZDR, Alibaba Qwen ZDR, and Cloudflare Workers AI. No third-party endpoint has earned 0.0."}}, {"@type": "Question", "name": "Does zero data retention mean zero logging or zero human review?", "acceptedAnswer": {"@type": "Answer", "text": "Not automatically. Many contractual ZDR agreements (score 1.0) still carry exception flags: s (safety or abuse-review carve-out), f (stateful features such as files, caches, or threads), h (human review of flagged prompts), r (provider may suspend or revoke ZDR), or x (sub-processor hops). Always check the endpoint dossier for exact carve-outs."}}, {"@type": "Question", "name": "What is the difference between contractual ZDR (1.0) and architectural ZDR (0.5)?", "acceptedAnswer": {"@type": "Answer", "text": "Contractual ZDR (1.0) means the provider promises not to store prompts and outputs by policy or addendum, often requiring an enterprise agreement or opt-in approval. Architectural ZDR (0.5) means the request path is designed not to persist payloads on disk by default, leaving fewer operational or revocation carve-outs."}}, {"@type": "Question", "name": "Is a ZDR endpoint enough for HIPAA or enterprise compliance?", "acceptedAnswer": {"@type": "Answer", "text": "ZDR reduces third-party retention risk, but regulated workloads such as HIPAA still require an executed Business Associate Agreement (BAA), verified feature exclusions (such as disabling stateful storage or unsupported models), and alignment with your customer commitments."}}, {"@type": "Question", "name": "How often are zdr.dev scores and policy records verified?", "acceptedAnswer": {"@type": "Answer", "text": "zdr.dev monitors primary provider policy pages daily and publishes verified changes to the public changelog. The registry was last verified on Dec 29, 2026 across 37 endpoints and 25 providers."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/what-is-zdr#webpage", "url": "https://zdr.dev/what-is-zdr", "name": "What is Zero Data Retention (ZDR)? AI Scale & Guide | zdr.dev", "description": "Plain definition of zero data retention (ZDR) for AI and LLM APIs, the 4.0 to 0.0 ZDR Scale, live scores across 62 endpoints and 41 providers, and FAQs.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "What is ZDR?", "item": "https://zdr.dev/what-is-zdr"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is zero data retention (ZDR) in AI?", "acceptedAnswer": {"@type": "Answer", "text": "Zero data retention (ZDR) is the claim that an AI endpoint does not retain your prompt, completion, or other request payload after the API call finishes. On zdr.dev, endpoints are graded from 4.0 (open intake) down to 0.0 (sovereign) because contractual ZDR often still permits narrow safety, abuse, or stateful-feature retention."}}, {"@type": "Question", "name": "Which LLM APIs currently score best for zero data retention?", "acceptedAnswer": {"@type": "Answer", "text": "As of Dec 29, 2026, 13 endpoints achieve score 0.5 (architectural ZDR), including AWS Bedrock (mode none), Fireworks AI, Cerebras, Groq ZDR, xAI ZDR, OpenRouter ZDR-only, Perplexity API, and Nodecode. Another 22 endpoints achieve score 1.0 (contractual ZDR), including OpenAI API ZDR, Anthropic Claude ZDR, Azure OpenAI, Google Vertex AI, Mistral ZDR, Cohere ZDR, Together AI ZDR, Alibaba Qwen ZDR, and Cloudflare Workers AI. No third-party endpoint has earned 0.0."}}, {"@type": "Question", "name": "Does zero data retention mean zero logging or zero human review?", "acceptedAnswer": {"@type": "Answer", "text": "Not automatically. Many contractual ZDR agreements (score 1.0) still carry exception flags: s (safety or abuse-review carve-out), f (stateful features such as files, caches, or threads), h (human review of flagged prompts), r (provider may suspend or revoke ZDR), or x (sub-processor hops). Always check the endpoint dossier for exact carve-outs."}}, {"@type": "Question", "name": "What is the difference between contractual ZDR (1.0) and architectural ZDR (0.5)?", "acceptedAnswer": {"@type": "Answer", "text": "Contractual ZDR (1.0) means the provider promises not to store prompts and outputs by policy or addendum, often requiring an enterprise agreement or opt-in approval. Architectural ZDR (0.5) means the request path is designed not to persist payloads on disk by default, leaving fewer operational or revocation carve-outs."}}, {"@type": "Question", "name": "Is a ZDR endpoint enough for HIPAA or enterprise compliance?", "acceptedAnswer": {"@type": "Answer", "text": "ZDR reduces third-party retention risk, but regulated workloads such as HIPAA still require an executed Business Associate Agreement (BAA), verified feature exclusions (such as disabling stateful storage or unsupported models), and alignment with your customer commitments."}}, {"@type": "Question", "name": "How often are zdr.dev scores and policy records verified?", "acceptedAnswer": {"@type": "Answer", "text": "zdr.dev monitors primary provider policy pages daily and publishes verified changes to the public changelog. The registry was last verified on Dec 29, 2026 across 62 endpoints and 41 providers."}}]}]}</script>
   <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@
         <span>What is ZDR?</span>
       </nav>
       <h1 class="site-h1">What is Zero Data Retention (ZDR) for AI?</h1>
-      <p class="site-sub">A plain-English guide to zero data retention (ZDR) across LLM APIs, the ZDR Scale (4.0 down to 0.0), and live endpoint scores across 25 providers. Last verified Dec 29, 2026.</p>
+      <p class="site-sub">A plain-English guide to zero data retention (ZDR) across LLM APIs, the ZDR Scale (4.0 down to 0.0), and live endpoint scores across 41 providers. Last verified Dec 29, 2026.</p>
 
       <section class="dossier-answer" aria-labelledby="zdr-def-h">
         <h2 id="zdr-def-h">Definition</h2>
@@ -94,7 +94,7 @@
       </section>
 
       <section aria-labelledby="zdr-live-table-h">
-        <h2 id="zdr-live-table-h">Live ZDR rankings across 37 AI endpoints</h2>
+        <h2 id="zdr-live-table-h">Live ZDR rankings across 62 AI endpoints</h2>
         <p>Ordered from lowest residual retention (0.5 architectural ZDR) to highest (4.0 open intake). Every row links to the primary-source endpoint dossier and provider hub.</p>
         <div class="table-wrap">
           <table class="facts seo-table">
@@ -103,6 +103,11 @@
             </thead>
             <tbody>
           <tr><td><a href="/e/bedrock-none-mode">aws/bedrock · mode:none</a></td><td><a href="/p/aws">AWS</a></td><td><span class="chip c05">ZDR 0.5 · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/modal-model-apis-zdr">modal/model-apis · audited zdr</a></td><td><a href="/p/modal">Modal</a></td><td><span class="chip c05">ZDR 0.5 · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/vercel-ai-gateway-audited-zdr">vercel/ai-gateway · audited zdr</a></td><td><a href="/p/vercel">Vercel</a></td><td><span class="chip c05">ZDR 0.5 (x) · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/baseten-dedicated-sync">baseten/dedicated · sync</a></td><td><a href="/p/baseten">Baseten</a></td><td><span class="chip c05">ZDR 0.5 (f) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/baseten-model-apis">baseten/model-apis · zdr</a></td><td><a href="/p/baseten">Baseten</a></td><td><span class="chip c05">ZDR 0.5 · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/deepinfra-open-models">deepinfra/api · open models</a></td><td><a href="/p/deepinfra">DeepInfra</a></td><td><span class="chip c05">ZDR 0.5 (f) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/fireworks-open-models">fireworks/api · open models</a></td><td><a href="/p/fireworks-ai">Fireworks AI</a></td><td><span class="chip c05">ZDR 0.5 (f) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/groq-zdr">groq/api · zdr toggled</a></td><td><a href="/p/groq">Groq</a></td><td><span class="chip c05">ZDR 0.5 · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/openrouter-zdr-only">openrouter/api · zdr only</a></td><td><a href="/p/openrouter">OpenRouter</a></td><td><span class="chip c05">ZDR 0.5 (f,x) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
@@ -110,32 +115,52 @@
           <tr><td><a href="/e/xai-zdr">xai/api · zdr toggled</a></td><td><a href="/p/xai">xAI</a></td><td><span class="chip c05">ZDR 0.5 (r) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/cerebras">cerebras/api · inference</a></td><td><a href="/p/cerebras">Cerebras</a></td><td><span class="chip c05">ZDR 0.5 · C</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/nodecode-cyber-v1">nodecode/api · cyber v1</a></td><td><a href="/p/nodecode">Nodecode</a></td><td><span class="chip c05">ZDR 0.5 (f) · C</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/claude-code-enterprise-zdr">anthropic/claude-code · ent zdr</a></td><td><a href="/p/anthropic">Anthropic</a></td><td><span class="chip c10">ZDR 1.0 (s,f) · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/anthropic-api-zdr-noncovered">anthropic/api · zdr org, non-covered</a></td><td><a href="/p/anthropic">Anthropic</a></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/cartesia-enterprise-zdr">cartesia/api · ent zdr</a></td><td><a href="/p/cartesia">Cartesia</a></td><td><span class="chip c10">ZDR 1.0 · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/elevenlabs-zrm-enterprise">elevenlabs/api · ent zrm</a></td><td><a href="/p/elevenlabs">ElevenLabs</a></td><td><span class="chip c10">ZDR 1.0 (f) · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/openai-api-zdr">openai/api · zdr org</a></td><td><a href="/p/openai">OpenAI</a></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/alibaba-qwen-model-studio-zdr">alibaba/qwen · model studio zdr</a></td><td><a href="/p/alibaba">Alibaba</a></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/brave-search-api-zdr">brave/search-api · zdr</a></td><td><a href="/p/brave">Brave</a></td><td><span class="chip c10">ZDR 1.0 · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/cloudflare-ai-gateway-logs-off">cloudflare/ai-gateway · logs off</a></td><td><a href="/p/cloudflare">Cloudflare</a></td><td><span class="chip c10">ZDR 1.0 (x) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/cloudflare-workers-ai">cloudflare/workers-ai</a></td><td><a href="/p/cloudflare">Cloudflare</a></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/cohere-zdr">cohere/api · zdr</a></td><td><a href="/p/cohere">Cohere</a></td><td><span class="chip c10">ZDR 1.0 (s,r) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/cursor-privacy-mode">cursor/ide · privacy mode</a></td><td><a href="/p/cursor">Cursor</a></td><td><span class="chip c10">ZDR 1.0 (s,x) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/exa-api-zdr">exa/api · zdr</a></td><td><a href="/p/exa">Exa</a></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/firecrawl-enterprise-zdr">firecrawl/api · ent zdr</a></td><td><a href="/p/firecrawl">Firecrawl</a></td><td><span class="chip c10">ZDR 1.0 (f,x) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/github-copilot-business-enterprise">github/copilot · business/ent</a></td><td><a href="/p/github">GitHub</a></td><td><span class="chip c10">ZDR 1.0 (s,x) · B</span></td><td>Enterprise</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/vertex-geap">google/vertex · geap</a></td><td><a href="/p/google">Google</a></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · B</span></td><td>Enterprise</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/hyperbolic-inference">hyperbolic/api · inference</a></td><td><a href="/p/hyperbolic">Hyperbolic</a></td><td><span class="chip c10">ZDR 1.0 · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/azure-openai-foundry">microsoft/azure-openai · foundry</a></td><td><a href="/p/microsoft">Microsoft</a></td><td><span class="chip c10">ZDR 1.0 (s,f,h,r) · B</span></td><td>Enterprise</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/mistral-zdr">mistral/api · zdr approved</a></td><td><a href="/p/mistral">Mistral</a></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/nebius-token-factory-zdr">nebius/token-factory · zdr</a></td><td><a href="/p/nebius">Nebius</a></td><td><span class="chip c10">ZDR 1.0 · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/portkey-hybrid-vpc">portkey/gateway · hybrid vpc</a></td><td><a href="/p/portkey">Portkey</a></td><td><span class="chip c10">ZDR 1.0 (x) · B</span></td><td>Enterprise</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/together-zdr">together/api · zdr on</a></td><td><a href="/p/together-ai">Together AI</a></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/vercel-ai-gateway-zdr">vercel/ai-gateway · zdr</a></td><td><a href="/p/vercel">Vercel</a></td><td><span class="chip c10">ZDR 1.0 (f,x) · B</span></td><td>ZDR</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/anthropic-covered-models">anthropic/claude-covered · all platforms</a></td><td><a href="/p/anthropic">Anthropic</a></td><td><span class="chip c20">ZDR 2.0 (s,h) · A</span></td><td>Enterprise</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/alibaba-qwen-model-studio">alibaba/qwen · model studio</a></td><td><a href="/p/alibaba">Alibaba</a></td><td><span class="chip c20">ZDR 2.0 (s,f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/anthropic-api-default">anthropic/api · default</a></td><td><a href="/p/anthropic">Anthropic</a></td><td><span class="chip c20">ZDR 2.0 (s) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/brave-search-api-default">brave/search-api · default</a></td><td><a href="/p/brave">Brave</a></td><td><span class="chip c20">ZDR 2.0 · B</span></td><td>API default</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/cloudflare-ai-gateway-default">cloudflare/ai-gateway · default</a></td><td><a href="/p/cloudflare">Cloudflare</a></td><td><span class="chip c20">ZDR 2.0 (f,x) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/gemini-api-paid">google/gemini-api · paid tier</a></td><td><a href="/p/google">Google</a></td><td><span class="chip c20">ZDR 2.0 (f,h) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/groq-default">groq/api · default</a></td><td><a href="/p/groq">Groq</a></td><td><span class="chip c20">ZDR 2.0 · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/mistral-default">mistral/api · default</a></td><td><a href="/p/mistral">Mistral</a></td><td><span class="chip c20">ZDR 2.0 (f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/openai-api-default">openai/api · default</a></td><td><a href="/p/openai">OpenAI</a></td><td><span class="chip c20">ZDR 2.0 (f,h) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/portkey-saas-enterprise">portkey/gateway · saas enterprise</a></td><td><a href="/p/portkey">Portkey</a></td><td><span class="chip c20">ZDR 2.0 (f,x) · B</span></td><td>Enterprise</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/replicate-api">replicate/api · predictions</a></td><td><a href="/p/replicate">Replicate</a></td><td><span class="chip c20">ZDR 2.0 (f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/xai-default">xai/api · default</a></td><td><a href="/p/xai">xAI</a></td><td><span class="chip c20">ZDR 2.0 · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/z-ai-api">z.ai/api · international</a></td><td><a href="/p/z-ai">Z.AI</a></td><td><span class="chip c30">ZDR 3.0 (s) · A</span></td><td>API default</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/elevenlabs-api-default">elevenlabs/api · default</a></td><td><a href="/p/elevenlabs">ElevenLabs</a></td><td><span class="chip c30">ZDR 3.0 (f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/huggingface-inference-router">huggingface/inference · router</a></td><td><a href="/p/huggingface">Hugging Face</a></td><td><span class="chip c30">ZDR 3.0 (x) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/nebius-token-factory-default">nebius/token-factory · default</a></td><td><a href="/p/nebius">Nebius</a></td><td><span class="chip c30">ZDR 3.0 (f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/openrouter-default">openrouter/api · default</a></td><td><a href="/p/openrouter">OpenRouter</a></td><td><span class="chip c30">ZDR 3.0 (x) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/openrouter-zdr">openrouter/api · zdr, self-serve default</a></td><td><a href="/p/openrouter">OpenRouter</a></td><td><span class="chip c30">ZDR 3.0 (s,f,x) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/together-default">together/api · prompt storage on</a></td><td><a href="/p/together-ai">Together AI</a></td><td><span class="chip c30">ZDR 3.0 (x) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/meta-model-api">meta/model-api</a></td><td><a href="/p/meta">Meta</a></td><td><span class="chip c30">ZDR 3.0 · C</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/nvidia-api-catalog">nvidia/api-catalog · trial</a></td><td><a href="/p/nvidia">NVIDIA</a></td><td><span class="chip c40">ZDR 4.0 (s,x) · A</span></td><td>API default</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/assemblyai-api-default">assemblyai/api · default</a></td><td><a href="/p/assemblyai">AssemblyAI</a></td><td><span class="chip c40">ZDR 4.0 (f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/cohere-saas-default">cohere/api · default</a></td><td><a href="/p/cohere">Cohere</a></td><td><span class="chip c40">ZDR 4.0 (s,h,r,x) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
+          <tr><td><a href="/e/deepgram-llm-think-fast">deepgram/think · think-fast</a></td><td><a href="/p/deepgram">Deepgram</a></td><td><span class="chip c40">ZDR 4.0 (f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/deepseek-api-firstparty">deepseek/api · first-party</a></td><td><a href="/p/deepseek">DeepSeek</a></td><td><span class="chip c40">ZDR 4.0 · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/minimax-api">minimax/api · first-party</a></td><td><a href="/p/minimax">MiniMax</a></td><td><span class="chip c40">ZDR 4.0 (s) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
           <tr><td><a href="/e/moonshot-kimi-api">moonshot/kimi-api · first-party</a></td><td><a href="/p/moonshot">Moonshot</a></td><td><span class="chip c40">ZDR 4.0 (f) · B</span></td><td>API default</td><td>2026-12-29</td></tr>
@@ -149,28 +174,44 @@
         <p>Inspect every graded lane, default vs ZDR difference, and carve-out by provider:</p>
         <ul class="provider-pill-list">
         <li><a href="/p/alibaba">Alibaba ZDR (2)</a></li>
-        <li><a href="/p/anthropic">Anthropic ZDR (3)</a></li>
+        <li><a href="/p/anthropic">Anthropic ZDR (4)</a></li>
+        <li><a href="/p/assemblyai">AssemblyAI ZDR (1)</a></li>
         <li><a href="/p/aws">AWS ZDR (1)</a></li>
+        <li><a href="/p/baseten">Baseten ZDR (2)</a></li>
+        <li><a href="/p/brave">Brave ZDR (2)</a></li>
+        <li><a href="/p/cartesia">Cartesia ZDR (1)</a></li>
         <li><a href="/p/cerebras">Cerebras ZDR (1)</a></li>
-        <li><a href="/p/cloudflare">Cloudflare ZDR (1)</a></li>
+        <li><a href="/p/cloudflare">Cloudflare ZDR (3)</a></li>
         <li><a href="/p/cohere">Cohere ZDR (2)</a></li>
+        <li><a href="/p/cursor">Cursor ZDR (1)</a></li>
+        <li><a href="/p/deepgram">Deepgram ZDR (1)</a></li>
+        <li><a href="/p/deepinfra">DeepInfra ZDR (1)</a></li>
         <li><a href="/p/deepseek">DeepSeek ZDR (1)</a></li>
+        <li><a href="/p/elevenlabs">ElevenLabs ZDR (2)</a></li>
+        <li><a href="/p/exa">Exa ZDR (1)</a></li>
+        <li><a href="/p/firecrawl">Firecrawl ZDR (1)</a></li>
         <li><a href="/p/fireworks-ai">Fireworks AI ZDR (1)</a></li>
+        <li><a href="/p/github">GitHub ZDR (1)</a></li>
         <li><a href="/p/google">Google ZDR (2)</a></li>
         <li><a href="/p/groq">Groq ZDR (2)</a></li>
         <li><a href="/p/huggingface">Hugging Face ZDR (1)</a></li>
+        <li><a href="/p/hyperbolic">Hyperbolic ZDR (1)</a></li>
         <li><a href="/p/meta">Meta ZDR (1)</a></li>
         <li><a href="/p/microsoft">Microsoft ZDR (1)</a></li>
         <li><a href="/p/minimax">MiniMax ZDR (1)</a></li>
         <li><a href="/p/mistral">Mistral ZDR (2)</a></li>
+        <li><a href="/p/modal">Modal ZDR (1)</a></li>
         <li><a href="/p/moonshot">Moonshot ZDR (1)</a></li>
+        <li><a href="/p/nebius">Nebius ZDR (2)</a></li>
         <li><a href="/p/nodecode">Nodecode ZDR (1)</a></li>
         <li><a href="/p/nvidia">NVIDIA ZDR (1)</a></li>
         <li><a href="/p/openai">OpenAI ZDR (2)</a></li>
         <li><a href="/p/openrouter">OpenRouter ZDR (3)</a></li>
         <li><a href="/p/perplexity">Perplexity ZDR (1)</a></li>
+        <li><a href="/p/portkey">Portkey ZDR (2)</a></li>
         <li><a href="/p/replicate">Replicate ZDR (1)</a></li>
         <li><a href="/p/together-ai">Together AI ZDR (2)</a></li>
+        <li><a href="/p/vercel">Vercel ZDR (2)</a></li>
         <li><a href="/p/xai">xAI ZDR (2)</a></li>
         <li><a href="/p/z-ai">Z.AI ZDR (1)</a></li>
         </ul>
@@ -180,11 +221,11 @@
       <section class="faq-section" aria-labelledby="zdr-faq-h">
         <h2 id="zdr-faq-h">Frequently asked questions</h2>
         <div class="faq-item"><h3>What is zero data retention (ZDR) in AI?</h3><p>Zero data retention (ZDR) is the claim that an AI endpoint does not retain your prompt, completion, or other request payload after the API call finishes. On zdr.dev, endpoints are graded from 4.0 (open intake) down to 0.0 (sovereign) because contractual ZDR often still permits narrow safety, abuse, or stateful-feature retention.</p></div>
-        <div class="faq-item"><h3>Which LLM APIs currently score best for zero data retention?</h3><p>As of Dec 29, 2026, 8 endpoints achieve score 0.5 (architectural ZDR), including AWS Bedrock (mode none), Fireworks AI, Cerebras, Groq ZDR, xAI ZDR, OpenRouter ZDR-only, Perplexity API, and Nodecode. Another 9 endpoints achieve score 1.0 (contractual ZDR), including OpenAI API ZDR, Anthropic Claude ZDR, Azure OpenAI, Google Vertex AI, Mistral ZDR, Cohere ZDR, Together AI ZDR, Alibaba Qwen ZDR, and Cloudflare Workers AI. No third-party endpoint has earned 0.0.</p></div>
+        <div class="faq-item"><h3>Which LLM APIs currently score best for zero data retention?</h3><p>As of Dec 29, 2026, 13 endpoints achieve score 0.5 (architectural ZDR), including AWS Bedrock (mode none), Fireworks AI, Cerebras, Groq ZDR, xAI ZDR, OpenRouter ZDR-only, Perplexity API, and Nodecode. Another 22 endpoints achieve score 1.0 (contractual ZDR), including OpenAI API ZDR, Anthropic Claude ZDR, Azure OpenAI, Google Vertex AI, Mistral ZDR, Cohere ZDR, Together AI ZDR, Alibaba Qwen ZDR, and Cloudflare Workers AI. No third-party endpoint has earned 0.0.</p></div>
         <div class="faq-item"><h3>Does zero data retention mean zero logging or zero human review?</h3><p>Not automatically. Many contractual ZDR agreements (score 1.0) still carry exception flags: s (safety or abuse-review carve-out), f (stateful features such as files, caches, or threads), h (human review of flagged prompts), r (provider may suspend or revoke ZDR), or x (sub-processor hops). Always check the endpoint dossier for exact carve-outs.</p></div>
         <div class="faq-item"><h3>What is the difference between contractual ZDR (1.0) and architectural ZDR (0.5)?</h3><p>Contractual ZDR (1.0) means the provider promises not to store prompts and outputs by policy or addendum, often requiring an enterprise agreement or opt-in approval. Architectural ZDR (0.5) means the request path is designed not to persist payloads on disk by default, leaving fewer operational or revocation carve-outs.</p></div>
         <div class="faq-item"><h3>Is a ZDR endpoint enough for HIPAA or enterprise compliance?</h3><p>ZDR reduces third-party retention risk, but regulated workloads such as HIPAA still require an executed Business Associate Agreement (BAA), verified feature exclusions (such as disabling stateful storage or unsupported models), and alignment with your customer commitments.</p></div>
-        <div class="faq-item"><h3>How often are zdr.dev scores and policy records verified?</h3><p>zdr.dev monitors primary provider policy pages daily and publishes verified changes to the public changelog. The registry was last verified on Dec 29, 2026 across 37 endpoints and 25 providers.</p></div>
+        <div class="faq-item"><h3>How often are zdr.dev scores and policy records verified?</h3><p>zdr.dev monitors primary provider policy pages daily and publishes verified changes to the public changelog. The registry was last verified on Dec 29, 2026 across 62 endpoints and 41 providers.</p></div>
       </section>
 
       <section class="alert-box" aria-labelledby="alert-h-all">

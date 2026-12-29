@@ -204,7 +204,7 @@ def ledger_block(esc, chip_class, fmt_score, ep: dict) -> str:
     )
 
 
-_PROVIDERS_DIR = __import__("pathlib").Path("/workspace/zdr-dev/site/assets/providers")
+_PROVIDERS_DIR = __import__("pathlib").Path(__file__).resolve().parent / "assets" / "providers"
 
 
 def provider_logo_src(slug: str) -> str:
