@@ -160,6 +160,9 @@ export default {
     if (request.method === "GET" || request.method === "HEAD") {
       const redir = canonicalRedirect(request, url);
       if (redir) return redir;
+      if (url.pathname === "/spec" || url.pathname === "/spec/" || url.pathname === "/spec/latest" || url.pathname === "/spec/latest/") {
+        return Response.redirect(`${url.origin}/spec/v1`, 302);
+      }
     }
     if (url.pathname === "/api/lead" || url.pathname === "/api/subscribe") {
       if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
