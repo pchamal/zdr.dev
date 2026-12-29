@@ -1,14 +1,14 @@
 {
   "name": "zdr-dev",
   "compatibility_date": "2026-08-25",
-  // Small Worker in front of the static assets so /api/lead and /api/subscribe
-  // accept POSTs. Every other path is served straight from deploy-assets.
+  // Small Worker in front of the static assets for canonical/HTTPS/www 301
+  // redirects and /api/* handlers. Everything else is served from static assets.
   "main": "src/worker.js",
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
   // KV namespace zdr-dev-LEADS (created 2026-11-02)
   "kv_namespaces": [{ "binding": "LEADS", "id": "07b7a8de696a4891859d38ef010df7be" }],

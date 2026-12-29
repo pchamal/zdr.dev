@@ -7,81 +7,81 @@ Zero data retention (ZDR) is the claim that an AI endpoint does not keep the pro
 Last verified: 2026-12-29. 37 endpoints across 25 providers. Full markdown digest: https://zdr.dev/llms-full.txt
 
 ## Core pages
-- What is ZDR? (pillar guide + live table): https://zdr.dev/what-is-zdr.html
-- Rankings board: https://zdr.dev/rankings.html
-- Full registry: https://zdr.dev/registry.html
-- Policy changelog: https://zdr.dev/changelog.html
+- What is ZDR? (pillar guide + live table): https://zdr.dev/what-is-zdr
+- Rankings board: https://zdr.dev/rankings
+- Full registry: https://zdr.dev/registry
+- Policy changelog: https://zdr.dev/changelog
 - Atom feed: https://zdr.dev/feed.xml
-- Scale & flags: https://zdr.dev/scale.html
-- Methodology: https://zdr.dev/methodology.html
+- Scale & flags: https://zdr.dev/scale
+- Methodology: https://zdr.dev/methodology
 - Raw JSON dataset: https://zdr.dev/registry.json
 
 ## Comparisons
-- OpenAI vs Anthropic zero data retention (ZDR) compared: https://zdr.dev/compare/openai-vs-anthropic-zdr.html
-- AWS Bedrock vs Azure OpenAI vs Google Vertex AI ZDR compared: https://zdr.dev/compare/bedrock-vs-azure-vs-vertex-zdr.html
+- OpenAI vs Anthropic zero data retention (ZDR) compared: https://zdr.dev/compare/openai-vs-anthropic-zdr
+- AWS Bedrock vs Azure OpenAI vs Google Vertex AI ZDR compared: https://zdr.dev/compare/bedrock-vs-azure-vs-vertex-zdr
 
 ## Provider hubs
-- Alibaba ZDR (2 endpoints): https://zdr.dev/p/alibaba.html
-- Anthropic ZDR (3 endpoints): https://zdr.dev/p/anthropic.html
-- AWS ZDR (1 endpoints): https://zdr.dev/p/aws.html
-- Cerebras ZDR (1 endpoints): https://zdr.dev/p/cerebras.html
-- Cloudflare ZDR (1 endpoints): https://zdr.dev/p/cloudflare.html
-- Cohere ZDR (2 endpoints): https://zdr.dev/p/cohere.html
-- DeepSeek ZDR (1 endpoints): https://zdr.dev/p/deepseek.html
-- Fireworks AI ZDR (1 endpoints): https://zdr.dev/p/fireworks-ai.html
-- Google ZDR (2 endpoints): https://zdr.dev/p/google.html
-- Groq ZDR (2 endpoints): https://zdr.dev/p/groq.html
-- Hugging Face ZDR (1 endpoints): https://zdr.dev/p/huggingface.html
-- Meta ZDR (1 endpoints): https://zdr.dev/p/meta.html
-- Microsoft ZDR (1 endpoints): https://zdr.dev/p/microsoft.html
-- MiniMax ZDR (1 endpoints): https://zdr.dev/p/minimax.html
-- Mistral ZDR (2 endpoints): https://zdr.dev/p/mistral.html
-- Moonshot ZDR (1 endpoints): https://zdr.dev/p/moonshot.html
-- Nodecode ZDR (1 endpoints): https://zdr.dev/p/nodecode.html
-- NVIDIA ZDR (1 endpoints): https://zdr.dev/p/nvidia.html
-- OpenAI ZDR (2 endpoints): https://zdr.dev/p/openai.html
-- OpenRouter ZDR (3 endpoints): https://zdr.dev/p/openrouter.html
-- Perplexity ZDR (1 endpoints): https://zdr.dev/p/perplexity.html
-- Replicate ZDR (1 endpoints): https://zdr.dev/p/replicate.html
-- Together AI ZDR (2 endpoints): https://zdr.dev/p/together-ai.html
-- xAI ZDR (2 endpoints): https://zdr.dev/p/xai.html
-- Z.AI ZDR (1 endpoints): https://zdr.dev/p/z-ai.html
+- Alibaba ZDR (2 endpoints): https://zdr.dev/p/alibaba
+- Anthropic ZDR (3 endpoints): https://zdr.dev/p/anthropic
+- AWS ZDR (1 endpoints): https://zdr.dev/p/aws
+- Cerebras ZDR (1 endpoints): https://zdr.dev/p/cerebras
+- Cloudflare ZDR (1 endpoints): https://zdr.dev/p/cloudflare
+- Cohere ZDR (2 endpoints): https://zdr.dev/p/cohere
+- DeepSeek ZDR (1 endpoints): https://zdr.dev/p/deepseek
+- Fireworks AI ZDR (1 endpoints): https://zdr.dev/p/fireworks-ai
+- Google ZDR (2 endpoints): https://zdr.dev/p/google
+- Groq ZDR (2 endpoints): https://zdr.dev/p/groq
+- Hugging Face ZDR (1 endpoints): https://zdr.dev/p/huggingface
+- Meta ZDR (1 endpoints): https://zdr.dev/p/meta
+- Microsoft ZDR (1 endpoints): https://zdr.dev/p/microsoft
+- MiniMax ZDR (1 endpoints): https://zdr.dev/p/minimax
+- Mistral ZDR (2 endpoints): https://zdr.dev/p/mistral
+- Moonshot ZDR (1 endpoints): https://zdr.dev/p/moonshot
+- Nodecode ZDR (1 endpoints): https://zdr.dev/p/nodecode
+- NVIDIA ZDR (1 endpoints): https://zdr.dev/p/nvidia
+- OpenAI ZDR (2 endpoints): https://zdr.dev/p/openai
+- OpenRouter ZDR (3 endpoints): https://zdr.dev/p/openrouter
+- Perplexity ZDR (1 endpoints): https://zdr.dev/p/perplexity
+- Replicate ZDR (1 endpoints): https://zdr.dev/p/replicate
+- Together AI ZDR (2 endpoints): https://zdr.dev/p/together-ai
+- xAI ZDR (2 endpoints): https://zdr.dev/p/xai
+- Z.AI ZDR (1 endpoints): https://zdr.dev/p/z-ai
 
 ## Graded endpoints (lowest residual retention first)
-- aws/bedrock · mode:none (ZDR 0.5 · A): https://zdr.dev/e/bedrock-none-mode.html
-- fireworks/api · open models (ZDR 0.5 (f) · B): https://zdr.dev/e/fireworks-open-models.html
-- groq/api · zdr toggled (ZDR 0.5 · B): https://zdr.dev/e/groq-zdr.html
-- openrouter/api · zdr only (ZDR 0.5 (f,x) · B): https://zdr.dev/e/openrouter-zdr-only.html
-- perplexity/api · chat completions (ZDR 0.5 · B): https://zdr.dev/e/perplexity-api.html
-- xai/api · zdr toggled (ZDR 0.5 (r) · B): https://zdr.dev/e/xai-zdr.html
-- cerebras/api · inference (ZDR 0.5 · C): https://zdr.dev/e/cerebras.html
-- nodecode/api · cyber v1 (ZDR 0.5 (f) · C): https://zdr.dev/e/nodecode-cyber-v1.html
-- anthropic/api · zdr org, non-covered (ZDR 1.0 (s,f,r) · A): https://zdr.dev/e/anthropic-api-zdr-noncovered.html
-- openai/api · zdr org (ZDR 1.0 (s,f,r) · A): https://zdr.dev/e/openai-api-zdr.html
-- alibaba/qwen · model studio zdr (ZDR 1.0 (s,f,r) · B): https://zdr.dev/e/alibaba-qwen-model-studio-zdr.html
-- cloudflare/workers-ai (ZDR 1.0 (f) · B): https://zdr.dev/e/cloudflare-workers-ai.html
-- cohere/api · zdr (ZDR 1.0 (s,r) · B): https://zdr.dev/e/cohere-zdr.html
-- google/vertex · geap (ZDR 1.0 (s,f,r) · B): https://zdr.dev/e/vertex-geap.html
-- microsoft/azure-openai · foundry (ZDR 1.0 (s,f,h,r) · B): https://zdr.dev/e/azure-openai-foundry.html
-- mistral/api · zdr approved (ZDR 1.0 (f) · B): https://zdr.dev/e/mistral-zdr.html
-- together/api · zdr on (ZDR 1.0 (f) · B): https://zdr.dev/e/together-zdr.html
-- anthropic/claude-covered · all platforms (ZDR 2.0 (s,h) · A): https://zdr.dev/e/anthropic-covered-models.html
-- alibaba/qwen · model studio (ZDR 2.0 (s,f) · B): https://zdr.dev/e/alibaba-qwen-model-studio.html
-- anthropic/api · default (ZDR 2.0 (s) · B): https://zdr.dev/e/anthropic-api-default.html
-- google/gemini-api · paid tier (ZDR 2.0 (f,h) · B): https://zdr.dev/e/gemini-api-paid.html
-- groq/api · default (ZDR 2.0 · B): https://zdr.dev/e/groq-default.html
-- mistral/api · default (ZDR 2.0 (f) · B): https://zdr.dev/e/mistral-default.html
-- openai/api · default (ZDR 2.0 (f,h) · B): https://zdr.dev/e/openai-api-default.html
-- replicate/api · predictions (ZDR 2.0 (f) · B): https://zdr.dev/e/replicate-api.html
-- xai/api · default (ZDR 2.0 · B): https://zdr.dev/e/xai-default.html
-- z.ai/api · international (ZDR 3.0 (s) · A): https://zdr.dev/e/z-ai-api.html
-- huggingface/inference · router (ZDR 3.0 (x) · B): https://zdr.dev/e/huggingface-inference-router.html
-- openrouter/api · default (ZDR 3.0 (x) · B): https://zdr.dev/e/openrouter-default.html
-- openrouter/api · zdr, self-serve default (ZDR 3.0 (s,f,x) · B): https://zdr.dev/e/openrouter-zdr.html
-- together/api · prompt storage on (ZDR 3.0 (x) · B): https://zdr.dev/e/together-default.html
-- meta/model-api (ZDR 3.0 · C): https://zdr.dev/e/meta-model-api.html
-- nvidia/api-catalog · trial (ZDR 4.0 (s,x) · A): https://zdr.dev/e/nvidia-api-catalog.html
-- cohere/api · default (ZDR 4.0 (s,h,r,x) · B): https://zdr.dev/e/cohere-saas-default.html
-- deepseek/api · first-party (ZDR 4.0 · B): https://zdr.dev/e/deepseek-api-firstparty.html
-- minimax/api · first-party (ZDR 4.0 (s) · B): https://zdr.dev/e/minimax-api.html
-- moonshot/kimi-api · first-party (ZDR 4.0 (f) · B): https://zdr.dev/e/moonshot-kimi-api.html
+- aws/bedrock · mode:none (ZDR 0.5 · A): https://zdr.dev/e/bedrock-none-mode
+- fireworks/api · open models (ZDR 0.5 (f) · B): https://zdr.dev/e/fireworks-open-models
+- groq/api · zdr toggled (ZDR 0.5 · B): https://zdr.dev/e/groq-zdr
+- openrouter/api · zdr only (ZDR 0.5 (f,x) · B): https://zdr.dev/e/openrouter-zdr-only
+- perplexity/api · chat completions (ZDR 0.5 · B): https://zdr.dev/e/perplexity-api
+- xai/api · zdr toggled (ZDR 0.5 (r) · B): https://zdr.dev/e/xai-zdr
+- cerebras/api · inference (ZDR 0.5 · C): https://zdr.dev/e/cerebras
+- nodecode/api · cyber v1 (ZDR 0.5 (f) · C): https://zdr.dev/e/nodecode-cyber-v1
+- anthropic/api · zdr org, non-covered (ZDR 1.0 (s,f,r) · A): https://zdr.dev/e/anthropic-api-zdr-noncovered
+- openai/api · zdr org (ZDR 1.0 (s,f,r) · A): https://zdr.dev/e/openai-api-zdr
+- alibaba/qwen · model studio zdr (ZDR 1.0 (s,f,r) · B): https://zdr.dev/e/alibaba-qwen-model-studio-zdr
+- cloudflare/workers-ai (ZDR 1.0 (f) · B): https://zdr.dev/e/cloudflare-workers-ai
+- cohere/api · zdr (ZDR 1.0 (s,r) · B): https://zdr.dev/e/cohere-zdr
+- google/vertex · geap (ZDR 1.0 (s,f,r) · B): https://zdr.dev/e/vertex-geap
+- microsoft/azure-openai · foundry (ZDR 1.0 (s,f,h,r) · B): https://zdr.dev/e/azure-openai-foundry
+- mistral/api · zdr approved (ZDR 1.0 (f) · B): https://zdr.dev/e/mistral-zdr
+- together/api · zdr on (ZDR 1.0 (f) · B): https://zdr.dev/e/together-zdr
+- anthropic/claude-covered · all platforms (ZDR 2.0 (s,h) · A): https://zdr.dev/e/anthropic-covered-models
+- alibaba/qwen · model studio (ZDR 2.0 (s,f) · B): https://zdr.dev/e/alibaba-qwen-model-studio
+- anthropic/api · default (ZDR 2.0 (s) · B): https://zdr.dev/e/anthropic-api-default
+- google/gemini-api · paid tier (ZDR 2.0 (f,h) · B): https://zdr.dev/e/gemini-api-paid
+- groq/api · default (ZDR 2.0 · B): https://zdr.dev/e/groq-default
+- mistral/api · default (ZDR 2.0 (f) · B): https://zdr.dev/e/mistral-default
+- openai/api · default (ZDR 2.0 (f,h) · B): https://zdr.dev/e/openai-api-default
+- replicate/api · predictions (ZDR 2.0 (f) · B): https://zdr.dev/e/replicate-api
+- xai/api · default (ZDR 2.0 · B): https://zdr.dev/e/xai-default
+- z.ai/api · international (ZDR 3.0 (s) · A): https://zdr.dev/e/z-ai-api
+- huggingface/inference · router (ZDR 3.0 (x) · B): https://zdr.dev/e/huggingface-inference-router
+- openrouter/api · default (ZDR 3.0 (x) · B): https://zdr.dev/e/openrouter-default
+- openrouter/api · zdr, self-serve default (ZDR 3.0 (s,f,x) · B): https://zdr.dev/e/openrouter-zdr
+- together/api · prompt storage on (ZDR 3.0 (x) · B): https://zdr.dev/e/together-default
+- meta/model-api (ZDR 3.0 · C): https://zdr.dev/e/meta-model-api
+- nvidia/api-catalog · trial (ZDR 4.0 (s,x) · A): https://zdr.dev/e/nvidia-api-catalog
+- cohere/api · default (ZDR 4.0 (s,h,r,x) · B): https://zdr.dev/e/cohere-saas-default
+- deepseek/api · first-party (ZDR 4.0 · B): https://zdr.dev/e/deepseek-api-firstparty
+- minimax/api · first-party (ZDR 4.0 (s) · B): https://zdr.dev/e/minimax-api
+- moonshot/kimi-api · first-party (ZDR 4.0 (f) · B): https://zdr.dev/e/moonshot-kimi-api
