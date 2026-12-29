@@ -989,6 +989,8 @@ def dossier(data: dict, ep: dict) -> str:
         lead_href=contact_href,
         lead_label=f"Request a {provider} vendor assessment",
     )
+    where_zdr_html = gen_seo.where_to_run_zdr_html(esc, chip, label_of, data, ep)
+    claim_html = gen_seo.claim_dossier_html(esc, ep)
     body = f"""    <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/rankings">Rankings</a>
@@ -1009,6 +1011,9 @@ def dossier(data: dict, ep: dict) -> str:
         <h2 id="short-answer">Short answer</h2>
         <p>{esc(summary)}</p>
       </section>
+
+{alert_html}
+{where_zdr_html}
 
       <section class="dossier-scope" aria-labelledby="scope-h">
         <h2 id="scope-h">Scope and evidence</h2>
@@ -1059,7 +1064,7 @@ def dossier(data: dict, ep: dict) -> str:
         <p><a class="btn-primary" href="{esc(contact_href)}">Speak to a ZDR expert about {esc(provider)}</a></p>
       </section>
 
-{alert_html}
+{claim_html}
 
       <h2>Sources</h2>
       <ol class="sources">
@@ -1127,7 +1132,7 @@ def dossier(data: dict, ep: dict) -> str:
         body,
         prefix="../",
         verified=data["last_verified"],
-        script=gen_seo.SUBSCRIBE_JS,
+        script=gen_seo.SUBSCRIBE_JS + "\n" + gen_seo.LEAD_INLINE_JS,
         description=desc,
         extra_head=head,
     )
@@ -1356,13 +1361,36 @@ def not_found_page(data: dict) -> str:
 
 
 def proxy_page(data: dict) -> str:
-    body = """    <h1 class="site-h1">Proxy</h1>
-    <p class="site-sub">coming soon</p>
-    <div class="prose">
-      <p>This route is retained while traffic and backlinks are reviewed. It is not part of primary navigation.</p>
-      <p><a href="/registry">Browse the provider registry</a> or <a href="/contact">speak to a ZDR expert</a>.</p>
-    </div>"""
-    return page("zdr.dev: proxy", body, current="proxy", verified=data["last_verified"])
+    body = """    <article class="dossier">
+      <h1 class="site-h1">ZDR Proxy Waitlist</h1>
+      <p class="site-sub">Policy-enforced routing and retention checks for teams running AI endpoints in production.</p>
+      <section class="proxy-waitlist" aria-labelledby="proxy-waitlist-h">
+        <h2 id="proxy-waitlist-h">Join the waitlist</h2>
+        <p>Leave your work email and the providers or models you need covered. We will reach out as early access opens.</p>
+        <form class="inline-lead-form" action="/api/lead" method="post" data-success="You are on the ZDR Proxy waitlist. We will follow up by email.">
+          <input type="hidden" name="type" value="proxy-waitlist">
+          <input type="hidden" name="help" value="proxy-waitlist">
+          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <div class="inline-lead-grid">
+            <label>Work email <input name="email" type="email" required placeholder="you@company.com" autocomplete="email"></label>
+            <label>Primary AI providers <input name="provider" type="text" placeholder="e.g. OpenAI, Anthropic, Bedrock"></label>
+          </div>
+          <label>Notes (optional) <textarea name="notes" rows="2" placeholder="Models, compliance requirements, or target timeline."></textarea></label>
+          <button type="submit" class="btn-primary">Join proxy waitlist</button>
+          <p class="inline-lead-status" role="status" hidden></p>
+        </form>
+      </section>
+      <p><a href="/registry">Browse the provider registry</a> · <a href="/rankings">View ZDR Rankings</a> · <a href="/contact">Speak to a ZDR expert</a></p>
+    </article>"""
+    return page(
+        "ZDR Proxy Waitlist | zdr.dev",
+        body,
+        current="proxy",
+        verified=data["last_verified"],
+        script=gen_seo.LEAD_INLINE_JS,
+        description="Join the waitlist for the zdr.dev Proxy: policy-enforced routing for zero data retention AI endpoints.",
+        canonical_path="/proxy",
+    )
 
 
 def subscribe_page(data: dict) -> str:

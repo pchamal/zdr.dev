@@ -3069,3 +3069,88 @@ button.btn-secondary:hover {
   margin: 0;
   color: var(--ink-60);
 }
+
+
+/* Dossier alternatives, claim form, and proxy waitlist */
+.dossier-alternatives {
+  margin: 18px 0 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--hairline);
+  background: var(--panel);
+}
+.dossier-alternatives h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+.alt-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.alt-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 14px;
+}
+.alt-reason {
+  color: var(--ink-60);
+  font-size: 13px;
+}
+.dossier-claim {
+  margin: 22px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+}
+.dossier-claim summary {
+  cursor: pointer;
+  font-family: var(--grot);
+  font-weight: 600;
+  font-size: 14px;
+}
+.proxy-waitlist {
+  margin: 20px 0 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--hairline);
+  background: var(--panel);
+}
+.inline-lead-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.inline-lead-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.inline-lead-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-family: var(--grot);
+}
+.inline-lead-form input[type="email"],
+.inline-lead-form input[type="url"],
+.inline-lead-form input[type="text"],
+.inline-lead-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+.inline-lead-form button {
+  justify-self: start;
+}
+.inline-lead-status {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-family: var(--mono);
+}
