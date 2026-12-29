@@ -292,7 +292,8 @@ def footer(prefix: str, verified: str) -> str:
           <p><a href="{prefix}why">Position paper (Why ZDR)</a></p>
           <p><a href="{prefix}scale">Scale</a> · <a href="{prefix}spec/v1">Spec v1</a> · <a href="{prefix}methodology">Methodology</a></p>
           <p><a href="{prefix}crosswalk">ZDR Crosswalk</a> · <a href="{prefix}clause">Contract clause</a></p>
-          <p><a href="{prefix}api">API &amp; MCP</a></p>
+          <p><a href="{prefix}api">API &amp; MCP</a> · <a href="{prefix}check">Coverage check</a></p>
+          <p><a href="{prefix}kit">Reviewer kits</a> · <a href="{prefix}state-of-zdr">State of ZDR</a></p>
           <p><a href="{prefix}registry.json">registry.json</a> · <a href="{prefix}llms.txt">llms.txt</a></p>
         </div>
         <div class="foot-links">
@@ -2004,6 +2005,56 @@ def main() -> None:
             org_node_fn=gen_seo.org_node,
         )
     )
+    (SITE / "check.html").write_text(
+        gen_plan.coverage_check_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+            org_node_fn=gen_seo.org_node,
+        )
+    )
+    (SITE / "state-of-zdr.html").write_text(
+        gen_plan.state_of_zdr_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            fmt_score_fn=fmt_score,
+            group_providers_fn=gen_seo.group_providers,
+            breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+            org_node_fn=gen_seo.org_node,
+        )
+    )
+    (SITE / "kit.html").write_text(
+        gen_plan.reviewer_kit_index_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            group_providers_fn=gen_seo.group_providers,
+            provider_slug_fn=gen_seo.provider_slug,
+            fmt_score_fn=fmt_score,
+            breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+            org_node_fn=gen_seo.org_node,
+        )
+    )
+    (SITE / "kit").mkdir(exist_ok=True)
+    for prov, prov_eps in gen_seo.group_providers(data).items():
+        pslug = gen_seo.provider_slug(prov)
+        (SITE / "kit" / f"{pslug}.html").write_text(
+            gen_plan.reviewer_kit_page(
+                data,
+                prov,
+                prov_eps,
+                esc=esc,
+                page_fn=page,
+                chip_fn=chip,
+                label_of_fn=label_of,
+                provider_slug_fn=gen_seo.provider_slug,
+                lead_inline_js=gen_seo.LEAD_INLINE_JS,
+                breadcrumb_ld_fn=gen_seo.breadcrumb_ld,
+                org_node_fn=gen_seo.org_node,
+            )
+        )
     (SITE / "clause.html").write_text(
         gen_plan.clause_page(
             data,

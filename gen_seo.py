@@ -761,7 +761,7 @@ def provider_hub_page(
 
 {alert_box_html(esc, endpoint_key=f"provider:{slug}", subject_label=provider, lead_href=contact_href, lead_label=f"Request a {provider} vendor assessment")}
 
-      <p class="notation-line">New to the scale? Read <a href="/what-is-zdr">What is ZDR?</a> · Track daily changes in the <a href="/changelog">changelog</a>.</p>
+      <p class="notation-line"><a href="/kit/{esc(slug)}">Open {esc(provider)} Reviewer Kit</a> · <a href="/check">Run ZDR Coverage Check</a> · <a href="/what-is-zdr">What is ZDR?</a> · <a href="/changelog">Changelog</a>.</p>
     </article>"""
 
     desc = trim_meta(short_answer, 158)
@@ -1127,6 +1127,9 @@ def build_sitemap_xml(data: dict) -> str:
         (f"{SITE_URL}/spec/v1", verified),
         (f"{SITE_URL}/clause", verified),
         (f"{SITE_URL}/api", verified),
+        (f"{SITE_URL}/check", verified),
+        (f"{SITE_URL}/state-of-zdr", verified),
+        (f"{SITE_URL}/kit", verified),
         (f"{SITE_URL}/registry.json", verified),
         (f"{SITE_URL}/feed.xml", verified),
     ]
@@ -1135,6 +1138,7 @@ def build_sitemap_xml(data: dict) -> str:
     for prov, eps in providers.items():
         p_ver = max(latest_date_for_ep(e, verified) for e in eps)
         urls.append((f"{SITE_URL}/p/{provider_slug(prov)}", p_ver))
+        urls.append((f"{SITE_URL}/kit/{provider_slug(prov)}", p_ver))
     for ep in sorted(data["endpoints"], key=lambda e: e["id"]):
         urls.append((f"{SITE_URL}/e/{ep['id']}", latest_date_for_ep(ep, verified)))
 
@@ -1189,6 +1193,9 @@ def build_llms_txt(data: dict, *, notation_fn, label_of_fn, summary_fn, pure_ord
         f"- Read-only JSON API (v1): {SITE_URL}/api/v1/endpoints (docs: {SITE_URL}/api)\n"
         f"- Remote MCP server (JSON-RPC 2.0): {SITE_URL}/mcp\n"
         f"- Embeddable SVG badges: {SITE_URL}/badge/{{endpoint_id}}.svg\n"
+        f"- Self-Serve ZDR Coverage Check: {SITE_URL}/check\n"
+        f"- Provider Reviewer Kits: {SITE_URL}/kit\n"
+        f"- State of ZDR (Q4 2026 empirical stats): {SITE_URL}/state-of-zdr\n"
         f"- Raw JSON dataset: {SITE_URL}/registry.json\n\n"
         "## Comparisons\n"
         f"{comp_lines}\n\n"
