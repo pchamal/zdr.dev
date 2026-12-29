@@ -429,3 +429,128 @@ def clause_page(
     )
     head = f'  <link rel="canonical" href="{canon}">\n' + ld
     return page_fn(title, body, verified=verified, description=desc, extra_head=head)
+
+
+def badge_embed_html(esc: Callable, ep: dict) -> str:
+    eid = ep["id"]
+    badge_url = f"{SITE_URL}/badge/{eid}.svg"
+    ep_url = f"{SITE_URL}/e/{eid}"
+    md = f"[![zdr.dev score]({badge_url})]({ep_url})"
+    ht = f'<a href="{ep_url}"><img src="{badge_url}" alt="zdr.dev score"></a>'
+    return f"""      <section class="dossier-claim" aria-labelledby="badge-h">
+        <details>
+          <summary id="badge-h">Embed live ZDR badge</summary>
+          <p><img src="/badge/{esc(eid)}.svg" alt="zdr.dev badge for {esc(eid)}" height="22"></p>
+          <p class="dim">Markdown:</p>
+          <pre class="clause-block"><code>{esc(md)}</code></pre>
+          <p class="dim">HTML:</p>
+          <pre class="clause-block"><code>{esc(ht)}</code></pre>
+        </details>
+      </section>"""
+
+
+def api_docs_page(
+    data: dict,
+    *,
+    esc: Callable,
+    page_fn: Callable,
+    breadcrumb_ld_fn: Callable,
+    org_node_fn: Callable,
+) -> str:
+    verified = data["last_verified"]
+    n_eps = len(data["endpoints"])
+    body = f"""    <article class="dossier">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">zdr.dev</a>
+        <span aria-hidden="true">/</span>
+        <span>API &amp; MCP</span>
+      </nav>
+      <header class="dossier-head">
+        <p class="hero-context">Read-only · Open CORS · No key required</p>
+        <h1 class="site-h1">zdr.dev API, Remote MCP &amp; Badges</h1>
+        <p class="site-sub">Machine-readable access to all {n_eps} verified AI data retention dossiers, updated daily. Last verified <span class="mono">{esc(verified)}</span>.</p>
+      </header>
+
+      <section class="prose" aria-labelledby="rest-h">
+        <h2 id="rest-h">REST JSON API (v1)</h2>
+        <p>All endpoints return UTF-8 JSON with open CORS (<code>Access-Control-Allow-Origin: *</code>) and edge caching.</p>
+        <div class="regtablewrap">
+          <table class="regtable">
+            <thead><tr><th scope="col">Endpoint</th><th scope="col">Description</th><th scope="col">Query parameters</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /api/v1/endpoints</code></td><td>List all scored endpoints</td><td><code>provider</code>, <code>lane</code>, <code>max_score</code>, <code>q</code></td></tr>
+              <tr><td><code>GET /api/v1/endpoints/{{id}}</code></td><td>Full dossier record + ledger for one endpoint</td><td>none</td></tr>
+              <tr><td><code>GET /api/v1/providers</code></td><td>Provider summary with endpoint counts and best/worst scores</td><td>none</td></tr>
+              <tr><td><code>GET /api/v1/scale</code></td><td>The ZDR Scale v1.0 definitions, flags, and evidence grades</td><td>none</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="clause-block"><code>curl -s "https://zdr.dev/api/v1/endpoints?max_score=1.0"
+curl -s "https://zdr.dev/api/v1/endpoints/openai-api-zdr"
+curl -s "https://zdr.dev/api/v1/providers"
+curl -s "https://zdr.dev/api/v1/scale"</code></pre>
+      </section>
+
+      <section class="prose" aria-labelledby="mcp-h">
+        <h2 id="mcp-h">Remote MCP Server (<code>POST /mcp</code>)</h2>
+        <p>Connect AI agents and IDEs directly to the live registry over Streamable HTTP JSON-RPC 2.0 at <code>https://zdr.dev/mcp</code>. Read-only, no authentication required.</p>
+        <ul>
+          <li><code>list_endpoints</code>: filter by <code>provider</code>, <code>lane</code>, or <code>max_score</code>.</li>
+          <li><code>get_endpoint</code>: fetch a full dossier and ledger by <code>id</code>.</li>
+          <li><code>search</code>: keyword search across provider, scope, posture, and carve-outs.</li>
+          <li><code>get_scale</code>: fetch The ZDR Scale v1.0 levels, flags, and evidence grades.</li>
+        </ul>
+        <pre class="clause-block"><code>curl -s -X POST https://zdr.dev/mcp \\
+  -H "content-type: application/json" \\
+  -d '{{"jsonrpc":"2.0","id":1,"method":"tools/list"}}'
+
+curl -s -X POST https://zdr.dev/mcp \\
+  -H "content-type: application/json" \\
+  -d '{{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{{"name":"get_endpoint","arguments":{{"id":"bedrock-none-mode"}}}}}}'</code></pre>
+      </section>
+
+      <section class="prose" aria-labelledby="badges-h">
+        <h2 id="badges-h">Embeddable SVG Badges</h2>
+        <p>Every endpoint has a live SVG badge at <code>https://zdr.dev/badge/{{id}}.svg</code> displaying its Scale score, flags, evidence grade, and last-verified date.</p>
+        <p><img src="/badge/bedrock-none-mode.svg" alt="AWS Bedrock mode:none badge" height="22"> <img src="/badge/openai-api-zdr.svg" alt="OpenAI ZDR badge" height="22"> <img src="/badge/openai-api-default.svg" alt="OpenAI default badge" height="22"></p>
+        <pre class="clause-block"><code>[![zdr.dev score](https://zdr.dev/badge/openai-api-zdr.svg)](https://zdr.dev/e/openai-api-zdr)</code></pre>
+      </section>
+
+      <section class="prose" aria-labelledby="raw-h">
+        <h2 id="raw-h">Bulk feeds</h2>
+        <ul>
+          <li>Full JSON snapshot: <a href="/registry.json"><code>https://zdr.dev/registry.json</code></a></li>
+          <li>LLM index: <a href="/llms.txt"><code>https://zdr.dev/llms.txt</code></a> and <a href="/llms-full.txt"><code>https://zdr.dev/llms-full.txt</code></a></li>
+          <li>Policy changelog Atom feed: <a href="/feed.xml"><code>https://zdr.dev/feed.xml</code></a></li>
+        </ul>
+      </section>
+    </article>"""
+
+    title = "zdr.dev API, Remote MCP Server & Live SVG Badges | zdr.dev"
+    desc = "Read-only v1 JSON API, remote MCP endpoint (/mcp), and embeddable SVG badges for the zdr.dev AI zero data retention registry."
+    canon = f"{SITE_URL}/api"
+    ld = (
+        '<script type="application/ld+json">'
+        + json.dumps({
+            "@context": "https://schema.org",
+            "@graph": [
+                org_node_fn(),
+                {
+                    "@type": "WebPage",
+                    "@id": canon + "#webpage",
+                    "url": canon,
+                    "name": title,
+                    "description": desc,
+                    "dateModified": verified,
+                    "publisher": {"@id": f"{SITE_URL}/#organization"},
+                },
+                breadcrumb_ld_fn([
+                    ("zdr.dev", f"{SITE_URL}/"),
+                    ("API & MCP", canon),
+                ]),
+            ],
+        }, ensure_ascii=False)
+        + "<\/script>\n"
+    )
+    head = f'  <link rel="canonical" href="{canon}">\n' + ld
+    return page_fn(title, body, verified=verified, description=desc, extra_head=head)
