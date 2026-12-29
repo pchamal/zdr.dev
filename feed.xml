@@ -4,244 +4,244 @@
   <title>zdr.dev AI Data Retention Policy Changelog</title>
   <subtitle>Verified zero data retention (ZDR) policy updates and score changes across AI endpoints.</subtitle>
   <link href="https://zdr.dev/feed.xml" rel="self"/>
-  <link href="https://zdr.dev/changelog.html"/>
+  <link href="https://zdr.dev/changelog"/>
   <updated>2026-12-29T12:00:00Z</updated>
   <author><name>zdr.dev</name></author>
   <entry>
     <id>tag:zdr.dev,2026-12-29:together-zdr:2</id>
     <title>together/api · zdr on (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/together-zdr.html"/>
+    <link href="https://zdr.dev/e/together-zdr"/>
     <updated>2026-12-29T12:00:00Z</updated>
     <summary>No score change. Together's ZDR page replaced 'Fine-tuning files stay stored until you delete them' with 'Fine-tuning and calibration files are deleted 90 days after they were last used: uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job. You can also delete them earlier. Deleting a file removes its contents, and Together keeps its record, including its ID, filename, and deletion date.' Uploaded files now have a bounded lifetime instead of indefinite storage. Files remain a customer-directed stateful feature outside the inference path, so this stays inside flag f and does not move the 1.0 score.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-28:alibaba-qwen-model-studio:1</id>
     <title>alibaba/qwen · model studio (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/alibaba-qwen-model-studio.html"/>
+    <link href="https://zdr.dev/e/alibaba-qwen-model-studio"/>
     <updated>2026-12-28T12:00:00Z</updated>
     <summary>3.0 (f) B to 2.0 (s,f) B. Alibaba published a Model Studio Data Retention Policy (in-page update 2026-12-22) and on 2026-12-28 the privacy notice began linking to it. Default inference prompts and responses are 'retained for no more than 30 days', extendable where required by law or for service security. A defined window under 90 days fits Bounded retention (2.0). Flag s added: content judged non-compliant by content security review is retained for up to 2 years.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:z-ai-api:1</id>
     <title>z.ai/api · international (ZDR 3.0)</title>
-    <link href="https://zdr.dev/e/z-ai-api.html"/>
+    <link href="https://zdr.dev/e/z-ai-api"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>1.0 (s) A to 3.0 (s) A; lane zdr to api-default. The DPA and Additional Terms (updated 2026-12-05, observed 2026-12-07) no longer say API inputs and outputs are not saved on servers. Z.ai now retains API inputs and outputs as necessary to provide the API, address abuse, fraud, security incidents, or policy violations, comply with law, or address feedback or troubleshooting requests. No retention window is stated. Training is limited to abuse prevention, safety and security, improving safety mechanisms, and feedback or troubleshooting. Graded 3.0 rather than 4.0 because general model training remains prohibited; the limited training exceptions are recorded here. ZDR now requires a separate written agreement.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:xai-zdr:1</id>
     <title>xai/api · zdr toggled (ZDR 0.5)</title>
-    <link href="https://zdr.dev/e/xai-zdr.html"/>
+    <link href="https://zdr.dev/e/xai-zdr"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. The security FAQ renamed the default endpoint to the global endpoint and moved hostnames from api.x.ai to api.grok.com (observed 2026-12-18). Processing-region terms and retention are unchanged. The FAQ recovered on 2026-12-03 after a fetch failure on 2026-12-02.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:xai-default:1</id>
     <title>xai/api · default (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/xai-default.html"/>
+    <link href="https://zdr.dev/e/xai-default"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. The security FAQ renamed the default endpoint to the global endpoint and moved hostnames from api.x.ai to api.grok.com (observed 2026-12-18). Processing-region terms and retention are unchanged. The FAQ recovered on 2026-12-03 after a fetch failure on 2026-12-02.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:vertex-geap:2</id>
     <title>google/vertex · geap (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/vertex-geap.html"/>
+    <link href="https://zdr.dev/e/vertex-geap"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Scope narrowed to exclude the listed Advanced AI and frontier models, which have separate default logging. OpenAI GPT Astra, Sol, Terra, and Luna flagship models log prompts, file inputs, and responses for up to 30 days by default unless the project has provider-approved ZDR. Google-managed Claude Opus 5.6, Fable, Mythos, and CVP-enabled Claude models log up to 30 days by default. Google frontier models in scope now include Gemini Helium and Gemini Helium for cyber. Google states model providers don't access customer prompts and responses unless the customer chooses to share them. The base endpoint keeps 1.0; the excluded model classes are not graded by this row.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:together-zdr:1</id>
     <title>together/api · zdr on (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/together-zdr.html"/>
+    <link href="https://zdr.dev/e/together-zdr"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>0.5 (f) B to 1.0 (f) B. On 2026-12-22 Together's ZDR page said: 'Together processes prompts and model responses in volatile memory and doesn't write them to persistent storage. To speed up later inference requests, Together can cache intermediate computations derived from your prompts in memory or on disk for up to 24 hours.' A disk cache is a durable write, so the endpoint no longer meets architectural ZDR (0.5). Together still commits not to store prompts and model responses, with the cache as a typed stateful carve-out, which fits 1.0 with f. Also recorded: new organizations start with ZDR on; batch inference files are kept for 7 days; ZDR covers dedicated model inference.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:together-default:2</id>
     <title>together/api · prompt storage on (ZDR 3.0)</title>
-    <link href="https://zdr.dev/e/together-default.html"/>
+    <link href="https://zdr.dev/e/together-default"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. New organizations start with ZDR on and prompt storage off (observed 2026-11-23). This row now describes only organizations with prompt storage on, which still store prompts and responses with no published retention window, so it keeps 3.0. The docs do not say whether existing organizations were migrated. Removed the earlier US geo-specific inference note because that text is no longer on the cited privacy page.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:perplexity-api:1</id>
     <title>perplexity/api · chat completions (ZDR 0.5)</title>
-    <link href="https://zdr.dev/e/perplexity-api.html"/>
+    <link href="https://zdr.dev/e/perplexity-api"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Recorded that the Embeddings API applies ZDR by default, as an exception to Perplexity's statement that ZDR is otherwise available only to eligible customers under a written agreement. This row covers Chat Completions / Sonar API. Also noted that Perplexity API models generally apply machine-readable watermarking or Content Credentials under the EU AI Act, which does not change retention.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:openrouter-zdr:2</id>
     <title>openrouter/api · zdr, self-serve default (ZDR 3.0)</title>
-    <link href="https://zdr.dev/e/openrouter-zdr.html"/>
+    <link href="https://zdr.dev/e/openrouter-zdr"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. OpenRouter renamed the display name of the xAI model group from SpaceXAI to SpaceXSI (observed 2026-11-20); the API field remains enforce_zdr_xai. Retention behavior was unchanged.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:openrouter-zdr:1</id>
     <title>openrouter/api · zdr, self-serve default (ZDR 3.0)</title>
-    <link href="https://zdr.dev/e/openrouter-zdr.html"/>
+    <link href="https://zdr.dev/e/openrouter-zdr"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>ZDR now 'no routine storage ... apart from the CSAM exception'. New Safety Retention tier: 'OpenRouter or a provider may retain prompts and responses from any request, whether flagged or not, only to detect, investigate, and prevent abuse.' 'If you haven't chosen, self-serve accounts allow Safety Retention and enterprise accounts use ZDR only.' Default zdr:true admits unflagged retention with no published window for non-Google endpoints; no training, so 3.0 with s. 0.5 (f,x) B to 3.0 (s,f,x) B; lane zdr to api-default. ZDR-only posture moves to openrouter-zdr-only. Approved by Pukar on 2026-11-05; published 2026-12-27.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:openrouter-default:2</id>
     <title>openrouter/api · default (ZDR 3.0)</title>
-    <link href="https://zdr.dev/e/openrouter-default.html"/>
+    <link href="https://zdr.dev/e/openrouter-default"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Safety Retention tiers (11-03) and BYOK Vertex ZDR declaration (11-05) do not move a 3.0 hop that already routes to retaining providers. Approved by Pukar on 2026-11-05; published 2026-12-27.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:openai-api-zdr:2</id>
     <title>openai/api · zdr org (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/openai-api-zdr.html"/>
+    <link href="https://zdr.dev/e/openai-api-zdr"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Updates observed 2026-11-11 through 2026-12-15: temporary application state for 2h and 8h background windows, hosted video temporary copies deleted after each read, updated image model compatibility, and the moved data residency guide. The 24-hour audio output state is recorded with its ZDR applicability unspecified. These are feature-specific stateful paths already covered by f. The OpenAI essay cited here became readable again on 2026-11-23 and remains the August 19, 2026 announcement.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:openai-api-default:2</id>
     <title>openai/api · default (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/openai-api-default.html"/>
+    <link href="https://zdr.dev/e/openai-api-default"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Updates observed 2026-11-11 through 2026-12-15: audio output application state extended from 1 hour to up to 24 hours; Chat Completions store default follows project API call logging and does not change abuse monitoring; hosted video temporary copy disclosed; background mode wording clarified; data residency moved to a separate guide, which dropped the earlier regional ZDR prerequisites. Default abuse monitoring remains up to 30 days.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:nodecode-cyber-v1:1</id>
     <title>nodecode/api · cyber v1 (ZDR 0.5)</title>
-    <link href="https://zdr.dev/e/nodecode-cyber-v1.html"/>
+    <link href="https://zdr.dev/e/nodecode-cyber-v1"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Updated hosting and location wording. Nodecode dropped the earlier EU and US pool description (2026-12-21), then changed 'our own hardware in Europe' to servers it owns or rents in the EU and removed some Europe-specific processing statements (2026-12-24). Memory-only retention claims are unchanged, so the endpoint keeps 0.5 (f) with evidence C. Rented servers alone do not establish that another party receives prompt content, so no subprocessor flag was added. Also recorded referral and attribution data added to the privacy policy on 2026-12-10; this is website and account data, not prompt content.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:moonshot-kimi-api:1</id>
     <title>moonshot/kimi-api · first-party (ZDR 4.0)</title>
-    <link href="https://zdr.dev/e/moonshot-kimi-api.html"/>
+    <link href="https://zdr.dev/e/moonshot-kimi-api"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. The cited privacy policy was replaced (updated 2026-11-25, observed 2026-11-26). It is now a general Kimi privacy policy operated by NOVASCENT PRIVATE LIMITED, applying to Open Platform to the extent Kimi processes personal information as a controller, and not to processing on behalf of enterprise customers. It still describes training on user content, with a request-based opt-out, and purpose-based retention with no named storage country. The API help page, which previously said API data is not used for training, now shows the help search page and could not be rechecked. Kept 4.0 because the published policy still allows training on user content.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:mistral-zdr:3</id>
     <title>mistral/api · zdr approved (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/mistral-zdr.html"/>
+    <link href="https://zdr.dev/e/mistral-zdr"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. ZDR is now documented as available on pay-as-you-go (previously paid plans). Public Preview models join Labs models as excluded from ZDR. /v1/responses and /v1/responses/input_tokens were added to the stateless endpoints ZDR covers.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:mistral-zdr:2</id>
     <title>mistral/api · zdr approved (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/mistral-zdr.html"/>
+    <link href="https://zdr.dev/e/mistral-zdr"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Corrects the 2026-11-02 note: send-traces no longer says tracing is off by default. Now: 'Workflows and Managed Agents send traces by default.' Managed Agents: 'on by default in the Agents SDK worker; AGENTS_SDK_STUDIO_TRACING_ENABLED=0 turns it off'. ZDR page excludes 'Traces sent to Studio Observability'. Feature-scoped stateful path with client-side redaction by default and an org-wide off switch; kept inside f. Approved by Pukar on 2026-11-05; published 2026-12-27.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:mistral-default:1</id>
     <title>mistral/api · default (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/mistral-default.html"/>
+    <link href="https://zdr.dev/e/mistral-default"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. ZDR is now documented as available on pay-as-you-go (previously paid plans), and Public Preview models are excluded from ZDR along with Labs models. /v1/responses and /v1/responses/input_tokens were added to the endpoints ZDR covers. Default retention is unchanged.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:gemini-api-paid:2</id>
     <title>google/gemini-api · paid tier (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/gemini-api-paid.html"/>
+    <link href="https://zdr.dev/e/gemini-api-paid"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Recorded Gemini 4 durable implicit cache (up to 12 hours), the keyed prefix hash from 2027-01-12 (up to 48 hours), Managed Agents without ZDR, the current opt-in Contributor Tier and its regional restriction, and who can toggle logging. Default paid-tier retention remains bounded, and the additional paths are covered by f.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:fireworks-open-models:1</id>
     <title>fireworks/api · open models (ZDR 0.5)</title>
-    <link href="https://zdr.dev/e/fireworks-open-models.html"/>
+    <link href="https://zdr.dev/e/fireworks-open-models"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Added the Batch API exclusion. Account admins (previously enterprise account admins) can turn on the Zero Data Retention policy. For platform maintenance, Fireworks may duplicate a request to two servers that both meet the same ZDR requirements, and may keep intermediate results in volatile memory only for up to 5 minutes when failures require retries. Processing remains volatile-memory only.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:cloudflare-workers-ai:1</id>
     <title>cloudflare/workers-ai (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/cloudflare-workers-ai.html"/>
+    <link href="https://zdr.dev/e/cloudflare-workers-ai"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>Page updated Oct 16, 2026 adds a ZDR commitment: 'For standard inference requests that do not invoke a stateful feature, Cloudflare does not retain inputs or outputs after they are no longer needed to process the request and deliver the response, subject to the limited exceptions below.' Closes the seed gap (no deletion window). Policy promise, not an architectural statement, and stateful features are not blocked, so 1.0 not 0.5. Stateful carve-outs keep f. 3.0 (f) B to 1.0 (f) B; lane api-default to zdr. Approved by Pukar on 2026-11-05; published 2026-12-27.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:bedrock-none-mode:2</id>
     <title>aws/bedrock · mode:none (ZDR 0.5)</title>
-    <link href="https://zdr.dev/e/bedrock-none-mode.html"/>
+    <link href="https://zdr.dev/e/bedrock-none-mode"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Updates observed 2026-11-10 through 2026-12-22. Mode none now states an exception for content flagged as potential CSAM; CSAM statutory duties are part of the universal floor, so no flag is added. Models requiring retention remain unavailable under none unless a trusted access program makes none available. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review or legacy provider_data_share unless approved for ZDR; GPT-6 Cyber and GPT-6.2 Cyber have no ZDR. Recorded OpenAI ZDR preview, separate settings per Bedrock endpoint, and project-level settings.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:bedrock-none-mode:1</id>
     <title>aws/bedrock · mode:none (ZDR 0.5)</title>
-    <link href="https://zdr.dev/e/bedrock-none-mode.html"/>
+    <link href="https://zdr.dev/e/bedrock-none-mode"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Claude subsection now: 'ZDR for Claude models that require data retention is granted to customers who are eligible for the Enterprise Frontier Safeguards program.' Previously managed by Anthropic. Endpoint scope already excludes retention-requiring models; wording tightened. Approved by Pukar on 2026-11-05; published 2026-12-27.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:azure-openai-foundry:1</id>
     <title>microsoft/azure-openai · foundry (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/azure-openai-foundry.html"/>
+    <link href="https://zdr.dev/e/azure-openai-foundry"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Modified Abuse Monitoring continues for customers with an existing approval on models made available before 2027-01-15. Models first made available on or after 2027-01-15 will not have Modified Abuse Monitoring and will follow Microsoft's still-undefined updated approach, including for existing approvals. The earlier 30-day notice promise and named model list were removed on 2026-12-16. Also recorded service-managed Responses API storage and its encryption. Current Modified Abuse Monitoring behavior is unchanged, so the score holds for the models still covered.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-27:anthropic-covered-models:1</id>
     <title>anthropic/claude-covered · all platforms (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/anthropic-covered-models.html"/>
+    <link href="https://zdr.dev/e/anthropic-covered-models"/>
     <updated>2026-12-27T12:00:00Z</updated>
     <summary>No score change. Scope expanded to Fable and Mythos 5, 5.1, and 5.2 (2026-11-10) and Claude Opus 5.6 (2026-12-22). Covered models still retain prompts and outputs for 30 days by default. Eligible enterprises can keep Legacy ZDR for Claude Opus 5.6 only for internal use and products whose users can't prompt Claude; on Bedrock and Google Cloud that requires Opus 5.6 ZDR to be active. Enterprise Frontier Safeguards (EFS) is in public beta for eligible Fable customers and is described as compatible with ZDR, but the article does not describe EFS data handling. The base row keeps 2.0 because these exceptions are limited. Bedrock wording corrected: AWS states it doesn't share content with model providers under any mode.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-09:deepseek-api-firstparty:1</id>
     <title>deepseek/api · first-party (ZDR 4.0)</title>
-    <link href="https://zdr.dev/e/deepseek-api-firstparty.html"/>
+    <link href="https://zdr.dev/e/deepseek-api-firstparty"/>
     <updated>2026-12-09T12:00:00Z</updated>
     <summary>No score change. Added the Open Platform Privacy Policy (zh-CN; published 2026-11-04, effective 2026-11-11), the API-specific policy, as a source. Section 7.2: inputs and outputs submitted through the Open Platform may be used to develop, train, evaluate and improve models unless otherwise agreed in writing, after encryption processing and de-identification; no API opt-out is described. Retention is purpose-based, with network logs kept at least 6 months; storage is in the PRC. The context caching guide says the disk cache is enabled by default and cleared 'usually within a few hours to a few days'. The general en-US policy is now labeled the consumer/app policy; the email opt-out and account-lifetime retention in the old note came from it. 4.0 (open intake) already fits. Prompted by a third-party tip.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-11-02:vertex-geap:1</id>
     <title>google/vertex · geap (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/vertex-geap.html"/>
+    <link href="https://zdr.dev/e/vertex-geap"/>
     <updated>2026-11-02T12:00:00Z</updated>
     <summary>No score change. The self-serve abuse-monitoring exception form is no longer documented. Cited page (updated 2026-10-30): 'Only customers whose use of Google Cloud is governed by the Google Cloud Platform Terms of Service are subject to prompt logging for abuse monitoring.' Abuse page: Master Agreement customers 'are exempt from prompt logging for this abuse monitoring by default.' The ZDR path is now contractual (Master Agreement), which fits 1.0. s, f, r unchanged.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-11-02:together-default:1</id>
     <title>together/api · prompt storage on (ZDR 3.0)</title>
-    <link href="https://zdr.dev/e/together-default.html"/>
+    <link href="https://zdr.dev/e/together-default"/>
     <updated>2026-11-02T12:00:00Z</updated>
     <summary>Docs contradict the seed: 'By default, Together stores the prompts you send and the responses models return, and may use them for product improvements.' Training stays a separate opt-in. No published deletion window, so 3.0 not 2.0. Passthrough on by default keeps x. 0.5 (x) C to 3.0 (x) B; lane zdr to api-default. ZDR posture moves to new row together-zdr.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-11-02:openrouter-default:1</id>
     <title>openrouter/api · default (ZDR 3.0)</title>
-    <link href="https://zdr.dev/e/openrouter-default.html"/>
+    <link href="https://zdr.dev/e/openrouter-default"/>
     <updated>2026-11-02T12:00:00Z</updated>
     <summary>No score change. Data-collection page: 'OpenRouter will screen inference requests, including ZDR traffic, for child sexual abuse material (CSAM) in flight.' and 'We share it only to deliver the service or meet legal duties, such as NCMEC reports.' CSAM duties sit in the universal floor. Google Safety Retention does not move a 3.0 hop that already routes to retaining providers.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-11-02:openai-api-zdr:1</id>
     <title>openai/api · zdr org (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/openai-api-zdr.html"/>
+    <link href="https://zdr.dev/e/openai-api-zdr"/>
     <updated>2026-11-02T12:00:00Z</updated>
     <summary>No score change. /v1/decisions now 'supports Zero Data Retention, Private Retention with PSP, and Safety Retention' and under PSP 'Flagged content and a sample of requests may be retained for automated safety review.' /v1/decisions is not a graded endpoint; PSP and Safety Retention downgrades are already priced in s and r.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-11-02:openai-api-default:1</id>
     <title>openai/api · default (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/openai-api-default.html"/>
+    <link href="https://zdr.dev/e/openai-api-default"/>
     <updated>2026-11-02T12:00:00Z</updated>
     <summary>No score change. Your-data page re-checked: abuse monitoring logs still 'retained for up to 30 days' by default. The sentence making extended prompt caching the default for non-ZDR orgs was removed; prompt caching remains GPU-local with a 24-hour expiry. /v1/decisions added with the same 30-day default.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-11-02:mistral-zdr:1</id>
     <title>mistral/api · zdr approved (ZDR 1.0)</title>
-    <link href="https://zdr.dev/e/mistral-zdr.html"/>
+    <link href="https://zdr.dev/e/mistral-zdr"/>
     <updated>2026-11-02T12:00:00Z</updated>
     <summary>No score change. ZDR page now lists 'Traces sent to Studio Observability' as out of scope. Send-traces doc: 'Tracing is off by default. No traces are sent until you enable it for each source.' Customer-directed, opt-in stateful storage, already covered by f.</summary>
   </entry>
   <entry>
     <id>tag:zdr.dev,2026-11-02:gemini-api-paid:1</id>
     <title>google/gemini-api · paid tier (ZDR 2.0)</title>
-    <link href="https://zdr.dev/e/gemini-api-paid.html"/>
+    <link href="https://zdr.dev/e/gemini-api-paid"/>
     <updated>2026-11-02T12:00:00Z</updated>
     <summary>No score change. Logs policy now says: 'Logging is on by default for Interactions API calls, and for Generate Content API calls in projects created on or after October 26, 2026.' Logs are developer-owned, private to the project, default max 55 days, so retention stays bounded (2.0); covered by f. Also corrected zdr_path: the cited ZDR page directs guaranteed ZDR to Vertex AI and documents no per-project approval. Source URLs moved to aistudio.google.com/docs.</summary>
   </entry>

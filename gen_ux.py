@@ -123,7 +123,7 @@ def lane_strip(esc, chip, label_of, data: dict, ep: dict) -> str:
     logo = provider_logo_img(esc, provider, prefix="../", size=16, cls="lane-logo")
     items = []
     for sib in siblings:
-        href = f'{esc(sib["id"])}.html'
+        href = f'/e/{esc(sib["id"])}'
         current = sib["id"] == ep["id"]
         cls = "lane-item is-current" if current else "lane-item"
         aria = ' aria-current="page"' if current else ""
@@ -267,7 +267,7 @@ def coverage_section(esc, data: dict, *, chip_class=None, fmt_score=None) -> str
     items = []
     for p in providers:
         best = best_endpoint_for_provider(by_prov[p])
-        href = f'e/{esc(best["id"])}.html'
+        href = f'/e/{esc(best["id"])}'
         src = esc(provider_logo_src(provider_slug(p)))
         score = _fmt(best["score"])
         cls = _chip_cls(best["score"])

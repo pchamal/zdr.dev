@@ -22,8 +22,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 ## Endpoints
 
 ### aws/bedrock · mode:none (ZDR 0.5 · A)
-- URL: https://zdr.dev/e/bedrock-none-mode.html
-- Provider hub: https://zdr.dev/p/aws.html
+- URL: https://zdr.dev/e/bedrock-none-mode
+- Provider hub: https://zdr.dev/p/aws
 - Scope: Bedrock, data_retention_mode:none, non-covered models
 - Lane: zdr
 - Verified: 2026-12-29
@@ -33,8 +33,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
 
 ### fireworks/api · open models (ZDR 0.5 (f) · B)
-- URL: https://zdr.dev/e/fireworks-open-models.html
-- Provider hub: https://zdr.dev/p/fireworks-ai.html
+- URL: https://zdr.dev/e/fireworks-open-models
+- Provider hub: https://zdr.dev/p/fireworks-ai
 - Scope: open models
 - Lane: zdr
 - Verified: 2026-12-29
@@ -44,8 +44,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.fireworks.ai/guides/security_compliance/data_handling
 
 ### groq/api · zdr toggled (ZDR 0.5 · B)
-- URL: https://zdr.dev/e/groq-zdr.html
-- Provider hub: https://zdr.dev/p/groq.html
+- URL: https://zdr.dev/e/groq-zdr
+- Provider hub: https://zdr.dev/p/groq
 - Scope: ZDR toggled
 - Lane: zdr
 - Verified: 2026-12-29
@@ -55,8 +55,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://console.groq.com/docs/your-data
 
 ### openrouter/api · zdr only (ZDR 0.5 (f,x) · B)
-- URL: https://zdr.dev/e/openrouter-zdr-only.html
-- Provider hub: https://zdr.dev/p/openrouter.html
+- URL: https://zdr.dev/e/openrouter-zdr-only
+- Provider hub: https://zdr.dev/p/openrouter
 - Scope: hop, zdr enforced, account set to ZDR only (enterprise default)
 - Lane: zdr
 - Verified: 2026-12-29
@@ -66,8 +66,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://openrouter.ai/docs/guides/features/zdr, https://openrouter.ai/docs/guides/privacy/data-collection
 
 ### perplexity/api · chat completions (ZDR 0.5 · B)
-- URL: https://zdr.dev/e/perplexity-api.html
-- Provider hub: https://zdr.dev/p/perplexity.html
+- URL: https://zdr.dev/e/perplexity-api
+- Provider hub: https://zdr.dev/p/perplexity
 - Scope: Chat Completions / Sonar API
 - Lane: zdr
 - Verified: 2026-12-29
@@ -76,8 +76,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.perplexity.ai/docs/resources/privacy-security
 
 ### xai/api · zdr toggled (ZDR 0.5 (r) · B)
-- URL: https://zdr.dev/e/xai-zdr.html
-- Provider hub: https://zdr.dev/p/xai.html
+- URL: https://zdr.dev/e/xai-zdr
+- Provider hub: https://zdr.dev/p/xai
 - Scope: ZDR toggled
 - Lane: zdr
 - Verified: 2026-12-29
@@ -86,8 +86,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.x.ai/developers/faq/security
 
 ### cerebras/api · inference (ZDR 0.5 · C)
-- URL: https://zdr.dev/e/cerebras.html
-- Provider hub: https://zdr.dev/p/cerebras.html
+- URL: https://zdr.dev/e/cerebras
+- Provider hub: https://zdr.dev/p/cerebras
 - Scope: inference API
 - Lane: zdr
 - Verified: 2026-12-29
@@ -96,8 +96,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data
 
 ### nodecode/api · cyber v1 (ZDR 0.5 (f) · C)
-- URL: https://zdr.dev/e/nodecode-cyber-v1.html
-- Provider hub: https://zdr.dev/p/nodecode.html
+- URL: https://zdr.dev/e/nodecode-cyber-v1
+- Provider hub: https://zdr.dev/p/nodecode
 - Scope: Cyber v1
 - Lane: zdr
 - Verified: 2026-12-29
@@ -107,8 +107,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://nodecode.ai/zero-data-retention, https://nodecode.ai/eu-llm-api, https://nodecode.ai/privacy, https://nodecode.ai/terms
 
 ### anthropic/api · zdr org, non-covered (ZDR 1.0 (s,f,r) · A)
-- URL: https://zdr.dev/e/anthropic-api-zdr-noncovered.html
-- Provider hub: https://zdr.dev/p/anthropic.html
+- URL: https://zdr.dev/e/anthropic-api-zdr-noncovered
+- Provider hub: https://zdr.dev/p/anthropic
 - Scope: ZDR org, non-covered models
 - Lane: zdr
 - Verified: 2026-12-29
@@ -117,8 +117,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to
 
 ### openai/api · zdr org (ZDR 1.0 (s,f,r) · A)
-- URL: https://zdr.dev/e/openai-api-zdr.html
-- Provider hub: https://zdr.dev/p/openai.html
+- URL: https://zdr.dev/e/openai-api-zdr
+- Provider hub: https://zdr.dev/p/openai
 - Scope: first-party API, ZDR approved
 - Lane: zdr
 - Verified: 2026-12-29
@@ -127,8 +127,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://developers.openai.com/api/docs/guides/your-data, https://openai.com/index/offering-zero-data-retention-for-frontier-models/, https://developers.openai.com/api/docs/guides/data-residency, https://developers.openai.com/api/docs/guides/background
 
 ### alibaba/qwen · model studio zdr (ZDR 1.0 (s,f,r) · B)
-- URL: https://zdr.dev/e/alibaba-qwen-model-studio-zdr.html
-- Provider hub: https://zdr.dev/p/alibaba.html
+- URL: https://zdr.dev/e/alibaba-qwen-model-studio-zdr
+- Provider hub: https://zdr.dev/p/alibaba
 - Scope: Qwen / Model Studio API, international site, workspace with ZDR enabled, ZDR-supported models
 - Lane: zdr
 - Verified: 2026-12-29
@@ -138,8 +138,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://www.alibabacloud.com/help/en/model-studio/data-retention-policy, https://www.alibabacloud.com/help/en/model-studio/privacy-notice
 
 ### cloudflare/workers-ai (ZDR 1.0 (f) · B)
-- URL: https://zdr.dev/e/cloudflare-workers-ai.html
-- Provider hub: https://zdr.dev/p/cloudflare.html
+- URL: https://zdr.dev/e/cloudflare-workers-ai
+- Provider hub: https://zdr.dev/p/cloudflare
 - Scope: Workers AI API
 - Lane: zdr
 - Verified: 2026-12-29
@@ -148,8 +148,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://developers.cloudflare.com/workers-ai/platform/data-usage/
 
 ### cohere/api · zdr (ZDR 1.0 (s,r) · B)
-- URL: https://zdr.dev/e/cohere-zdr.html
-- Provider hub: https://zdr.dev/p/cohere.html
+- URL: https://zdr.dev/e/cohere-zdr
+- Provider hub: https://zdr.dev/p/cohere
 - Scope: SaaS API, ZDR approved
 - Lane: zdr
 - Verified: 2026-12-29
@@ -158,8 +158,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://cohere.com/enterprise-data-commitments
 
 ### google/vertex · geap (ZDR 1.0 (s,f,r) · B)
-- URL: https://zdr.dev/e/vertex-geap.html
-- Provider hub: https://zdr.dev/p/google.html
+- URL: https://zdr.dev/e/vertex-geap
+- Provider hub: https://zdr.dev/p/google
 - Scope: Vertex / Gemini Enterprise Agent Platform, excluding the Advanced AI and frontier models listed in carve-outs
 - Lane: enterprise
 - Verified: 2026-12-29
@@ -169,8 +169,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention, https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring
 
 ### microsoft/azure-openai · foundry (ZDR 1.0 (s,f,h,r) · B)
-- URL: https://zdr.dev/e/azure-openai-foundry.html
-- Provider hub: https://zdr.dev/p/microsoft.html
+- URL: https://zdr.dev/e/azure-openai-foundry
+- Provider hub: https://zdr.dev/p/microsoft
 - Scope: Azure OpenAI / Foundry, modified abuse monitoring (models made available before 2027-01-15 for existing approvals)
 - Lane: enterprise
 - Verified: 2026-12-29
@@ -180,8 +180,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
 
 ### mistral/api · zdr approved (ZDR 1.0 (f) · B)
-- URL: https://zdr.dev/e/mistral-zdr.html
-- Provider hub: https://zdr.dev/p/mistral.html
+- URL: https://zdr.dev/e/mistral-zdr
+- Provider hub: https://zdr.dev/p/mistral
 - Scope: ZDR approved
 - Lane: zdr
 - Verified: 2026-12-29
@@ -191,8 +191,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.mistral.ai/admin/monitor-comply/zero-data-retention, https://docs.mistral.ai/studio/observability/traces/send-traces
 
 ### together/api · zdr on (ZDR 1.0 (f) · B)
-- URL: https://zdr.dev/e/together-zdr.html
-- Provider hub: https://zdr.dev/p/together-ai.html
+- URL: https://zdr.dev/e/together-zdr
+- Provider hub: https://zdr.dev/p/together-ai
 - Scope: serverless and dedicated inference with org ZDR (prompt storage off; default for new organizations)
 - Lane: zdr
 - Verified: 2026-12-29
@@ -202,8 +202,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.together.ai/docs/zero-data-retention, https://docs.together.ai/docs/privacy-and-security
 
 ### anthropic/claude-covered · all platforms (ZDR 2.0 (s,h) · A)
-- URL: https://zdr.dev/e/anthropic-covered-models.html
-- Provider hub: https://zdr.dev/p/anthropic.html
+- URL: https://zdr.dev/e/anthropic-covered-models
+- Provider hub: https://zdr.dev/p/anthropic
 - Scope: Fable 5 / 5.1 / 5.2, Mythos 5 / 5.1 / 5.2, and Claude Opus 5.6, all platforms
 - Lane: enterprise
 - Verified: 2026-12-29
@@ -213,8 +213,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models, https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
 
 ### alibaba/qwen · model studio (ZDR 2.0 (s,f) · B)
-- URL: https://zdr.dev/e/alibaba-qwen-model-studio.html
-- Provider hub: https://zdr.dev/p/alibaba.html
+- URL: https://zdr.dev/e/alibaba-qwen-model-studio
+- Provider hub: https://zdr.dev/p/alibaba
 - Scope: Qwen / Model Studio API
 - Lane: api-default
 - Verified: 2026-12-29
@@ -224,8 +224,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://www.alibabacloud.com/help/en/model-studio/privacy-notice, https://www.alibabacloud.com/help/en/model-studio/data-retention-policy, https://www.alibabacloud.com/help/en/model-studio/faq-about-alibaba-cloud-model-studio
 
 ### anthropic/api · default (ZDR 2.0 (s) · B)
-- URL: https://zdr.dev/e/anthropic-api-default.html
-- Provider hub: https://zdr.dev/p/anthropic.html
+- URL: https://zdr.dev/e/anthropic-api-default
+- Provider hub: https://zdr.dev/p/anthropic
 - Scope: first-party API, default
 - Lane: api-default
 - Verified: 2026-12-29
@@ -235,8 +235,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
 
 ### google/gemini-api · paid tier (ZDR 2.0 (f,h) · B)
-- URL: https://zdr.dev/e/gemini-api-paid.html
-- Provider hub: https://zdr.dev/p/google.html
+- URL: https://zdr.dev/e/gemini-api-paid
+- Provider hub: https://zdr.dev/p/google
 - Scope: Gemini Developer API, paid tier
 - Lane: api-default
 - Verified: 2026-12-29
@@ -246,8 +246,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://aistudio.google.com/docs/zdr, https://aistudio.google.com/docs/logs-policy
 
 ### groq/api · default (ZDR 2.0 · B)
-- URL: https://zdr.dev/e/groq-default.html
-- Provider hub: https://zdr.dev/p/groq.html
+- URL: https://zdr.dev/e/groq-default
+- Provider hub: https://zdr.dev/p/groq
 - Scope: first-party API, default
 - Lane: api-default
 - Verified: 2026-12-29
@@ -257,8 +257,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://console.groq.com/docs/your-data
 
 ### mistral/api · default (ZDR 2.0 (f) · B)
-- URL: https://zdr.dev/e/mistral-default.html
-- Provider hub: https://zdr.dev/p/mistral.html
+- URL: https://zdr.dev/e/mistral-default
+- Provider hub: https://zdr.dev/p/mistral
 - Scope: first-party API, default
 - Lane: api-default
 - Verified: 2026-12-29
@@ -268,8 +268,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.mistral.ai/admin/monitor-comply/zero-data-retention
 
 ### openai/api · default (ZDR 2.0 (f,h) · B)
-- URL: https://zdr.dev/e/openai-api-default.html
-- Provider hub: https://zdr.dev/p/openai.html
+- URL: https://zdr.dev/e/openai-api-default
+- Provider hub: https://zdr.dev/p/openai
 - Scope: first-party API, default
 - Lane: api-default
 - Verified: 2026-12-29
@@ -279,8 +279,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://developers.openai.com/api/docs/guides/your-data, https://developers.openai.com/api/docs/guides/data-residency
 
 ### replicate/api · predictions (ZDR 2.0 (f) · B)
-- URL: https://zdr.dev/e/replicate-api.html
-- Provider hub: https://zdr.dev/p/replicate.html
+- URL: https://zdr.dev/e/replicate-api
+- Provider hub: https://zdr.dev/p/replicate
 - Scope: Predictions API, not the web UI
 - Lane: api-default
 - Verified: 2026-12-29
@@ -289,8 +289,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://replicate.com/docs/topics/predictions/data-retention
 
 ### xai/api · default (ZDR 2.0 · B)
-- URL: https://zdr.dev/e/xai-default.html
-- Provider hub: https://zdr.dev/p/xai.html
+- URL: https://zdr.dev/e/xai-default
+- Provider hub: https://zdr.dev/p/xai
 - Scope: first-party API, default
 - Lane: api-default
 - Verified: 2026-12-29
@@ -300,8 +300,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.x.ai/developers/faq/security
 
 ### z.ai/api · international (ZDR 3.0 (s) · A)
-- URL: https://zdr.dev/e/z-ai-api.html
-- Provider hub: https://zdr.dev/p/z-ai.html
+- URL: https://zdr.dev/e/z-ai-api
+- Provider hub: https://zdr.dev/p/z-ai
 - Scope: international Model API (api.z.ai), not mainland BigModel
 - Lane: api-default
 - Verified: 2026-12-29
@@ -311,8 +311,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.z.ai/legal-agreement/privacy-policy, https://docs.z.ai/legal-agreement/terms-of-use
 
 ### huggingface/inference · router (ZDR 3.0 (x) · B)
-- URL: https://zdr.dev/e/huggingface-inference-router.html
-- Provider hub: https://zdr.dev/p/huggingface.html
+- URL: https://zdr.dev/e/huggingface-inference-router
+- Provider hub: https://zdr.dev/p/huggingface
 - Scope: Inference Providers hop
 - Lane: api-default
 - Verified: 2026-12-29
@@ -321,8 +321,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://huggingface.co/docs/inference-providers/en/security
 
 ### openrouter/api · default (ZDR 3.0 (x) · B)
-- URL: https://zdr.dev/e/openrouter-default.html
-- Provider hub: https://zdr.dev/p/openrouter.html
+- URL: https://zdr.dev/e/openrouter-default
+- Provider hub: https://zdr.dev/p/openrouter
 - Scope: hop, default routing
 - Lane: api-default
 - Verified: 2026-12-29
@@ -332,8 +332,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://openrouter.ai/docs/guides/privacy/data-collection, https://openrouter.ai/docs/guides/features/zdr
 
 ### openrouter/api · zdr, self-serve default (ZDR 3.0 (s,f,x) · B)
-- URL: https://zdr.dev/e/openrouter-zdr.html
-- Provider hub: https://zdr.dev/p/openrouter.html
+- URL: https://zdr.dev/e/openrouter-zdr
+- Provider hub: https://zdr.dev/p/openrouter
 - Scope: hop, zdr enforced, self-serve default (Safety Retention allowed)
 - Lane: api-default
 - Verified: 2026-12-29
@@ -343,8 +343,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://openrouter.ai/docs/guides/features/zdr, https://openrouter.ai/docs/guides/privacy/data-collection
 
 ### together/api · prompt storage on (ZDR 3.0 (x) · B)
-- URL: https://zdr.dev/e/together-default.html
-- Provider hub: https://zdr.dev/p/together-ai.html
+- URL: https://zdr.dev/e/together-default
+- Provider hub: https://zdr.dev/p/together-ai
 - Scope: serverless, organizations with prompt storage on
 - Lane: api-default
 - Verified: 2026-12-29
@@ -354,8 +354,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://docs.together.ai/docs/privacy-and-security, https://docs.together.ai/docs/zero-data-retention
 
 ### meta/model-api (ZDR 3.0 · C)
-- URL: https://zdr.dev/e/meta-model-api.html
-- Provider hub: https://zdr.dev/p/meta.html
+- URL: https://zdr.dev/e/meta-model-api
+- Provider hub: https://zdr.dev/p/meta
 - Scope: Meta Model API
 - Lane: api-default
 - Verified: 2026-12-29
@@ -364,8 +364,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://developer.meta.com/ai/
 
 ### nvidia/api-catalog · trial (ZDR 4.0 (s,x) · A)
-- URL: https://zdr.dev/e/nvidia-api-catalog.html
-- Provider hub: https://zdr.dev/p/nvidia.html
+- URL: https://zdr.dev/e/nvidia-api-catalog
+- Provider hub: https://zdr.dev/p/nvidia
 - Scope: API Catalog / hosted NIM trial
 - Lane: api-default
 - Verified: 2026-12-29
@@ -374,8 +374,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf
 
 ### cohere/api · default (ZDR 4.0 (s,h,r,x) · B)
-- URL: https://zdr.dev/e/cohere-saas-default.html
-- Provider hub: https://zdr.dev/p/cohere.html
+- URL: https://zdr.dev/e/cohere-saas-default
+- Provider hub: https://zdr.dev/p/cohere
 - Scope: SaaS Platform API, default
 - Lane: api-default
 - Verified: 2026-12-29
@@ -385,8 +385,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://cohere.com/enterprise-data-commitments
 
 ### deepseek/api · first-party (ZDR 4.0 · B)
-- URL: https://zdr.dev/e/deepseek-api-firstparty.html
-- Provider hub: https://zdr.dev/p/deepseek.html
+- URL: https://zdr.dev/e/deepseek-api-firstparty
+- Provider hub: https://zdr.dev/p/deepseek
 - Scope: first-party API
 - Lane: api-default
 - Verified: 2026-12-29
@@ -396,8 +396,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html, https://api-docs.deepseek.com/guides/kv_cache, https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
 
 ### minimax/api · first-party (ZDR 4.0 (s) · B)
-- URL: https://zdr.dev/e/minimax-api.html
-- Provider hub: https://zdr.dev/p/minimax.html
+- URL: https://zdr.dev/e/minimax-api
+- Provider hub: https://zdr.dev/p/minimax
 - Scope: Open Platform first-party API
 - Lane: api-default
 - Verified: 2026-12-29
@@ -406,8 +406,8 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Sources: https://platform.minimax.io/protocol/terms-of-service, https://platform.minimax.io/protocol/privacy-policy
 
 ### moonshot/kimi-api · first-party (ZDR 4.0 (f) · B)
-- URL: https://zdr.dev/e/moonshot-kimi-api.html
-- Provider hub: https://zdr.dev/p/moonshot.html
+- URL: https://zdr.dev/e/moonshot-kimi-api
+- Provider hub: https://zdr.dev/p/moonshot
 - Scope: Kimi API, first-party
 - Lane: api-default
 - Verified: 2026-12-29

@@ -356,7 +356,7 @@ def dataset_ld(data: dict) -> dict:
             "scored on the ZDR Scale (4.0 open intake down to 0.0 sovereign), with exception flags, "
             "evidence grades, primary-source citations, and policy-change ledgers."
         ),
-        "url": f"{SITE_URL}/registry.html",
+        "url": f"{SITE_URL}/registry",
         "dateModified": verified,
         "creator": {"@id": f"{SITE_URL}/#organization"},
         "distribution": [
@@ -434,15 +434,15 @@ def what_is_zdr_page(data: dict, *, esc, page_fn, chip_fn, fmt_score_fn, label_o
         pslug = provider_slug(ep["provider"])
         table_rows.append(
             f'          <tr>'
-            f'<td><a href="e/{esc(ep["id"])}.html">{esc(label_of_fn(ep))}</a></td>'
-            f'<td><a href="p/{esc(pslug)}.html">{esc(ep["provider"])}</a></td>'
+            f'<td><a href="/e/{esc(ep["id"])}">{esc(label_of_fn(ep))}</a></td>'
+            f'<td><a href="/p/{esc(pslug)}">{esc(ep["provider"])}</a></td>'
             f'<td>{chip_fn(ep)}</td>'
             f'<td>{esc(lane_label_fn(ep.get("lane") or ""))}</td>'
             f'<td>{esc(latest_date_for_ep(ep, verified))}</td>'
             f'</tr>'
         )
     provider_pills = "\n".join(
-        f'        <li><a href="p/{esc(provider_slug(p))}.html">{esc(p)} ZDR ({len(eps)})</a></li>'
+        f'        <li><a href="/p/{esc(provider_slug(p))}">{esc(p)} ZDR ({len(eps)})</a></li>'
         for p, eps in providers.items()
     )
 
@@ -507,7 +507,7 @@ def what_is_zdr_page(data: dict, *, esc, page_fn, chip_fn, fmt_score_fn, label_o
 
     body = f"""    <article class="pillar-page">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">zdr.dev</a>
+        <a href="/">zdr.dev</a>
         <span aria-hidden="true">/</span>
         <span>What is ZDR?</span>
       </nav>
@@ -539,7 +539,7 @@ def what_is_zdr_page(data: dict, *, esc, page_fn, chip_fn, fmt_score_fn, label_o
             </tbody>
           </table>
         </div>
-        <p><a class="text-link" href="scale.html">Read the full ZDR Scale</a> · <a class="text-link" href="methodology.html">Read our methodology</a> · <a class="text-link" href="why.html">Read the position paper (Why ZDR)</a></p>
+        <p><a class="text-link" href="/scale">Read the full ZDR Scale</a> · <a class="text-link" href="/methodology">Read our methodology</a> · <a class="text-link" href="/why">Read the position paper (Why ZDR)</a></p>
       </section>
 
       <section aria-labelledby="zdr-live-table-h">
@@ -563,7 +563,7 @@ def what_is_zdr_page(data: dict, *, esc, page_fn, chip_fn, fmt_score_fn, label_o
         <ul class="provider-pill-list">
 {provider_pills}
         </ul>
-        <p>Side-by-side comparisons: <a href="compare/openai-vs-anthropic-zdr.html">OpenAI vs Anthropic ZDR</a> · <a href="compare/bedrock-vs-azure-vs-vertex-zdr.html">AWS Bedrock vs Azure OpenAI vs Vertex AI ZDR</a> · <a href="changelog.html">Daily policy changelog</a>.</p>
+        <p>Side-by-side comparisons: <a href="/compare/openai-vs-anthropic-zdr">OpenAI vs Anthropic ZDR</a> · <a href="/compare/bedrock-vs-azure-vs-vertex-zdr">AWS Bedrock vs Azure OpenAI vs Vertex AI ZDR</a> · <a href="/changelog">Daily policy changelog</a>.</p>
       </section>
 
       <section class="faq-section" aria-labelledby="zdr-faq-h">
@@ -571,7 +571,7 @@ def what_is_zdr_page(data: dict, *, esc, page_fn, chip_fn, fmt_score_fn, label_o
 {faq_html}
       </section>
 
-{alert_box_html(esc, endpoint_key="all", subject_label="AI provider", lead_href="contact.html?intent=review", lead_label="Request a provider review / vendor assessment")}
+{alert_box_html(esc, endpoint_key="all", subject_label="AI provider", lead_href="/contact?intent=review", lead_label="Request a provider review / vendor assessment")}
     </article>"""
 
     title = "What is Zero Data Retention (ZDR)? AI Scale & Guide | zdr.dev"
@@ -580,7 +580,7 @@ def what_is_zdr_page(data: dict, *, esc, page_fn, chip_fn, fmt_score_fn, label_o
         f"live scores across {len(ordered)} endpoints and {len(providers)} providers, and FAQs. Verified {ver_full}.",
         158,
     )
-    canon = f"{SITE_URL}/what-is-zdr.html"
+    canon = f"{SITE_URL}/what-is-zdr"
     extra_head = (
         f'  <link rel="canonical" href="{canon}">\n'
         f'  <meta property="og:title" content="{esc(title)}">\n'
@@ -664,7 +664,7 @@ def provider_hub_page(
         flags_txt = ",".join(ep.get("flags") or []) or "none"
         rows.append(
             f'          <tr>'
-            f'<td><a href="../e/{esc(ep["id"])}.html">{esc(label_of_fn(ep))}</a></td>'
+            f'<td><a href="/e/{esc(ep["id"])}">{esc(label_of_fn(ep))}</a></td>'
             f'<td>{chip_fn(ep)}</td>'
             f'<td>{esc(lane_label_fn(ep.get("lane") or ""))}</td>'
             f'<td><code>{esc(flags_txt)}</code></td>'
@@ -675,18 +675,18 @@ def provider_hub_page(
         zdr_path = ep.get("zdr_path") or "No separate approval path recorded."
         details_blocks.append(
             f'      <section class="hub-ep-card">\n'
-            f'        <h3><a href="../e/{esc(ep["id"])}.html">{esc(label_of_fn(ep))}</a> {chip_fn(ep)}</h3>\n'
+            f'        <h3><a href="/e/{esc(ep["id"])}">{esc(label_of_fn(ep))}</a> {chip_fn(ep)}</h3>\n'
             f'        <p>{esc(summary_fn(ep))}</p>\n'
             f'        <p class="dim"><strong>Carve-outs:</strong> {esc(carve)}</p>\n'
             f'        <p class="dim"><strong>Approval / setup:</strong> {esc(zdr_path)}</p>\n'
-            f'        <p><a class="text-link" href="../e/{esc(ep["id"])}.html">Open full dossier &amp; primary sources</a></p>\n'
+            f'        <p><a class="text-link" href="/e/{esc(ep["id"])}">Open full dossier &amp; primary sources</a></p>\n'
             f'      </section>'
         )
 
     related_comp = []
     for c in COMPARISONS:
         if provider in c["providers"]:
-            related_comp.append(f'<a href="../compare/{esc(c["slug"])}.html">{esc(c["h1"])}</a>')
+            related_comp.append(f'<a href="/compare/{esc(c["slug"])}">{esc(c["h1"])}</a>')
     comp_html = (
         f'<p>Related comparison: {" · ".join(related_comp)}</p>'
         if related_comp
@@ -712,12 +712,12 @@ def provider_hub_page(
     )
 
     logo = provider_logo_fn(esc, provider, prefix="../", size=28, cls="dossier-logo")
-    contact_href = f"../contact.html?provider={quote(provider)}&intent=review"
+    contact_href = f"/contact?provider={quote(provider)}&intent=review"
     body = f"""    <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../rankings.html">Rankings</a>
+        <a href="/rankings">Rankings</a>
         <span aria-hidden="true">/</span>
-        <a href="../registry.html">Registry</a>
+        <a href="/registry">Registry</a>
         <span aria-hidden="true">/</span>
         <span>{esc(provider)}</span>
       </nav>
@@ -761,11 +761,11 @@ def provider_hub_page(
 
 {alert_box_html(esc, endpoint_key=f"provider:{slug}", subject_label=provider, lead_href=contact_href, lead_label=f"Request a {provider} vendor assessment")}
 
-      <p class="notation-line">New to the scale? Read <a href="../what-is-zdr.html">What is ZDR?</a> · Track daily changes in the <a href="../changelog.html">changelog</a>.</p>
+      <p class="notation-line">New to the scale? Read <a href="/what-is-zdr">What is ZDR?</a> · Track daily changes in the <a href="/changelog">changelog</a>.</p>
     </article>"""
 
     desc = trim_meta(short_answer, 158)
-    canon = f"{SITE_URL}/p/{slug}.html"
+    canon = f"{SITE_URL}/p/{slug}"
     extra_head = (
         f'  <link rel="canonical" href="{canon}">\n'
         f'  <meta property="og:title" content="{esc(title_cand)}">\n'
@@ -785,7 +785,7 @@ def provider_hub_page(
             },
             breadcrumb_ld([
                 ("zdr.dev", f"{SITE_URL}/"),
-                ("Registry", f"{SITE_URL}/registry.html"),
+                ("Registry", f"{SITE_URL}/registry"),
                 (provider, canon),
             ]),
             faq_ld(faqs),
@@ -827,8 +827,8 @@ def comparison_page(
         carve = ep.get("carve_outs") or "None recorded."
         rows.append(
             f'          <tr>'
-            f'<td><a href="../e/{esc(ep["id"])}.html">{esc(label_of_fn(ep))}</a></td>'
-            f'<td><a href="../p/{esc(pslug)}.html">{esc(ep["provider"])}</a></td>'
+            f'<td><a href="/e/{esc(ep["id"])}">{esc(label_of_fn(ep))}</a></td>'
+            f'<td><a href="/p/{esc(pslug)}">{esc(ep["provider"])}</a></td>'
             f'<td>{chip_fn(ep)}</td>'
             f'<td>{esc(lane_label_fn(ep.get("lane") or ""))}</td>'
             f'<td><code>{esc(flags_txt)}</code></td>'
@@ -854,14 +854,14 @@ def comparison_page(
     )
 
     prov_links = " · ".join(
-        f'<a href="../p/{esc(provider_slug(p))}.html">{esc(p)} ZDR hub</a>'
+        f'<a href="/p/{esc(provider_slug(p))}">{esc(p)} ZDR hub</a>'
         for p in spec["providers"]
     )
     body = f"""    <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">zdr.dev</a>
+        <a href="/">zdr.dev</a>
         <span aria-hidden="true">/</span>
-        <a href="../what-is-zdr.html">What is ZDR?</a>
+        <a href="/what-is-zdr">What is ZDR?</a>
         <span aria-hidden="true">/</span>
         <span>{esc(spec["h1"])}</span>
       </nav>
@@ -893,10 +893,10 @@ def comparison_page(
 {faq_html}
       </section>
 
-{alert_box_html(esc, endpoint_key=f"compare:{spec['slug']}", subject_label="these providers'", lead_href="../contact.html?intent=review", lead_label="Request a vendor comparison assessment")}
+{alert_box_html(esc, endpoint_key=f"compare:{spec['slug']}", subject_label="these providers'", lead_href="/contact?intent=review", lead_label="Request a vendor comparison assessment")}
     </article>"""
 
-    canon = f"{SITE_URL}/compare/{spec['slug']}.html"
+    canon = f"{SITE_URL}/compare/{spec['slug']}"
     desc = trim_meta(spec["description"], 158)
     extra_head = (
         f'  <link rel="canonical" href="{canon}">\n'
@@ -917,7 +917,7 @@ def comparison_page(
             },
             breadcrumb_ld([
                 ("zdr.dev", f"{SITE_URL}/"),
-                ("What is ZDR?", f"{SITE_URL}/what-is-zdr.html"),
+                ("What is ZDR?", f"{SITE_URL}/what-is-zdr"),
                 (spec["h1"], canon),
             ]),
             faq_ld(faqs),
@@ -987,8 +987,8 @@ def changelog_page(data: dict, *, esc, page_fn, chip_parts_fn, chip_class_fn, fm
             items.append(
                 f'          <li class="changelog-item">'
                 f'<div class="changelog-head">'
-                f'<a href="e/{esc(ep["id"])}.html"><strong>{esc(label_of_fn(ep))}</strong></a> '
-                f'(<a href="p/{esc(pslug)}.html">{esc(ep["provider"])}</a>) '
+                f'<a href="/e/{esc(ep["id"])}"><strong>{esc(label_of_fn(ep))}</strong></a> '
+                f'(<a href="/p/{esc(pslug)}">{esc(ep["provider"])}</a>) '
                 f'{chip_html}{delta_txt}'
                 f'</div>'
                 f'<p>{esc(r["note"])}{src_html}</p>'
@@ -1004,14 +1004,14 @@ def changelog_page(data: dict, *, esc, page_fn, chip_parts_fn, chip_class_fn, fm
 
     body = f"""    <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">zdr.dev</a>
+        <a href="/">zdr.dev</a>
         <span aria-hidden="true">/</span>
         <span>Changelog</span>
       </nav>
       <h1 class="site-h1">AI Data Retention Policy Changelog</h1>
       <p class="site-sub">Verified policy-page changes, score updates, and new endpoints tracked on zdr.dev, newest first. Last verified {esc(ver_full)}. Subscribe via <a href="feed.xml">Atom feed (RSS)</a> or email below.</p>
 
-{alert_box_html(esc, endpoint_key="all", subject_label="any tracked AI provider's", lead_href="contact.html?intent=review", lead_label="Request a provider review")}
+{alert_box_html(esc, endpoint_key="all", subject_label="any tracked AI provider's", lead_href="/contact?intent=review", lead_label="Request a provider review")}
 
 {chr(10).join(groups_html)}
     </article>"""
@@ -1022,7 +1022,7 @@ def changelog_page(data: dict, *, esc, page_fn, chip_parts_fn, chip_class_fn, fm
         f"and new endpoint dossiers across {len(data['endpoints'])} endpoints. Last verified {ver_full}.",
         158,
     )
-    canon = f"{SITE_URL}/changelog.html"
+    canon = f"{SITE_URL}/changelog"
     extra_head = (
         f'  <link rel="canonical" href="{canon}">\n'
         f'  <meta property="og:title" content="{esc(title)}">\n'
@@ -1061,7 +1061,7 @@ def build_atom_feed(data: dict, *, label_of_fn, fmt_score_fn) -> str:
     entries = []
     for ev in events:
         ep = ev["ep"]
-        ep_url = f"{SITE_URL}/e/{ep['id']}.html"
+        ep_url = f"{SITE_URL}/e/{ep['id']}"
         entry_id = f"tag:zdr.dev,{ev['date']}:{ep['id']}:{ev['seq']}"
         title = f"{label_of_fn(ep)} (ZDR {fmt_score_fn(ev['score'])})"
         summary = ev["note"] or "Policy record verified."
@@ -1082,7 +1082,7 @@ def build_atom_feed(data: dict, *, label_of_fn, fmt_score_fn) -> str:
         "  <title>zdr.dev AI Data Retention Policy Changelog</title>\n"
         f"  <subtitle>Verified zero data retention (ZDR) policy updates and score changes across AI endpoints.</subtitle>\n"
         f'  <link href="{SITE_URL}/feed.xml" rel="self"/>\n'
-        f'  <link href="{SITE_URL}/changelog.html"/>\n'
+        f'  <link href="{SITE_URL}/changelog"/>\n'
         f"  <updated>{xml_escape(verified)}T12:00:00Z</updated>\n"
         "  <author><name>zdr.dev</name></author>\n"
         + "\n".join(entries)
@@ -1112,27 +1112,27 @@ def build_sitemap_xml(data: dict) -> str:
     providers = group_providers(data)
     urls: list[tuple[str, str]] = [
         (f"{SITE_URL}/", verified),
-        (f"{SITE_URL}/what-is-zdr.html", verified),
-        (f"{SITE_URL}/rankings.html", verified),
-        (f"{SITE_URL}/registry.html", verified),
-        (f"{SITE_URL}/changelog.html", verified),
-        (f"{SITE_URL}/why.html", verified),
-        (f"{SITE_URL}/scale.html", verified),
-        (f"{SITE_URL}/methodology.html", verified),
-        (f"{SITE_URL}/consulting.html", verified),
-        (f"{SITE_URL}/contact.html", verified),
-        (f"{SITE_URL}/subscribe.html", verified),
-        (f"{SITE_URL}/proxy.html", verified),
+        (f"{SITE_URL}/what-is-zdr", verified),
+        (f"{SITE_URL}/rankings", verified),
+        (f"{SITE_URL}/registry", verified),
+        (f"{SITE_URL}/changelog", verified),
+        (f"{SITE_URL}/why", verified),
+        (f"{SITE_URL}/scale", verified),
+        (f"{SITE_URL}/methodology", verified),
+        (f"{SITE_URL}/consulting", verified),
+        (f"{SITE_URL}/contact", verified),
+        (f"{SITE_URL}/subscribe", verified),
+        (f"{SITE_URL}/proxy", verified),
         (f"{SITE_URL}/registry.json", verified),
         (f"{SITE_URL}/feed.xml", verified),
     ]
     for c in COMPARISONS:
-        urls.append((f"{SITE_URL}/compare/{c['slug']}.html", verified))
+        urls.append((f"{SITE_URL}/compare/{c['slug']}", verified))
     for prov, eps in providers.items():
         p_ver = max(latest_date_for_ep(e, verified) for e in eps)
-        urls.append((f"{SITE_URL}/p/{provider_slug(prov)}.html", p_ver))
+        urls.append((f"{SITE_URL}/p/{provider_slug(prov)}", p_ver))
     for ep in sorted(data["endpoints"], key=lambda e: e["id"]):
-        urls.append((f"{SITE_URL}/e/{ep['id']}.html", latest_date_for_ep(ep, verified)))
+        urls.append((f"{SITE_URL}/e/{ep['id']}", latest_date_for_ep(ep, verified)))
 
     body = "\n".join(
         f"  <url><loc>{xml_escape(loc)}</loc><lastmod>{xml_escape(lm)}</lastmod></url>"
@@ -1151,15 +1151,15 @@ def build_llms_txt(data: dict, *, notation_fn, label_of_fn, summary_fn, pure_ord
     ordered = pure_order_fn(data["endpoints"])
     providers = group_providers(data)
     ep_lines = "\n".join(
-        f"- {label_of_fn(ep)} ({notation_fn(ep)}): {SITE_URL}/e/{ep['id']}.html"
+        f"- {label_of_fn(ep)} ({notation_fn(ep)}): {SITE_URL}/e/{ep['id']}"
         for ep in ordered
     )
     prov_lines = "\n".join(
-        f"- {p} ZDR ({len(eps)} endpoints): {SITE_URL}/p/{provider_slug(p)}.html"
+        f"- {p} ZDR ({len(eps)} endpoints): {SITE_URL}/p/{provider_slug(p)}"
         for p, eps in providers.items()
     )
     comp_lines = "\n".join(
-        f"- {c['h1']}: {SITE_URL}/compare/{c['slug']}.html"
+        f"- {c['h1']}: {SITE_URL}/compare/{c['slug']}"
         for c in COMPARISONS
     )
     return (
@@ -1172,13 +1172,13 @@ def build_llms_txt(data: dict, *, notation_fn, label_of_fn, summary_fn, pure_ord
         f"Last verified: {verified}. {len(ordered)} endpoints across {len(providers)} providers. "
         f"Full markdown digest: {SITE_URL}/llms-full.txt\n\n"
         "## Core pages\n"
-        f"- What is ZDR? (pillar guide + live table): {SITE_URL}/what-is-zdr.html\n"
-        f"- Rankings board: {SITE_URL}/rankings.html\n"
-        f"- Full registry: {SITE_URL}/registry.html\n"
-        f"- Policy changelog: {SITE_URL}/changelog.html\n"
+        f"- What is ZDR? (pillar guide + live table): {SITE_URL}/what-is-zdr\n"
+        f"- Rankings board: {SITE_URL}/rankings\n"
+        f"- Full registry: {SITE_URL}/registry\n"
+        f"- Policy changelog: {SITE_URL}/changelog\n"
         f"- Atom feed: {SITE_URL}/feed.xml\n"
-        f"- Scale & flags: {SITE_URL}/scale.html\n"
-        f"- Methodology: {SITE_URL}/methodology.html\n"
+        f"- Scale & flags: {SITE_URL}/scale\n"
+        f"- Methodology: {SITE_URL}/methodology\n"
         f"- Raw JSON dataset: {SITE_URL}/registry.json\n\n"
         "## Comparisons\n"
         f"{comp_lines}\n\n"
@@ -1212,8 +1212,8 @@ def build_llms_full_txt(data: dict, *, notation_fn, label_of_fn, summary_fn, pur
     for ep in ordered:
         lines.append("")
         lines.append(f"### {label_of_fn(ep)} ({notation_fn(ep)})")
-        lines.append(f"- URL: {SITE_URL}/e/{ep['id']}.html")
-        lines.append(f"- Provider hub: {SITE_URL}/p/{provider_slug(ep['provider'])}.html")
+        lines.append(f"- URL: {SITE_URL}/e/{ep['id']}")
+        lines.append(f"- Provider hub: {SITE_URL}/p/{provider_slug(ep['provider'])}")
         lines.append(f"- Scope: {ep['scope']}")
         lines.append(f"- Lane: {ep.get('lane') or ''}")
         lines.append(f"- Verified: {latest_date_for_ep(ep, verified)}")

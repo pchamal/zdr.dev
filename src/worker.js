@@ -113,9 +113,48 @@ async function handleSubscribe(request, env) {
   return json({ ok: true });
 }
 
+const CANONICAL_HOST = "zdr.dev";
+
+function canonicalRedirect(request, url) {
+  // Only redirect for production hostnames (don't break workers.dev or localhost previews)
+  const host = url.hostname.toLowerCase();
+  const isProdHost = host === "zdr.dev" || host === "www.zdr.dev";
+  const needsHttps = isProdHost && url.protocol === "http:";
+  const needsApex = host === "www.zdr.dev";
+
+  let path = url.pathname;
+  let pathChanged = false;
+
+  if (path === "/index.html" || path === "/index") {
+    path = "/";
+    pathChanged = true;
+  } else if (path === "/zero-data-retention" || path === "/zero-data-retention.html") {
+    path = "/what-is-zdr";
+    pathChanged = true;
+  } else if (path.endsWith("/index.html")) {
+    path = path.slice(0, -"/index.html".length) || "/";
+    pathChanged = true;
+  } else if (path.endsWith(".html")) {
+    path = path.slice(0, -".html".length);
+    pathChanged = true;
+  }
+
+  if (needsHttps || needsApex || pathChanged) {
+    const targetHost = isProdHost ? CANONICAL_HOST : url.host;
+    const targetProto = isProdHost ? "https:" : url.protocol;
+    const dest = `${targetProto}//${targetHost}${path}${url.search}`;
+    return Response.redirect(dest, 301);
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === "GET" || request.method === "HEAD") {
+      const redir = canonicalRedirect(request, url);
+      if (redir) return redir;
+    }
     if (url.pathname === "/api/lead" || url.pathname === "/api/subscribe") {
       if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
       try {

@@ -6,16 +6,16 @@
   <title>Does AWS Bedrock have ZDR? Score 0.5 (Dec 29) | zdr.dev</title>
   <meta name="description" content="Yes (Architectural ZDR). AWS Bedrock scores ZDR 0.5 · A. Zero operator access; nothing durably written; providers can&#x27;t see traffic. Mode none: Amazon.">
   <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="canonical" href="https://zdr.dev/e/bedrock-none-mode.html">
+  <link rel="canonical" href="https://zdr.dev/e/bedrock-none-mode">
   <meta property="og:title" content="Does AWS Bedrock have ZDR? Score 0.5 (Dec 29) | zdr.dev">
   <meta property="og:description" content="Yes (Architectural ZDR). AWS Bedrock scores ZDR 0.5 · A. Zero operator access; nothing durably written; providers can&#x27;t see traffic. Mode none: Amazon.">
-  <meta property="og:url" content="https://zdr.dev/e/bedrock-none-mode.html">
+  <meta property="og:url" content="https://zdr.dev/e/bedrock-none-mode">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="zdr.dev">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Does AWS Bedrock have ZDR? Score 0.5 (Dec 29) | zdr.dev">
   <meta name="twitter:description" content="Yes (Architectural ZDR). AWS Bedrock scores ZDR 0.5 · A. Zero operator access; nothing durably written; providers can&#x27;t see traffic. Mode none: Amazon.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/e/bedrock-none-mode.html#webpage", "url": "https://zdr.dev/e/bedrock-none-mode.html", "name": "Does AWS Bedrock have ZDR? Score 0.5 (Dec 29) | zdr.dev", "description": "Yes (Architectural ZDR). AWS Bedrock scores ZDR 0.5 · A. Zero operator access; nothing durably written; providers can't see traffic. Mode none: Amazon.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}, "isPartOf": {"@type": "WebSite", "name": "zdr.dev", "url": "https://zdr.dev/"}, "about": {"@type": "DefinedTerm", "name": "zero data retention", "alternateName": "ZDR", "url": "https://zdr.dev/what-is-zdr.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "Registry", "item": "https://zdr.dev/registry.html"}, {"@type": "ListItem", "position": 3, "name": "AWS", "item": "https://zdr.dev/p/aws.html"}, {"@type": "ListItem", "position": 4, "name": "AWS Bedrock", "item": "https://zdr.dev/e/bedrock-none-mode.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does AWS Bedrock offer zero data retention (ZDR)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes (Architectural ZDR). On zdr.dev, AWS Bedrock (Bedrock, data_retention_mode:none, non-covered models) is graded ZDR 0.5 · A as of Dec 29, 2026. Zero operator access; nothing durably written; providers can't see traffic. Mode none: Amazon Bedrock doesn't write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn't share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime."}}, {"@type": "Question", "name": "What data or exceptions still apply on AWS Bedrock?", "acceptedAnswer": {"@type": "Answer", "text": "Mode none: Amazon Bedrock doesn't write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn't share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime."}}, {"@type": "Question", "name": "How do you enable or qualify for ZDR on AWS Bedrock?", "acceptedAnswer": {"@type": "Answer", "text": "first-class API, SCP-enforceable; retention-requiring models are rejected unless a trusted access program such as OpenAI Zero Data Retention (ZDR) makes none available for that model. Customers eligible for Anthropic Enterprise Frontier Safeguards (EFS) can get ZDR for certain Claude models that require data retention. OpenAI ZDR on Bedrock is an opt-in preview for supported models."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/e/bedrock-none-mode#webpage", "url": "https://zdr.dev/e/bedrock-none-mode", "name": "Does AWS Bedrock have ZDR? Score 0.5 (Dec 29) | zdr.dev", "description": "Yes (Architectural ZDR). AWS Bedrock scores ZDR 0.5 · A. Zero operator access; nothing durably written; providers can't see traffic. Mode none: Amazon.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}, "isPartOf": {"@type": "WebSite", "name": "zdr.dev", "url": "https://zdr.dev/"}, "about": {"@type": "DefinedTerm", "name": "zero data retention", "alternateName": "ZDR", "url": "https://zdr.dev/what-is-zdr"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "Registry", "item": "https://zdr.dev/registry"}, {"@type": "ListItem", "position": 3, "name": "AWS", "item": "https://zdr.dev/p/aws"}, {"@type": "ListItem", "position": 4, "name": "AWS Bedrock", "item": "https://zdr.dev/e/bedrock-none-mode"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does AWS Bedrock offer zero data retention (ZDR)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes (Architectural ZDR). On zdr.dev, AWS Bedrock (Bedrock, data_retention_mode:none, non-covered models) is graded ZDR 0.5 · A as of Dec 29, 2026. Zero operator access; nothing durably written; providers can't see traffic. Mode none: Amazon Bedrock doesn't write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn't share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime."}}, {"@type": "Question", "name": "What data or exceptions still apply on AWS Bedrock?", "acceptedAnswer": {"@type": "Answer", "text": "Mode none: Amazon Bedrock doesn't write inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content flagged as potential CSAM (universal floor). AWS states it doesn't share content with model providers under any mode. Claude Fable 5, 5.1, 5.2, and Claude Opus 5.6 require aws_review (inputs and outputs retained within AWS for up to 30 days for review) or legacy provider_data_share, unless the account is approved for ZDR on the model. GPT-6 Cyber and GPT-6.2 Cyber require data retention and have no ZDR, even if the account is enrolled in OpenAI ZDR for other models. Enrolling in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after a ZDR period ends, means Bedrock retains inputs and outputs for those models; trusted access programs can change where data is stored (including a customer S3 bucket) and who reviews it. OpenAI Private Safety Processing (PSP) applies only to bedrock-runtime in preview. bedrock-runtime and bedrock-mantle keep separate settings; on bedrock-runtime, a project mode other than inherit takes precedence over the account mode. Retention settings also cover InvokeModel and Converse on bedrock-runtime."}}, {"@type": "Question", "name": "How do you enable or qualify for ZDR on AWS Bedrock?", "acceptedAnswer": {"@type": "Answer", "text": "first-class API, SCP-enforceable; retention-requiring models are rejected unless a trusted access program such as OpenAI Zero Data Retention (ZDR) makes none available for that model. Customers eligible for Anthropic Enterprise Frontier Safeguards (EFS) can get ZDR for certain Claude models that require data retention. OpenAI ZDR on Bedrock is an opt-in preview for supported models."}}]}]}</script>
   <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="../feed.xml">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-nav">
       <div class="nav-inner">
-        <a class="wm-lockup" href="../index.html">
+        <a class="wm-lockup" href="/">
           <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="currentColor" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="currentColor" stroke-width="3"/></svg>
           <span class="wm-sm">zdr<span class="tld">.dev</span></span>
         </a>
@@ -36,15 +36,15 @@
         </button>
         <div class="nav-panel" id="site-menu">
           <nav class="links" aria-label="Primary">
-            <a href="../rankings.html">Rankings</a>
-          <a href="../registry.html">Registry</a>
-          <a href="../what-is-zdr.html">What is ZDR?</a>
-          <a href="../changelog.html">Changelog</a>
-          <a href="../methodology.html">Methodology</a>
-          <a href="../consulting.html">Consulting</a>
+            <a href="../rankings">Rankings</a>
+          <a href="../registry">Registry</a>
+          <a href="../what-is-zdr">What is ZDR?</a>
+          <a href="../changelog">Changelog</a>
+          <a href="../methodology">Methodology</a>
+          <a href="../consulting">Consulting</a>
           </nav>
           <div class="nav-cta">
-            <a class="nav-expert" href="../contact.html">Speak to a ZDR expert</a>
+            <a class="nav-expert" href="../contact">Speak to a ZDR expert</a>
           </div>
         </div>
         <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span></button>
@@ -53,11 +53,11 @@
   <div class="wrap" id="main">
     <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../rankings.html">Rankings</a>
+        <a href="/rankings">Rankings</a>
         <span aria-hidden="true">/</span>
-        <a href="../registry.html">Registry</a>
+        <a href="/registry">Registry</a>
         <span aria-hidden="true">/</span>
-        <a href="../p/aws.html">AWS</a>
+        <a href="/p/aws">AWS</a>
       </nav>
       <header class="dossier-head">
         <div class="dossier-title-row">
@@ -93,7 +93,7 @@
       <section class="lane-strip" aria-label="Other lanes for AWS">
         <h2 class="lane-strip-h">Other lanes for AWS</h2>
         <div class="lane-strip-rail">
-        <a class="lane-item is-current" href="bedrock-none-mode.html" aria-current="page"><img class="lane-logo" src="../assets/providers/aws.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span class="lane-chip"><span class="chip c05">ZDR 0.5 · A</span></span><span class="lane-meta"><span class="lane-id">aws/bedrock · mode:none</span><span class="lane-tag">ZDR</span></span></a>
+        <a class="lane-item is-current" href="/e/bedrock-none-mode" aria-current="page"><img class="lane-logo" src="../assets/providers/aws.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span class="lane-chip"><span class="chip c05">ZDR 0.5 · A</span></span><span class="lane-meta"><span class="lane-id">aws/bedrock · mode:none</span><span class="lane-tag">ZDR</span></span></a>
         </div>
       </section>
 
@@ -124,7 +124,7 @@
       <section class="dossier-consult" aria-labelledby="consult-h">
         <h2 id="consult-h">Does your agreement cover this deployment?</h2>
         <p>We can review the relevant terms, feature choices, and customer commitments, then help your team identify what to clarify or negotiate.</p>
-        <p><a class="btn-primary" href="../contact.html?provider=AWS&amp;endpoint=bedrock-none-mode&amp;intent=review">Speak to a ZDR expert about AWS</a></p>
+        <p><a class="btn-primary" href="/contact?provider=AWS&amp;endpoint=bedrock-none-mode&amp;intent=review">Speak to a ZDR expert about AWS</a></p>
       </section>
 
       <section class="alert-box" aria-labelledby="alert-h-bedrock-none-mode">
@@ -138,7 +138,7 @@
           <input type="hidden" name="endpoint" value="bedrock-none-mode">
           <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <button type="submit" class="btn-primary">Get policy alerts</button>
-          <a class="text-link alert-review-link" href="../contact.html?provider=AWS&amp;endpoint=bedrock-none-mode&amp;intent=review">Request a AWS vendor assessment</a>
+          <a class="text-link alert-review-link" href="/contact?provider=AWS&amp;endpoint=bedrock-none-mode&amp;intent=review">Request a AWS vendor assessment</a>
           <p class="alert-status" role="status" hidden></p>
         </form>
       </section>
@@ -174,30 +174,30 @@
           <p>Seeded from published documentation.</p>
         </article>
       </div>
-      <p class="notation-line">See all <a href="../p/aws.html">AWS ZDR endpoints</a> · <a href="../what-is-zdr.html">What is ZDR?</a> · <a href="../changelog.html">Daily changelog</a> · <a href="../scale.html">Scale</a> · <a href="../methodology.html">Methodology</a>. Notation is always <code>ZDR 1.0 (s,f,r) · A</code>.</p>
+      <p class="notation-line">See all <a href="/p/aws">AWS ZDR endpoints</a> · <a href="/what-is-zdr">What is ZDR?</a> · <a href="/changelog">Daily changelog</a> · <a href="/scale">Scale</a> · <a href="/methodology">Methodology</a>. Notation is always <code>ZDR 1.0 (s,f,r) · A</code>.</p>
     </article>
     <footer class="foot">
       <div class="foot-grid">
         <div class="foot-plain">
           <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
           <p class="dim place">San Francisco, CA</p>
-          <p class="dim"><a href="../contact.html">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
+          <p class="dim"><a href="../contact">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-h">Research</p>
-          <p><a href="../what-is-zdr.html">What is ZDR?</a></p>
-          <p><a href="../rankings.html">Rankings</a></p>
-          <p><a href="../changelog.html">Changelog</a> · <a href="../feed.xml">Atom</a></p>
-          <p><a href="../compare/openai-vs-anthropic-zdr.html">OpenAI vs Anthropic ZDR</a></p>
-          <p><a href="../compare/bedrock-vs-azure-vs-vertex-zdr.html">Bedrock vs Azure vs Vertex</a></p>
-          <p><a href="../why.html">Position paper (Why ZDR)</a></p>
-          <p><a href="../scale.html">Scale</a> · <a href="../methodology.html">Methodology</a></p>
+          <p><a href="../what-is-zdr">What is ZDR?</a></p>
+          <p><a href="../rankings">Rankings</a></p>
+          <p><a href="../changelog">Changelog</a> · <a href="../feed.xml">Atom</a></p>
+          <p><a href="../compare/openai-vs-anthropic-zdr">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="../compare/bedrock-vs-azure-vs-vertex-zdr">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="../why">Position paper (Why ZDR)</a></p>
+          <p><a href="../scale">Scale</a> · <a href="../methodology">Methodology</a></p>
           <p><a href="../registry.json">registry.json</a> · <a href="../llms.txt">llms.txt</a></p>
         </div>
         <div class="foot-links">
           <p class="foot-h">Work with us</p>
-          <p><a href="../consulting.html">Consulting</a></p>
-          <p><a href="../contact.html">Speak to a ZDR expert</a></p>
+          <p><a href="../consulting">Consulting</a></p>
+          <p><a href="../contact">Speak to a ZDR expert</a></p>
         </div>
       </div>
       <p class="dict-foot"><i>zero data retention</i> (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.</p>
@@ -205,7 +205,7 @@
     </footer>
   </div>
     <div class="mobile-expert-bar" id="mobile-expert-bar" hidden>
-      <a class="btn-primary" href="../contact.html">Speak to a ZDR expert</a>
+      <a class="btn-primary" href="../contact">Speak to a ZDR expert</a>
     </div>
 <script>
 (function () {
