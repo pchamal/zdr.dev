@@ -32,6 +32,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: first-class API, SCP-enforceable; retention-requiring models are rejected unless a trusted access program such as OpenAI Zero Data Retention (ZDR) makes none available for that model. Customers eligible for Anthropic Enterprise Frontier Safeguards (EFS) can get ZDR for certain Claude models that require data retention. OpenAI ZDR on Bedrock is an opt-in preview for supported models.
 - Sources: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
 
+### inference.net/api · zdr default (ZDR 0.5 (f) · A)
+- URL: https://zdr.dev/e/inference-net-zdr
+- Provider hub: https://zdr.dev/p/inference-net
+- Scope: Serverless Inference API (non-ad models, ZDR default)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: ZDR enabled by default on new teams: Customer Content held in host/GPU memory only, never written to disk, server logs, or backups; core dumps disabled; SOC 2 Type II. Batch API, file uploads, and saved Playground snapshots are disabled while ZDR is enabled. Ad-supported models are excluded. Ephemeral KV/prompt caches hold non-plaintext numerical state in volatile memory only.
+- Carve-outs: Batch API, file uploads, and saved Playground snapshots are disabled while ZDR is enabled. Ad-supported models are excluded. Ephemeral KV/prompt caches hold non-plaintext numerical state in volatile memory only.
+- Approval path: enabled by default for new teams on non-ad serverless models; managed under Settings -> General; DPA available on request
+- Sources: https://inference.net/zero-data-retention/
+
 ### modal/model-apis · audited zdr (ZDR 0.5 · A)
 - URL: https://zdr.dev/e/modal-model-apis-zdr
 - Provider hub: https://zdr.dev/p/modal
@@ -98,6 +109,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: account admins can turn on the Zero Data Retention policy to reject requests and jobs that would persist or log customer content
 - Sources: https://docs.fireworks.ai/guides/security_compliance/data_handling
 
+### google/cloud-stt · sync & streaming (ZDR 0.5 (f) · B)
+- URL: https://zdr.dev/e/google-cloud-stt-sync-streaming
+- Provider hub: https://zdr.dev/p/google
+- Scope: Cloud Speech-to-Text API (Sync & Streaming, default without data logging opt-in)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: Audio sent to sync or streaming endpoints is processed in memory and not stored; Google does not use content for training unless opted into data logging. Async endpoint stores transcripts for ~5 days (scored separately). Opting into the data logging program grants Google retention and improvement rights.
+- Carve-outs: Async endpoint stores transcripts for ~5 days (scored separately). Opting into the data logging program grants Google retention and improvement rights.
+- Approval path: default on Cloud Speech-to-Text sync and streaming endpoints (do not opt into data logging)
+- Sources: https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq
+
 ### groq/api · zdr toggled (ZDR 0.5 · B)
 - URL: https://zdr.dev/e/groq-zdr
 - Provider hub: https://zdr.dev/p/groq
@@ -108,6 +130,50 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: customer assumes abuse-compliance responsibility; US-region storage for anything retained
 - Approval path: self-serve console toggle, all customers
 - Sources: https://console.groq.com/docs/your-data
+
+### helicone/gateway · omit logs (ZDR 0.5 (f,x) · B)
+- URL: https://zdr.dev/e/helicone-omit-logs
+- Provider hub: https://zdr.dev/p/helicone
+- Scope: AI Gateway / Observability with Omit Logs enabled
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: With Omit Logs headers enabled, request and response bodies are held only in memory and never written to long-term storage. Upstream model provider retention still applies (flag x). Default Helicone observability without Omit Logs persists request and response payloads.
+- Carve-outs: Upstream model provider retention still applies (flag x). Default Helicone observability without Omit Logs persists request and response payloads.
+- Approval path: pass Helicone-Omit-Request and Helicone-Omit-Response headers per request
+- Sources: https://docs.helicone.ai/features/advanced-usage/omit-logs
+
+### ibm/watsonx.ai · foundation models (ZDR 0.5 (f) · B)
+- URL: https://zdr.dev/e/ibm-watsonx-ai
+- Provider hub: https://zdr.dev/p/ibm
+- Scope: watsonx.ai Foundation Model API & Prompt Lab
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: IBM cannot access prompts or outputs; text submitted to the API or Prompt Lab is not stored, monitored, or logged unless explicitly saved. Prompts or outputs explicitly saved as a prompt template, notebook, or asset persist in customer storage; optional watsonx.governance monitoring logs inputs if provisioned.
+- Carve-outs: Prompts or outputs explicitly saved as a prompt template, notebook, or asset persist in customer storage; optional watsonx.governance monitoring logs inputs if provisioned.
+- Approval path: default on watsonx.ai foundation model inference
+- Sources: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-security.html?context=wx
+
+### openai/audio-transcriptions · default (ZDR 0.5 · B)
+- URL: https://zdr.dev/e/openai-whisper-transcriptions
+- Provider hub: https://zdr.dev/p/openai
+- Scope: Audio Transcriptions & Translations (/v1/audio/transcriptions, /v1/audio/translations)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: OpenAI Data Controls table lists no training, None for abuse monitoring retention, and None for application state retention by default. Applies to /v1/audio/transcriptions and /v1/audio/translations; /v1/audio/speech retains 30d abuse logs by default and /v1/audio/voices retains state until deleted.
+- Carve-outs: Applies to /v1/audio/transcriptions and /v1/audio/translations; /v1/audio/speech retains 30d abuse logs by default and /v1/audio/voices retains state until deleted.
+- Approval path: default on /v1/audio/transcriptions and /v1/audio/translations
+- Sources: https://platform.openai.com/docs/guides/your-data
+
+### openai/moderations · default (ZDR 0.5 · B)
+- URL: https://zdr.dev/e/openai-moderations-api
+- Provider hub: https://zdr.dev/p/openai
+- Scope: Moderations API (/v1/moderations)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: OpenAI Data Controls table lists no training, None for abuse monitoring retention, and None for application state retention by default. Applies specifically to the stateless /v1/moderations endpoint.
+- Carve-outs: Applies specifically to the stateless /v1/moderations endpoint.
+- Approval path: default on /v1/moderations
+- Sources: https://platform.openai.com/docs/guides/your-data
 
 ### openrouter/api · zdr only (ZDR 0.5 (f,x) · B)
 - URL: https://zdr.dev/e/openrouter-zdr-only
@@ -120,6 +186,28 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: account privacy setting ZDR only (default for enterprise accounts); guardrails can only be stricter
 - Sources: https://openrouter.ai/docs/guides/features/zdr, https://openrouter.ai/docs/guides/privacy/data-collection
 
+### oracle/oci-genai · dedicated (ZDR 0.5 (f) · B)
+- URL: https://zdr.dev/e/oracle-oci-genai-dedicated
+- Provider hub: https://zdr.dev/p/oracle
+- Scope: OCI Generative AI (Dedicated AI Clusters & Imported Models)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: No prompt or response retention for model inference; cluster is dedicated to the customer; no model training. Opt-in stateful features (Stored Responses, Conversations, Files, or Memory) retain content until deleted. Fine-tuning datasets in Object Storage remain managed by the customer.
+- Carve-outs: Opt-in stateful features (Stored Responses, Conversations, Files, or Memory) retain content until deleted. Fine-tuning datasets in Object Storage remain managed by the customer.
+- Approval path: default on Dedicated AI Clusters and Imported Models
+- Sources: https://docs.oracle.com/en-us/iaas/Content/generative-ai/data-handling.htm
+
+### oracle/oci-genai · on-demand (ZDR 0.5 (s,f) · B)
+- URL: https://zdr.dev/e/oracle-oci-genai-ondemand
+- Provider hub: https://zdr.dev/p/oracle
+- Scope: OCI Generative AI On-Demand (OCI-hosted Cohere, Meta Llama, OpenAI gpt-oss)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: OCI-hosted on-demand foundation models do not retain prompts or responses as part of inference and are not sent to external providers. Externally hosted on-demand models (Google Gemini and xAI Grok) forward inference requests to Google or xAI and are outside this lane. Opt-in Stored Responses, Conversations, Files, and Memory retain state.
+- Carve-outs: Externally hosted on-demand models (Google Gemini and xAI Grok) forward inference requests to Google or xAI and are outside this lane. Opt-in Stored Responses, Conversations, Files, and Memory retain state.
+- Approval path: default on OCI-hosted on-demand models (Cohere, Meta Llama, OpenAI gpt-oss)
+- Sources: https://docs.oracle.com/en-us/iaas/Content/generative-ai/data-handling.htm
+
 ### perplexity/api · chat completions (ZDR 0.5 · B)
 - URL: https://zdr.dev/e/perplexity-api
 - Provider hub: https://zdr.dev/p/perplexity
@@ -129,6 +217,28 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Summary: Published ZDR for the Chat Completions API: no prompt or response retain, no training, billing metadata only. Covers the API only, not the consumer search product. Compute hosted on AWS in North America. Perplexity states that ZDR is not the default: it is available only to eligible customers through an account-level configuration under a written agreement. The Embeddings API is a separate feature and applies ZDR by default; it is outside this row.
 - Carve-outs: Covers the API only, not the consumer search product. Compute hosted on AWS in North America. Perplexity states that ZDR is not the default: it is available only to eligible customers through an account-level configuration under a written agreement. The Embeddings API is a separate feature and applies ZDR by default; it is outside this row.
 - Sources: https://docs.perplexity.ai/docs/resources/privacy-security
+
+### perplexity/embeddings · zdr default (ZDR 0.5 · B)
+- URL: https://zdr.dev/e/perplexity-embeddings-api
+- Provider hub: https://zdr.dev/p/perplexity
+- Scope: Embeddings API (ZDR default)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: Zero data retention by default on the Perplexity Embeddings API: inputs and outputs are not stored or logged; no training. Applies specifically to the Embeddings API; other Perplexity APIs require an account-level ZDR written agreement.
+- Carve-outs: Applies specifically to the Embeddings API; other Perplexity APIs require an account-level ZDR written agreement.
+- Approval path: default on Perplexity Embeddings API
+- Sources: https://docs.perplexity.ai/docs/resources/privacy-security
+
+### speechmatics/realtime · websocket (ZDR 0.5 · B)
+- URL: https://zdr.dev/e/speechmatics-realtime
+- Provider hub: https://zdr.dev/p/speechmatics
+- Scope: Speech-to-Text Realtime WebSocket API
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: Audio is streamed over WebSocket and never recorded or stored; transcripts are streamed back and discarded; processing happens in memory. Batch API retains audio and transcripts for 7 days by default (scored separately).
+- Carve-outs: Batch API retains audio and transcripts for 7 days by default (scored separately).
+- Approval path: default on Speechmatics Realtime WebSocket API
+- Sources: https://docs.speechmatics.com/administration/security-and-compliance
 
 ### xai/api · zdr toggled (ZDR 0.5 (r) · B)
 - URL: https://zdr.dev/e/xai-zdr
@@ -278,6 +388,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: self-serve Privacy Mode toggle (on by default and admin-enforceable for Teams)
 - Sources: https://cursor.com/data-use, https://cursor.com/help/security-and-privacy/privacy
 
+### databricks/ai-assistive · partner zdr (ZDR 1.0 (s,x) · B)
+- URL: https://zdr.dev/e/databricks-ai-assistive-zdr
+- Provider hub: https://zdr.dev/p/databricks
+- Scope: Databricks Partner-Powered AI Assistive Features
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: No model training on prompts or responses; partner-powered assistive features route through zero data retention endpoints with model partners (no abuse monitoring retention). Traffic crosses to model partners (such as Azure OpenAI or Anthropic) under partner ZDR endpoints; Azure OpenAI content filtering applies where used. Separate workspace storage retains customer notebooks and tables.
+- Carve-outs: Traffic crosses to model partners (such as Azure OpenAI or Anthropic) under partner ZDR endpoints; Azure OpenAI content filtering applies where used. Separate workspace storage retains customer notebooks and tables.
+- Approval path: default for partner-powered AI assistive features under Databricks AI trust controls
+- Sources: https://learn.microsoft.com/en-us/azure/databricks/databricks-ai/databricks-ai-trust
+
 ### exa/api · zdr (ZDR 1.0 (f) · B)
 - URL: https://zdr.dev/e/exa-api-zdr
 - Provider hub: https://zdr.dev/p/exa
@@ -288,6 +409,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: Websets is not currently supported under ZDR; on Agent runs, previousRunId is disabled (flag f).
 - Approval path: team-level enablement on Growth and Enterprise plans
 - Sources: https://exa.ai/docs/admin/security/zero-data-retention.md
+
+### featherless/api · stateless (ZDR 1.0 · B)
+- URL: https://zdr.dev/e/featherless-api
+- Provider hub: https://zdr.dev/p/featherless
+- Scope: Open-Weights Inference API
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: Featherless states it does not log chats, prompts, or completions sent through the API; requests are processed in real time and not stored on servers. Policy-level documentation without published architectural verification or SOC 2 audit details on the privacy and logging page.
+- Carve-outs: Policy-level documentation without published architectural verification or SOC 2 audit details on the privacy and logging page.
+- Approval path: default on API requests
+- Sources: https://featherless.ai/docs/privacy-and-logging
 
 ### firecrawl/api · ent zdr (ZDR 1.0 (f,x) · B)
 - URL: https://zdr.dev/e/firecrawl-enterprise-zdr
@@ -310,6 +442,28 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: Requests pass through GitHub Copilot content filtering systems (flag s); routes to downstream model hosts (flag x). Covered Anthropic models (Claude Fable 5.1/5.2, Opus 5.6) retain prompts/outputs by default for safety classifiers unless separately approved.
 - Approval path: included on Copilot Business and Enterprise for standard models
 - Sources: https://docs.github.com/copilot/reference/ai-models/model-hosting
+
+### gladia/stt · enterprise zdr (ZDR 1.0 (f) · B)
+- URL: https://zdr.dev/e/gladia-enterprise-zdr
+- Provider hub: https://zdr.dev/p/gladia
+- Scope: Speech-to-Text API (Enterprise Zero Data Retention)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: Ephemeral processing with immediate deletion after processing; results delivered via callbacks and not retrievable via API or playground. API metadata and operational logs are handled separately from audio and transcripts. Standard and Free plans retain data up to 1 year.
+- Carve-outs: API metadata and operational logs are handled separately from audio and transcripts. Standard and Free plans retain data up to 1 year.
+- Approval path: Enterprise plan request for dedicated Zero Data Retention option (distinct from custom retention value of 0, which deletes within 24h)
+- Sources: https://docs.gladia.io/chapters/limits-and-specifications/data-retention
+
+### google/gemini-code-assist · std & ent (ZDR 1.0 (f) · B)
+- URL: https://zdr.dev/e/google-gemini-code-assist
+- Provider hub: https://zdr.dev/p/google
+- Scope: Gemini Code Assist Standard & Enterprise
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: Stateless Google Cloud service: does not store prompts or responses in Google Cloud by default and does not use customer data to train models without permission. Optional Cloud Logging can be configured by customer admins to store prompts/responses; explicit user feedback forms can share logs if submitted. Individual/free tier is outside this row.
+- Carve-outs: Optional Cloud Logging can be configured by customer admins to store prompts/responses; explicit user feedback forms can share logs if submitted. Individual/free tier is outside this row.
+- Approval path: default on Gemini Code Assist Standard and Enterprise
+- Sources: https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance
 
 ### google/vertex · geap (ZDR 1.0 (s,f,r) · B)
 - URL: https://zdr.dev/e/vertex-geap
@@ -376,6 +530,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: Control-plane metrics are sent to Portkey ClickHouse (IP/URL redaction supported); downstream model provider retention applies separately (flag x).
 - Approval path: Enterprise Hybrid deployment
 - Sources: https://docs.portkey.ai/docs/enterprise/security
+
+### sourcegraph/cody · enterprise (ZDR 1.0 (s,x) · B)
+- URL: https://zdr.dev/e/sourcegraph-cody-enterprise
+- Provider hub: https://zdr.dev/p/sourcegraph
+- Scope: Cody Enterprise (Sourcegraph Partner LLMs Zero Retention)
+- Lane: zdr
+- Verified: 2026-12-29
+- Summary: Sourcegraph and Partner LLMs do not train on Cody Enterprise code; Partner LLMs commit to Zero Retention of inputs, outputs, and embeddings beyond generation time. Prompts are sent to third-party Partner LLM providers; enabling repository embeddings shares repository context with the third-party embedding/LLM provider under Zero Retention terms.
+- Carve-outs: Prompts are sent to third-party Partner LLM providers; enabling repository embeddings shares repository context with the third-party embedding/LLM provider under Zero Retention terms.
+- Approval path: default on Cody Enterprise; self-hosted Enterprise with BYOK LLM removes Sourcegraph access to prompts
+- Sources: https://sourcegraph.com/terms/cody-notice
 
 ### together/api · zdr on (ZDR 1.0 (f) · B)
 - URL: https://zdr.dev/e/together-zdr
@@ -454,6 +619,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: disable Logs in AI Gateway settings or per-request header
 - Sources: https://developers.cloudflare.com/ai-gateway/observability/logging
 
+### google/cloud-stt · async (ZDR 2.0 · B)
+- URL: https://zdr.dev/e/google-cloud-stt-async
+- Provider hub: https://zdr.dev/p/google
+- Scope: Cloud Speech-to-Text API (Async endpoint, default)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Input audio is not stored, but resulting transcripts are stored for approximately 5 days for retrieval; no training without data logging opt-in. Transcripts persist ~5 days to allow async retrieval; opting into data logging enables model improvement use.
+- Carve-outs: Transcripts persist ~5 days to allow async retrieval; opting into data logging enables model improvement use.
+- Approval path: use Sync or Streaming endpoints for in-memory zero storage (0.5)
+- Sources: https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq
+
 ### google/gemini-api · paid tier (ZDR 2.0 (f,h) · B)
 - URL: https://zdr.dev/e/gemini-api-paid
 - Provider hub: https://zdr.dev/p/google
@@ -476,6 +652,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: self-serve console toggle, all customers
 - Sources: https://console.groq.com/docs/your-data
 
+### langchain/langsmith-cloud · base 14d (ZDR 2.0 (f) · B)
+- URL: https://zdr.dev/e/langsmith-cloud-base
+- Provider hub: https://zdr.dev/p/langchain
+- Scope: LangSmith Cloud (Base trace retention tier)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Base tier retains traces in LangSmith Cloud for 14 days before automatic expiration; extended retention tier retains up to 180 days. Traces added to datasets persist until manually deleted; extended retention tier increases trace storage to 30 to 180 days.
+- Carve-outs: Traces added to datasets persist until manually deleted; extended retention tier increases trace storage to 30 to 180 days.
+- Approval path: self-hosted LangSmith Enterprise supports custom workspace TTL; Cloud is an observability store, not ZDR
+- Sources: https://docs.langchain.com/langsmith/usage-and-billing, https://docs.langchain.com/langsmith/data-purging-compliance
+
 ### mistral/api · default (ZDR 2.0 (f) · B)
 - URL: https://zdr.dev/e/mistral-default
 - Provider hub: https://zdr.dev/p/mistral
@@ -487,6 +674,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: application: pay-as-you-go, stated justification, discretionary approval
 - Sources: https://docs.mistral.ai/admin/monitor-comply/zero-data-retention
 
+### openai/embeddings · default (ZDR 2.0 · B)
+- URL: https://zdr.dev/e/openai-embeddings-api-default
+- Provider hub: https://zdr.dev/p/openai
+- Scope: Embeddings API (/v1/embeddings, default)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: No training by default; 30-day abuse monitoring retention; no application state stored. Default tier retains abuse monitoring logs up to 30 days unless org/project ZDR is approved and enabled.
+- Carve-outs: Default tier retains abuse monitoring logs up to 30 days unless org/project ZDR is approved and enabled.
+- Approval path: ZDR-eligible once approved for OpenAI API Zero Data Retention
+- Sources: https://platform.openai.com/docs/guides/your-data
+
 ### openai/api · default (ZDR 2.0 (f,h) · B)
 - URL: https://zdr.dev/e/openai-api-default
 - Provider hub: https://zdr.dev/p/openai
@@ -497,6 +695,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: stateful endpoints retained until deleted; assistants objects indefinitely. Chat Completions: audio output is stored as application state for up to 24 hours (audio ID reusable for 1 hour). If store is omitted on Chat Completions, saving follows the project's API call logging setting (off for new organizations); this does not change abuse monitoring retention. Hosted video processing uses a temporary copy of the uploaded video; the Files API keeps the original until deleted or expired. Background mode with the default completion window stores response data to disk for roughly 10 minutes. Regional processing in Australia, India, and Japan is documented for gpt-6-luna on Chat Completions and Responses (Standard pay-as-you-go only, no hosted tools). Since the residency guide moved on 2026-11-16, it no longer lists the earlier ZDR or Modified Abuse Monitoring prerequisites for these regions or for Europe; India and the UAE require contacting sales.
 - Approval path: sales-gated approval; tiers: Modified Abuse Monitoring, ZDR
 - Sources: https://developers.openai.com/api/docs/guides/your-data, https://developers.openai.com/api/docs/guides/data-residency
+
+### openai/realtime · default (ZDR 2.0 · B)
+- URL: https://zdr.dev/e/openai-realtime-api-default
+- Provider hub: https://zdr.dev/p/openai
+- Scope: Realtime API (/v1/realtime, default)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: No training by default; 30-day abuse monitoring retention; no application state stored. Default tier retains abuse monitoring logs up to 30 days; /v1/live/sessions may retain up to 30 days if stored.
+- Carve-outs: Default tier retains abuse monitoring logs up to 30 days; /v1/live/sessions may retain up to 30 days if stored.
+- Approval path: ZDR-eligible once approved for OpenAI API Zero Data Retention (drops abuse monitoring retention)
+- Sources: https://platform.openai.com/docs/guides/your-data
 
 ### portkey/gateway · saas enterprise (ZDR 2.0 (f,x) · B)
 - URL: https://zdr.dev/e/portkey-saas-enterprise
@@ -518,6 +727,28 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Summary: API prediction inputs, outputs, files, and logs are automatically removed after one hour by default. Web-interface predictions are kept indefinitely. Fine-tunes are a different store.
 - Carve-outs: Web-interface predictions are kept indefinitely. Fine-tunes are a different store.
 - Sources: https://replicate.com/docs/topics/predictions/data-retention
+
+### rev-ai/async-stt · 30d max (ZDR 2.0 · B)
+- URL: https://zdr.dev/e/rev-ai-async-api
+- Provider hub: https://zdr.dev/p/rev-ai
+- Scope: Asynchronous Speech-to-Text API
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Jobs, media files, and transcripts are retained for a maximum of 30 days and then permanently deleted; customers can configure shorter auto-delete via account settings or delete_after_seconds. Accounting record of the job remains after content deletion; human transcription option (transcriber=human) is separate and not HIPAA-supported.
+- Carve-outs: Accounting record of the job remains after content deletion; human transcription option (transcriber=human) is separate and not HIPAA-supported.
+- Approval path: use delete_after_seconds or /delete API endpoint to purge immediately after retrieval; HIPAA plan excludes human transcription
+- Sources: https://docs.rev.ai/api/security.md, https://docs.rev.ai/api/hipaa
+
+### speechmatics/batch · 7d (ZDR 2.0 · B)
+- URL: https://zdr.dev/e/speechmatics-batch
+- Provider hub: https://zdr.dev/p/speechmatics
+- Scope: Speech-to-Text Batch API
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Audio files, transcripts, and job configuration are stored for 7 days and deleted automatically, with manual earlier deletion available via API. 7-day default retention window for async job retrieval unless explicitly deleted sooner via the Delete Job API.
+- Carve-outs: 7-day default retention window for async job retrieval unless explicitly deleted sooner via the Delete Job API.
+- Approval path: use Realtime WebSocket API for in-memory zero storage (0.5) or delete jobs immediately via API
+- Sources: https://docs.speechmatics.com/administration/security-and-compliance
 
 ### xai/api · default (ZDR 2.0 · B)
 - URL: https://zdr.dev/e/xai-default
@@ -541,6 +772,27 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: separate written agreement specifying different storage or retention terms, including zero data retention
 - Sources: https://docs.z.ai/legal-agreement/privacy-policy, https://docs.z.ai/legal-agreement/terms-of-use
 
+### anthropic/claude-for-work · chat (ZDR 3.0 (s,f) · B)
+- URL: https://zdr.dev/e/anthropic-claude-for-work
+- Provider hub: https://zdr.dev/p/anthropic
+- Scope: Claude for Work (Team & Enterprise web/desktop chat, non-API)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Commercial terms prohibit model training by default, but Claude for Work chat history is retained in the workspace and excluded from API ZDR agreements. Anthropic Privacy Center explicitly excludes standard Claude.ai / Claude for Work chat products from API Zero Data Retention agreements.
+- Carve-outs: Anthropic Privacy Center explicitly excludes standard Claude.ai / Claude for Work chat products from API Zero Data Retention agreements.
+- Approval path: Anthropic ZDR agreements apply only to eligible API endpoints and Commercial org API-key products such as Claude Code Enterprise
+- Sources: https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to
+
+### aws/amazon-q-developer · pro (ZDR 3.0 (f) · B)
+- URL: https://zdr.dev/e/aws-amazon-q-developer-pro
+- Provider hub: https://zdr.dev/p/aws
+- Scope: Amazon Q Developer Pro
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Amazon Q stores questions, responses, and context (console metadata and code) in customer profile AWS Region or US Region to provide the service; Pro tier does not use content for service improvement. Free tier uses content for service improvement unless opted out; Pro tier retains conversation/context storage and routes certain features through US Regions.
+- Carve-outs: Free tier uses content for service improvement unless opted out; Pro tier retains conversation/context storage and routes certain features through US Regions.
+- Sources: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-storage.html
+
 ### elevenlabs/api · default (ZDR 3.0 (f) · B)
 - URL: https://zdr.dev/e/elevenlabs-api-default
 - Provider hub: https://zdr.dev/p/elevenlabs
@@ -552,6 +804,38 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Approval path: Enterprise Zero Retention Mode (ZRM)
 - Sources: https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode
 
+### friendliai/api · default (ZDR 3.0 · B)
+- URL: https://zdr.dev/e/friendliai-api
+- Provider hub: https://zdr.dev/p/friendliai
+- Scope: Friendli Model APIs & Dedicated Endpoints
+- Lane: default
+- Verified: 2026-12-29
+- Summary: By default, FriendliAI does not share request or response contents with third parties and does not use them to train models; no retention window or ZDR guarantee is published. Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention.
+- Carve-outs: Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention.
+- Sources: https://friendli.ai/docs/guides/data-handling
+
+### gladia/stt · free & standard (ZDR 3.0 (f) · B)
+- URL: https://zdr.dev/e/gladia-api-standard
+- Provider hub: https://zdr.dev/p/gladia
+- Scope: Speech-to-Text API (Free / Standard retention)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Free accounts retain audio, transcripts, and metadata for 1 year by default; standard plans retain audio and transcripts for later API/playground retrieval. Retention exceeds the 90-day bounded threshold on default Free tier (1 year).
+- Carve-outs: Retention exceeds the 90-day bounded threshold on default Free tier (1 year).
+- Approval path: Enterprise plan required for custom retention or Zero Data Retention
+- Sources: https://docs.gladia.io/chapters/limits-and-specifications/data-retention
+
+### google/gemini · workspace (ZDR 3.0 (f) · B)
+- URL: https://zdr.dev/e/google-gemini-workspace
+- Provider hub: https://zdr.dev/p/google
+- Scope: Gemini for Google Workspace (Gmail, Docs, Drive, Meet, Gemini app)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Workspace customer data is not used to train generative AI models outside the customer domain without permission; prompts and chats persist under Workspace retention controls. Conversations in the Gemini app and Workspace artifacts follow Google Workspace Vault and admin retention settings.
+- Carve-outs: Conversations in the Gemini app and Workspace artifacts follow Google Workspace Vault and admin retention settings.
+- Approval path: no zero data retention mode for Workspace chat history; use Vertex AI for API ZDR
+- Sources: https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub
+
 ### huggingface/inference · router (ZDR 3.0 (x) · B)
 - URL: https://zdr.dev/e/huggingface-inference-router
 - Provider hub: https://zdr.dev/p/huggingface
@@ -561,6 +845,28 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Summary: Hugging Face does not store request bodies or responses when routing and does not store user data for training. Default routing still forwards plaintext to upstream providers. Debug logs up to 30 days without user data. Dedicated Inference Endpoints are a different product. Score is the hop, not each partner.
 - Carve-outs: Debug logs up to 30 days without user data. Dedicated Inference Endpoints are a different product. Score is the hop, not each partner.
 - Sources: https://huggingface.co/docs/inference-providers/en/security
+
+### langfuse/cloud · default (ZDR 3.0 (f) · B)
+- URL: https://zdr.dev/e/langfuse-cloud-default
+- Provider hub: https://zdr.dev/p/langfuse
+- Scope: Langfuse Cloud (Pro/Enterprise configurable TTL; Hobby/Core no TTL)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Observability store: Hobby and Core tiers do not include automatic data retention expiration; Pro and Enterprise allow per-project TTL in days. Project data retention TTL does not delete audit logs or saved dataset items even after original traces expire.
+- Carve-outs: Project data retention TTL does not delete audit logs or saved dataset items even after original traces expire.
+- Approval path: self-host Langfuse open source for sovereign control (0.0), or configure short project TTL on Pro/Enterprise Cloud
+- Sources: https://langfuse.com/docs/data-retention
+
+### microsoft/m365-copilot · tenant (ZDR 3.0 (f) · B)
+- URL: https://zdr.dev/e/microsoft-365-copilot
+- Provider hub: https://zdr.dev/p/microsoft
+- Scope: Microsoft 365 Copilot & Copilot Chat
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Prompts and responses are not used to train foundation models, and are retained in customer tenant storage governed by Microsoft Purview retention policies. Retention policies for Microsoft 365 Copilot and Copilot Chat are configured separately from Teams chats in Microsoft Purview.
+- Carve-outs: Retention policies for Microsoft 365 Copilot and Copilot Chat are configured separately from Teams chats in Microsoft Purview.
+- Approval path: no zero data retention mode for M365 Copilot chat history; Purview retention policies control lifecycle
+- Sources: https://learn.microsoft.com/en-us/purview/retention-policies-copilot
 
 ### nebius/token-factory · default (ZDR 3.0 (f) · B)
 - URL: https://zdr.dev/e/nebius-token-factory-default
@@ -572,6 +878,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: Speculative Decoding is enabled by default for performance and stores inputs/outputs unless ZDR is enabled.
 - Approval path: self-serve Zero Data Retention toggle in account settings
 - Sources: https://docs.tokenfactory.nebius.com/legal/legal-quick-guide
+
+### openai/chatgpt · enterprise & edu (ZDR 3.0 (f) · B)
+- URL: https://zdr.dev/e/openai-chatgpt-enterprise-edu
+- Provider hub: https://zdr.dev/p/openai
+- Scope: ChatGPT Enterprise / Business / Edu (chat product, non-API)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: No model training on business data by default; chat conversations and uploaded files are retained according to workspace retention settings rather than zero data retention. Connected third-party apps retrieve and send data per admin settings; opt-in feedback mechanisms can share data if enabled by users.
+- Carve-outs: Connected third-party apps retrieve and send data per admin settings; opt-in feedback mechanisms can share data if enabled by users.
+- Approval path: API ZDR applies to eligible API endpoints only, not ChatGPT workspace chat history
+- Sources: https://openai.com/enterprise-privacy/
 
 ### openrouter/api · default (ZDR 3.0 (x) · B)
 - URL: https://zdr.dev/e/openrouter-default
@@ -594,6 +911,27 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: Safety Retention endpoints (Google and all other models) admitted by default on self-serve; CSAM screening in flight on all traffic with retention of flagged content and legal-duty sharing (NCMEC); plugins and web search keep their own policies; implicit prompt cache not treated as retention; upstream ZDR is claimed, not verified here.
 - Approval path: set account privacy to ZDR only (see openrouter-zdr-only); enterprise accounts default to ZDR only
 - Sources: https://openrouter.ai/docs/guides/features/zdr, https://openrouter.ai/docs/guides/privacy/data-collection
+
+### perplexity/api · default (ZDR 3.0 (x) · B)
+- URL: https://zdr.dev/e/perplexity-api-default
+- Provider hub: https://zdr.dev/p/perplexity
+- Scope: API Platform default (without written ZDR agreement)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: No training on Customer Content by default, but Zero Data Retention is not enabled by default and no fixed deletion window is published for non-ZDR accounts. Third-party models served through the API are subject to those providers' retention terms. Embeddings API is scored separately at 0.5.
+- Carve-outs: Third-party models served through the API are subject to those providers' retention terms. Embeddings API is scored separately at 0.5.
+- Approval path: account-level ZDR configuration under a written agreement with Perplexity for eligible customers
+- Sources: https://docs.perplexity.ai/docs/resources/privacy-security
+
+### snowflake/cortex-ai · default (ZDR 3.0 (s) · B)
+- URL: https://zdr.dev/e/snowflake-cortex-ai
+- Provider hub: https://zdr.dev/p/snowflake
+- Scope: Snowflake Cortex AI Features (Functions, Agents, Search, Analyst)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Inputs and outputs are isolated per customer and not used to train models for other customers; no explicit zero-retention window published on the Trust & Safety FAQ. Preview features may carry separate terms. Cross-region inference and optional partner models may have distinct routing.
+- Carve-outs: Preview features may carry separate terms. Cross-region inference and optional partner models may have distinct routing.
+- Sources: https://www.snowflake.com/en/legal/compliance/snowflake-ai-trust-and-safety/
 
 ### together/api · prompt storage on (ZDR 3.0 (x) · B)
 - URL: https://zdr.dev/e/together-default
@@ -636,6 +974,17 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: LLM Gateway providers are opted out of training, but core US API files train by default unless opted out.
 - Approval path: opt out of model training, use EU servers, or execute a BAA
 - Sources: https://www.assemblyai.com/docs/data-retention-and-model-training
+
+### cognition/devin · default (ZDR 4.0 (s) · B)
+- URL: https://zdr.dev/e/cognition-devin-default
+- Provider hub: https://zdr.dev/p/cognition
+- Scope: Devin AI (default posture before opt-out)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: By default, Cognition may use customer data for model training to improve Services, and retains data for the duration of the customer relationship. Feedback Data and User Interaction Data are retained as long as needed; turning off Allow training stops model training on paid plans but does not establish zero data retention.
+- Carve-outs: Feedback Data and User Interaction Data are retained as long as needed; turning off Allow training stops model training on paid plans but does not establish zero data retention.
+- Approval path: paid plans can opt out of training via Settings -> Data controls & privacy (Allow training off); no published ZDR
+- Sources: https://codeium.com/security
 
 ### cohere/api · default (ZDR 4.0 (s,h,r,x) · B)
 - URL: https://zdr.dev/e/cohere-saas-default
@@ -690,3 +1039,14 @@ Grading unit: endpoint (model x platform x feature), never company. Lower score 
 - Carve-outs: The privacy policy does not apply to processing on behalf of enterprise customers, including Kimi Business and Kimi Open Platform. The API help page previously said API inputs and outputs will not be used to train or improve Kimi models; as of the 2026-12-25 check that URL shows the help search page, so the earlier claim could not be rechecked. Files persist until deleted. Content safety review exists. Mainland moonshot.cn not scored separately.
 - Approval path: none found; users may contact Kimi to request an opt-out from model training
 - Sources: https://platform.kimi.ai/docs/agreement/userprivacy.md, https://www.kimi.com/en/help/kimi-api/api-data-security
+
+### voyage-ai/api · default (ZDR 4.0 · B)
+- URL: https://zdr.dev/e/voyage-ai-api-default
+- Provider hub: https://zdr.dev/p/voyage-ai
+- Scope: Embeddings & Rerank API (default without opt-out)
+- Lane: default
+- Verified: 2026-12-29
+- Summary: Privacy policy grants Voyage AI a perpetual, irrevocable license to use API Customer Content to train AI models unless the customer explicitly opts out on the Website. Opt-out applies only to Customer Content submitted after opting out; no zero-retention commitment published on the privacy page.
+- Carve-outs: Opt-out applies only to Customer Content submitted after opting out; no zero-retention commitment published on the privacy page.
+- Approval path: opt out of training via Website opt-out functionality (applies prospectively only); no published ZDR
+- Sources: https://www.voyageai.com/privacy

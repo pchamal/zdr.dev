@@ -64,6 +64,7 @@
             <thead><tr><th scope="col">Endpoint</th><th scope="col">Score</th><th scope="col">Lane</th><th scope="col">Flags</th><th scope="col">ZDR path</th></tr></thead>
             <tbody>
           <tr><td><a href="/e/azure-openai-foundry"><strong>microsoft/azure-openai · foundry</strong></a></td><td><span class="chip c10">ZDR 1.0 (s,f,h,r) · B</span></td><td><code>enterprise</code></td><td><code>s, f, h, r</code></td><td>Limited Access form, account-managed customers; verify via ContentLogging:false</td></tr>
+          <tr><td><a href="/e/microsoft-365-copilot"><strong>microsoft/m365-copilot · tenant</strong></a></td><td><span class="chip c30">ZDR 3.0 (f) · B</span></td><td><code>default</code></td><td><code>f</code></td><td>no zero data retention mode for M365 Copilot chat history; Purview retention policies control lifecycle</td></tr>
             </tbody>
           </table>
         </div>
@@ -73,6 +74,7 @@
         <h2 id="kit-ex-h">2. Documented exceptions and carve-outs</h2>
         <ul>
           <li><strong>microsoft/azure-openai · foundry:</strong> automated review continues under MAM; severe abuse can force monitoring back on; stateful features persist; stricter criteria for advanced models. Modified Abuse Monitoring continues for models made available before 2027-01-15 for customers with an existing approval. For models first made available on or after 2027-01-15, Modified Abuse Monitoring will no longer be available, including for customers with an existing approval; those models will be subject to Microsoft&#x27;s updated approach to data retention, access, and safety monitoring, which is not yet defined. Direct Responses API calls that persist history use service-managed storage (Azure Cosmos DB or Azure Blob Storage), encrypted at rest with the resource&#x27;s customer-managed key when configured or Microsoft-managed keys otherwise; bring-your-own-data storage is not supported for this state.</li>
+          <li><strong>microsoft/m365-copilot · tenant:</strong> Retention policies for Microsoft 365 Copilot and Copilot Chat are configured separately from Teams chats in Microsoft Purview.</li>
         </ul>
       </section>
 

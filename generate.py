@@ -35,6 +35,39 @@ DIAL = (
 )
 
 LABELS = {
+    "oracle-oci-genai-dedicated": "oracle/oci-genai · dedicated",
+    "oracle-oci-genai-ondemand": "oracle/oci-genai · on-demand",
+    "ibm-watsonx-ai": "ibm/watsonx.ai · foundation models",
+    "snowflake-cortex-ai": "snowflake/cortex-ai · default",
+    "databricks-ai-assistive-zdr": "databricks/ai-assistive · partner zdr",
+    "openai-chatgpt-enterprise-edu": "openai/chatgpt · enterprise & edu",
+    "anthropic-claude-for-work": "anthropic/claude-for-work · chat",
+    "google-gemini-workspace": "google/gemini · workspace",
+    "microsoft-365-copilot": "microsoft/m365-copilot · tenant",
+    "perplexity-embeddings-api": "perplexity/embeddings · zdr default",
+    "perplexity-api-default": "perplexity/api · default",
+    "inference-net-zdr": "inference.net/api · zdr default",
+    "featherless-api": "featherless/api · stateless",
+    "friendliai-api": "friendliai/api · default",
+    "openai-whisper-transcriptions": "openai/audio-transcriptions · default",
+    "openai-moderations-api": "openai/moderations · default",
+    "openai-realtime-api-default": "openai/realtime · default",
+    "openai-embeddings-api-default": "openai/embeddings · default",
+    "google-gemini-code-assist": "google/gemini-code-assist · std & ent",
+    "sourcegraph-cody-enterprise": "sourcegraph/cody · enterprise",
+    "cognition-devin-default": "cognition/devin · default",
+    "aws-amazon-q-developer-pro": "aws/amazon-q-developer · pro",
+    "google-cloud-stt-sync-streaming": "google/cloud-stt · sync & streaming",
+    "google-cloud-stt-async": "google/cloud-stt · async",
+    "speechmatics-realtime": "speechmatics/realtime · websocket",
+    "speechmatics-batch": "speechmatics/batch · 7d",
+    "gladia-enterprise-zdr": "gladia/stt · enterprise zdr",
+    "gladia-api-standard": "gladia/stt · free & standard",
+    "rev-ai-async-api": "rev-ai/async-stt · 30d max",
+    "voyage-ai-api-default": "voyage-ai/api · default",
+    "helicone-omit-logs": "helicone/gateway · omit logs",
+    "langsmith-cloud-base": "langchain/langsmith-cloud · base 14d",
+    "langfuse-cloud-default": "langfuse/cloud · default",
     "openai-api-default": "openai/api · default",
     "openai-api-zdr": "openai/api · zdr org",
     "anthropic-api-default": "anthropic/api · default",
@@ -129,7 +162,7 @@ def origin_of(ep: dict) -> dict:
     origin = ep.get("origin") or {}
     iso = origin.get("iso") or ""
     name = origin.get("name") or ""
-    if iso not in {"US", "FR", "CN", "CA", "NL"}:
+    if iso not in {"US", "FR", "CN", "CA", "NL", "GB", "DE"}:
         raise SystemExit(f"unverified origin iso for {ep.get('id')}: {iso!r}")
     return {"iso": iso, "name": name}
 
@@ -196,7 +229,7 @@ def hosting_badge(ep: dict) -> str:
 
 
 def label_of(ep: dict) -> str:
-    return LABELS[ep["id"]]
+    return LABELS.get(ep["id"], ep["id"])
 
 
 def notation(ep: dict) -> str:

@@ -190,6 +190,61 @@ PRIORITY_HUB_SNIPPETS = {
 
 COMPARISONS = [
     {
+        "slug": "enterprise-clouds-zdr",
+        "title": "Enterprise Cloud AI ZDR Compared: AWS vs Google vs Azure vs Oracle vs IBM | zdr.dev",
+        "h1": "Enterprise cloud AI zero data retention (ZDR) compared",
+        "description": (
+            "Compare ZDR across major cloud AI platforms: AWS Bedrock, Google Vertex AI, "
+            "Microsoft Azure Foundry, Oracle OCI Generative AI, IBM watsonx.ai, Databricks, and Snowflake."
+        ),
+        "intro": (
+            "Enterprise cloud platforms differ sharply on whether zero data retention is architectural "
+            "by default (0.5), contractual with approval or configuration (1.0), or no-training only (3.0). "
+            "This table compares each cloud endpoint graded in the zdr.dev registry."
+        ),
+        "providers": ["AWS", "Google", "Microsoft", "Oracle", "IBM", "Databricks", "Snowflake"],
+        "endpoint_ids": [
+            "bedrock-none-mode",
+            "oracle-oci-genai-dedicated",
+            "oracle-oci-genai-ondemand",
+            "ibm-watsonx-ai",
+            "vertex-geap",
+            "azure-openai-foundry",
+            "databricks-ai-assistive-zdr",
+            "snowflake-cortex-ai",
+        ],
+    },
+    {
+        "slug": "voice-speech-apis-zdr",
+        "title": "Voice & Speech AI APIs ZDR Compared: Google STT, Speechmatics, Gladia, ElevenLabs | zdr.dev",
+        "h1": "Voice and speech AI APIs zero data retention (ZDR) compared",
+        "description": (
+            "Compare zero data retention (ZDR) across speech-to-text and voice AI APIs: OpenAI Whisper, "
+            "Google Cloud STT, Speechmatics, Gladia, ElevenLabs, Cartesia, Rev AI, Deepgram, and AssemblyAI."
+        ),
+        "intro": (
+            "Audio and transcription APIs split sharply between in-memory streaming/sync endpoints "
+            "(ZDR 0.5) and asynchronous batch endpoints that store audio and transcripts for days or "
+            "up to a year. Compare verified voice and speech endpoints below."
+        ),
+        "providers": ["OpenAI", "Google", "Speechmatics", "Gladia", "ElevenLabs", "Cartesia", "Rev AI", "Deepgram", "AssemblyAI"],
+        "endpoint_ids": [
+            "openai-whisper-transcriptions",
+            "google-cloud-stt-sync-streaming",
+            "speechmatics-realtime",
+            "cartesia-enterprise-zdr",
+            "elevenlabs-zrm-enterprise",
+            "gladia-enterprise-zdr",
+            "google-cloud-stt-async",
+            "speechmatics-batch",
+            "rev-ai-async-api",
+            "elevenlabs-api-default",
+            "gladia-api-standard",
+            "deepgram-llm-think-fast",
+            "assemblyai-api-default",
+        ],
+    },
+    {
         "slug": "ai-gateways-zdr",
         "title": "AI Gateways ZDR Compared: OpenRouter vs Vercel vs Cloudflare vs Portkey | zdr.dev",
         "h1": "AI gateways zero data retention (ZDR) compared",
@@ -228,11 +283,15 @@ COMPARISONS = [
             "All three endpoints below reach contractual ZDR (1.0) when configured on their enterprise "
             "or privacy-mode lanes, with different scope and subprocessor carve-outs."
         ),
-        "providers": ["Cursor", "GitHub", "Anthropic"],
+        "providers": ["Cursor", "GitHub", "Anthropic", "Google", "Sourcegraph", "AWS", "Cognition"],
         "endpoint_ids": [
             "claude-code-enterprise-zdr",
             "cursor-privacy-mode",
             "github-copilot-business-enterprise",
+            "google-gemini-code-assist",
+            "sourcegraph-cody-enterprise",
+            "aws-amazon-q-developer-pro",
+            "cognition-devin-default",
         ],
     },
     {
@@ -1481,6 +1540,8 @@ OPEN_WEIGHT_HOST_IDS = {
     "cerebras",
     "nebius-token-factory-zdr",
     "hyperbolic-inference",
+    "inference-net-zdr",
+    "featherless-api",
     "cloudflare-workers-ai",
     "openrouter-zdr-only",
     "vercel-ai-gateway-audited-zdr",
@@ -1502,6 +1563,8 @@ MODEL_FAMILY_ZDR_HOSTS = {
         "together-zdr",
         "nebius-token-factory-zdr",
         "hyperbolic-inference",
+        "inference-net-zdr",
+        "featherless-api",
         "openrouter-zdr-only",
         "vercel-ai-gateway-audited-zdr",
     ],
@@ -1516,6 +1579,8 @@ MODEL_FAMILY_ZDR_HOSTS = {
         "cerebras",
         "nebius-token-factory-zdr",
         "hyperbolic-inference",
+        "inference-net-zdr",
+        "featherless-api",
         "openrouter-zdr-only",
         "vercel-ai-gateway-audited-zdr",
     ],
