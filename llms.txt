@@ -4,7 +4,7 @@
 
 Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes. zdr.dev scores that claim per endpoint (model x platform x feature), never per company. Scale: 4.0 (open intake) down to 0.0 (sovereign). Lower is better.
 
-Last verified: 2026-12-29. 62 endpoints across 41 providers. Full markdown digest: https://zdr.dev/llms-full.txt
+Last verified: 2026-12-29. 95 endpoints across 57 providers. Full markdown digest: https://zdr.dev/llms-full.txt
 
 ## Core pages
 - What is ZDR? (pillar guide + live table): https://zdr.dev/what-is-zdr
@@ -26,6 +26,8 @@ Last verified: 2026-12-29. 62 endpoints across 41 providers. Full markdown diges
 - Raw JSON dataset: https://zdr.dev/registry.json
 
 ## Comparisons
+- Enterprise cloud AI zero data retention (ZDR) compared: https://zdr.dev/compare/enterprise-clouds-zdr
+- Voice and speech AI APIs zero data retention (ZDR) compared: https://zdr.dev/compare/voice-speech-apis-zdr
 - AI gateways zero data retention (ZDR) compared: https://zdr.dev/compare/ai-gateways-zdr
 - AI coding tools zero data retention (ZDR) compared: https://zdr.dev/compare/ai-coding-tools-zdr
 - DeepSeek, Qwen, Kimi, GLM, and MiniMax: first-party APIs vs ZDR hosts: https://zdr.dev/compare/deepseek-qwen-kimi-zdr-hosts
@@ -34,30 +36,40 @@ Last verified: 2026-12-29. 62 endpoints across 41 providers. Full markdown diges
 
 ## Provider hubs
 - Alibaba ZDR (2 endpoints): https://zdr.dev/p/alibaba
-- Anthropic ZDR (4 endpoints): https://zdr.dev/p/anthropic
+- Anthropic ZDR (5 endpoints): https://zdr.dev/p/anthropic
 - AssemblyAI ZDR (1 endpoints): https://zdr.dev/p/assemblyai
-- AWS ZDR (1 endpoints): https://zdr.dev/p/aws
+- AWS ZDR (2 endpoints): https://zdr.dev/p/aws
 - Baseten ZDR (2 endpoints): https://zdr.dev/p/baseten
 - Brave ZDR (2 endpoints): https://zdr.dev/p/brave
 - Cartesia ZDR (1 endpoints): https://zdr.dev/p/cartesia
 - Cerebras ZDR (1 endpoints): https://zdr.dev/p/cerebras
 - Cloudflare ZDR (3 endpoints): https://zdr.dev/p/cloudflare
+- Cognition ZDR (1 endpoints): https://zdr.dev/p/cognition
 - Cohere ZDR (2 endpoints): https://zdr.dev/p/cohere
 - Cursor ZDR (1 endpoints): https://zdr.dev/p/cursor
+- Databricks ZDR (1 endpoints): https://zdr.dev/p/databricks
 - Deepgram ZDR (1 endpoints): https://zdr.dev/p/deepgram
 - DeepInfra ZDR (1 endpoints): https://zdr.dev/p/deepinfra
 - DeepSeek ZDR (1 endpoints): https://zdr.dev/p/deepseek
 - ElevenLabs ZDR (2 endpoints): https://zdr.dev/p/elevenlabs
 - Exa ZDR (1 endpoints): https://zdr.dev/p/exa
+- Featherless ZDR (1 endpoints): https://zdr.dev/p/featherless
 - Firecrawl ZDR (1 endpoints): https://zdr.dev/p/firecrawl
 - Fireworks AI ZDR (1 endpoints): https://zdr.dev/p/fireworks-ai
+- FriendliAI ZDR (1 endpoints): https://zdr.dev/p/friendliai
 - GitHub ZDR (1 endpoints): https://zdr.dev/p/github
-- Google ZDR (2 endpoints): https://zdr.dev/p/google
+- Gladia ZDR (2 endpoints): https://zdr.dev/p/gladia
+- Google ZDR (6 endpoints): https://zdr.dev/p/google
 - Groq ZDR (2 endpoints): https://zdr.dev/p/groq
+- Helicone ZDR (1 endpoints): https://zdr.dev/p/helicone
 - Hugging Face ZDR (1 endpoints): https://zdr.dev/p/huggingface
 - Hyperbolic ZDR (1 endpoints): https://zdr.dev/p/hyperbolic
+- IBM ZDR (1 endpoints): https://zdr.dev/p/ibm
+- Inference.net ZDR (1 endpoints): https://zdr.dev/p/inference-net
+- LangChain ZDR (1 endpoints): https://zdr.dev/p/langchain
+- Langfuse ZDR (1 endpoints): https://zdr.dev/p/langfuse
 - Meta ZDR (1 endpoints): https://zdr.dev/p/meta
-- Microsoft ZDR (1 endpoints): https://zdr.dev/p/microsoft
+- Microsoft ZDR (2 endpoints): https://zdr.dev/p/microsoft
 - MiniMax ZDR (1 endpoints): https://zdr.dev/p/minimax
 - Mistral ZDR (2 endpoints): https://zdr.dev/p/mistral
 - Modal ZDR (1 endpoints): https://zdr.dev/p/modal
@@ -65,27 +77,43 @@ Last verified: 2026-12-29. 62 endpoints across 41 providers. Full markdown diges
 - Nebius ZDR (2 endpoints): https://zdr.dev/p/nebius
 - Nodecode ZDR (1 endpoints): https://zdr.dev/p/nodecode
 - NVIDIA ZDR (1 endpoints): https://zdr.dev/p/nvidia
-- OpenAI ZDR (2 endpoints): https://zdr.dev/p/openai
+- OpenAI ZDR (7 endpoints): https://zdr.dev/p/openai
 - OpenRouter ZDR (3 endpoints): https://zdr.dev/p/openrouter
-- Perplexity ZDR (1 endpoints): https://zdr.dev/p/perplexity
+- Oracle ZDR (2 endpoints): https://zdr.dev/p/oracle
+- Perplexity ZDR (3 endpoints): https://zdr.dev/p/perplexity
 - Portkey ZDR (2 endpoints): https://zdr.dev/p/portkey
 - Replicate ZDR (1 endpoints): https://zdr.dev/p/replicate
+- Rev AI ZDR (1 endpoints): https://zdr.dev/p/rev-ai
+- Snowflake ZDR (1 endpoints): https://zdr.dev/p/snowflake
+- Sourcegraph ZDR (1 endpoints): https://zdr.dev/p/sourcegraph
+- Speechmatics ZDR (2 endpoints): https://zdr.dev/p/speechmatics
 - Together AI ZDR (2 endpoints): https://zdr.dev/p/together-ai
 - Vercel ZDR (2 endpoints): https://zdr.dev/p/vercel
+- Voyage AI ZDR (1 endpoints): https://zdr.dev/p/voyage-ai
 - xAI ZDR (2 endpoints): https://zdr.dev/p/xai
 - Z.AI ZDR (1 endpoints): https://zdr.dev/p/z-ai
 
 ## Graded endpoints (lowest residual retention first)
 - aws/bedrock · mode:none (ZDR 0.5 · A): https://zdr.dev/e/bedrock-none-mode
+- inference.net/api · zdr default (ZDR 0.5 (f) · A): https://zdr.dev/e/inference-net-zdr
 - modal/model-apis · audited zdr (ZDR 0.5 · A): https://zdr.dev/e/modal-model-apis-zdr
 - vercel/ai-gateway · audited zdr (ZDR 0.5 (x) · A): https://zdr.dev/e/vercel-ai-gateway-audited-zdr
 - baseten/dedicated · sync (ZDR 0.5 (f) · B): https://zdr.dev/e/baseten-dedicated-sync
 - baseten/model-apis · zdr (ZDR 0.5 · B): https://zdr.dev/e/baseten-model-apis
 - deepinfra/api · open models (ZDR 0.5 (f) · B): https://zdr.dev/e/deepinfra-open-models
 - fireworks/api · open models (ZDR 0.5 (f) · B): https://zdr.dev/e/fireworks-open-models
+- google/cloud-stt · sync & streaming (ZDR 0.5 (f) · B): https://zdr.dev/e/google-cloud-stt-sync-streaming
 - groq/api · zdr toggled (ZDR 0.5 · B): https://zdr.dev/e/groq-zdr
+- helicone/gateway · omit logs (ZDR 0.5 (f,x) · B): https://zdr.dev/e/helicone-omit-logs
+- ibm/watsonx.ai · foundation models (ZDR 0.5 (f) · B): https://zdr.dev/e/ibm-watsonx-ai
+- openai/audio-transcriptions · default (ZDR 0.5 · B): https://zdr.dev/e/openai-whisper-transcriptions
+- openai/moderations · default (ZDR 0.5 · B): https://zdr.dev/e/openai-moderations-api
 - openrouter/api · zdr only (ZDR 0.5 (f,x) · B): https://zdr.dev/e/openrouter-zdr-only
+- oracle/oci-genai · dedicated (ZDR 0.5 (f) · B): https://zdr.dev/e/oracle-oci-genai-dedicated
+- oracle/oci-genai · on-demand (ZDR 0.5 (s,f) · B): https://zdr.dev/e/oracle-oci-genai-ondemand
 - perplexity/api · chat completions (ZDR 0.5 · B): https://zdr.dev/e/perplexity-api
+- perplexity/embeddings · zdr default (ZDR 0.5 · B): https://zdr.dev/e/perplexity-embeddings-api
+- speechmatics/realtime · websocket (ZDR 0.5 · B): https://zdr.dev/e/speechmatics-realtime
 - xai/api · zdr toggled (ZDR 0.5 (r) · B): https://zdr.dev/e/xai-zdr
 - cerebras/api · inference (ZDR 0.5 · C): https://zdr.dev/e/cerebras
 - nodecode/api · cyber v1 (ZDR 0.5 (f) · C): https://zdr.dev/e/nodecode-cyber-v1
@@ -100,15 +128,20 @@ Last verified: 2026-12-29. 62 endpoints across 41 providers. Full markdown diges
 - cloudflare/workers-ai (ZDR 1.0 (f) · B): https://zdr.dev/e/cloudflare-workers-ai
 - cohere/api · zdr (ZDR 1.0 (s,r) · B): https://zdr.dev/e/cohere-zdr
 - cursor/ide · privacy mode (ZDR 1.0 (s,x) · B): https://zdr.dev/e/cursor-privacy-mode
+- databricks/ai-assistive · partner zdr (ZDR 1.0 (s,x) · B): https://zdr.dev/e/databricks-ai-assistive-zdr
 - exa/api · zdr (ZDR 1.0 (f) · B): https://zdr.dev/e/exa-api-zdr
+- featherless/api · stateless (ZDR 1.0 · B): https://zdr.dev/e/featherless-api
 - firecrawl/api · ent zdr (ZDR 1.0 (f,x) · B): https://zdr.dev/e/firecrawl-enterprise-zdr
 - github/copilot · business/ent (ZDR 1.0 (s,x) · B): https://zdr.dev/e/github-copilot-business-enterprise
+- gladia/stt · enterprise zdr (ZDR 1.0 (f) · B): https://zdr.dev/e/gladia-enterprise-zdr
+- google/gemini-code-assist · std & ent (ZDR 1.0 (f) · B): https://zdr.dev/e/google-gemini-code-assist
 - google/vertex · geap (ZDR 1.0 (s,f,r) · B): https://zdr.dev/e/vertex-geap
 - hyperbolic/api · inference (ZDR 1.0 · B): https://zdr.dev/e/hyperbolic-inference
 - microsoft/azure-openai · foundry (ZDR 1.0 (s,f,h,r) · B): https://zdr.dev/e/azure-openai-foundry
 - mistral/api · zdr approved (ZDR 1.0 (f) · B): https://zdr.dev/e/mistral-zdr
 - nebius/token-factory · zdr (ZDR 1.0 · B): https://zdr.dev/e/nebius-token-factory-zdr
 - portkey/gateway · hybrid vpc (ZDR 1.0 (x) · B): https://zdr.dev/e/portkey-hybrid-vpc
+- sourcegraph/cody · enterprise (ZDR 1.0 (s,x) · B): https://zdr.dev/e/sourcegraph-cody-enterprise
 - together/api · zdr on (ZDR 1.0 (f) · B): https://zdr.dev/e/together-zdr
 - vercel/ai-gateway · zdr (ZDR 1.0 (f,x) · B): https://zdr.dev/e/vercel-ai-gateway-zdr
 - anthropic/claude-covered · all platforms (ZDR 2.0 (s,h) · A): https://zdr.dev/e/anthropic-covered-models
@@ -116,25 +149,43 @@ Last verified: 2026-12-29. 62 endpoints across 41 providers. Full markdown diges
 - anthropic/api · default (ZDR 2.0 (s) · B): https://zdr.dev/e/anthropic-api-default
 - brave/search-api · default (ZDR 2.0 · B): https://zdr.dev/e/brave-search-api-default
 - cloudflare/ai-gateway · default (ZDR 2.0 (f,x) · B): https://zdr.dev/e/cloudflare-ai-gateway-default
+- google/cloud-stt · async (ZDR 2.0 · B): https://zdr.dev/e/google-cloud-stt-async
 - google/gemini-api · paid tier (ZDR 2.0 (f,h) · B): https://zdr.dev/e/gemini-api-paid
 - groq/api · default (ZDR 2.0 · B): https://zdr.dev/e/groq-default
+- langchain/langsmith-cloud · base 14d (ZDR 2.0 (f) · B): https://zdr.dev/e/langsmith-cloud-base
 - mistral/api · default (ZDR 2.0 (f) · B): https://zdr.dev/e/mistral-default
+- openai/embeddings · default (ZDR 2.0 · B): https://zdr.dev/e/openai-embeddings-api-default
 - openai/api · default (ZDR 2.0 (f,h) · B): https://zdr.dev/e/openai-api-default
+- openai/realtime · default (ZDR 2.0 · B): https://zdr.dev/e/openai-realtime-api-default
 - portkey/gateway · saas enterprise (ZDR 2.0 (f,x) · B): https://zdr.dev/e/portkey-saas-enterprise
 - replicate/api · predictions (ZDR 2.0 (f) · B): https://zdr.dev/e/replicate-api
+- rev-ai/async-stt · 30d max (ZDR 2.0 · B): https://zdr.dev/e/rev-ai-async-api
+- speechmatics/batch · 7d (ZDR 2.0 · B): https://zdr.dev/e/speechmatics-batch
 - xai/api · default (ZDR 2.0 · B): https://zdr.dev/e/xai-default
 - z.ai/api · international (ZDR 3.0 (s) · A): https://zdr.dev/e/z-ai-api
+- anthropic/claude-for-work · chat (ZDR 3.0 (s,f) · B): https://zdr.dev/e/anthropic-claude-for-work
+- aws/amazon-q-developer · pro (ZDR 3.0 (f) · B): https://zdr.dev/e/aws-amazon-q-developer-pro
 - elevenlabs/api · default (ZDR 3.0 (f) · B): https://zdr.dev/e/elevenlabs-api-default
+- friendliai/api · default (ZDR 3.0 · B): https://zdr.dev/e/friendliai-api
+- gladia/stt · free & standard (ZDR 3.0 (f) · B): https://zdr.dev/e/gladia-api-standard
+- google/gemini · workspace (ZDR 3.0 (f) · B): https://zdr.dev/e/google-gemini-workspace
 - huggingface/inference · router (ZDR 3.0 (x) · B): https://zdr.dev/e/huggingface-inference-router
+- langfuse/cloud · default (ZDR 3.0 (f) · B): https://zdr.dev/e/langfuse-cloud-default
+- microsoft/m365-copilot · tenant (ZDR 3.0 (f) · B): https://zdr.dev/e/microsoft-365-copilot
 - nebius/token-factory · default (ZDR 3.0 (f) · B): https://zdr.dev/e/nebius-token-factory-default
+- openai/chatgpt · enterprise & edu (ZDR 3.0 (f) · B): https://zdr.dev/e/openai-chatgpt-enterprise-edu
 - openrouter/api · default (ZDR 3.0 (x) · B): https://zdr.dev/e/openrouter-default
 - openrouter/api · zdr, self-serve default (ZDR 3.0 (s,f,x) · B): https://zdr.dev/e/openrouter-zdr
+- perplexity/api · default (ZDR 3.0 (x) · B): https://zdr.dev/e/perplexity-api-default
+- snowflake/cortex-ai · default (ZDR 3.0 (s) · B): https://zdr.dev/e/snowflake-cortex-ai
 - together/api · prompt storage on (ZDR 3.0 (x) · B): https://zdr.dev/e/together-default
 - meta/model-api (ZDR 3.0 · C): https://zdr.dev/e/meta-model-api
 - nvidia/api-catalog · trial (ZDR 4.0 (s,x) · A): https://zdr.dev/e/nvidia-api-catalog
 - assemblyai/api · default (ZDR 4.0 (f) · B): https://zdr.dev/e/assemblyai-api-default
+- cognition/devin · default (ZDR 4.0 (s) · B): https://zdr.dev/e/cognition-devin-default
 - cohere/api · default (ZDR 4.0 (s,h,r,x) · B): https://zdr.dev/e/cohere-saas-default
 - deepgram/think · think-fast (ZDR 4.0 (f) · B): https://zdr.dev/e/deepgram-llm-think-fast
 - deepseek/api · first-party (ZDR 4.0 · B): https://zdr.dev/e/deepseek-api-firstparty
 - minimax/api · first-party (ZDR 4.0 (s) · B): https://zdr.dev/e/minimax-api
 - moonshot/kimi-api · first-party (ZDR 4.0 (f) · B): https://zdr.dev/e/moonshot-kimi-api
+- voyage-ai/api · default (ZDR 4.0 · B): https://zdr.dev/e/voyage-ai-api-default

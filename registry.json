@@ -2753,6 +2753,1191 @@
           "source": "https://brave.com/blog/search-api-zero-data-retention/"
         }
       ]
+    },
+    {
+      "id": "oracle-oci-genai-dedicated",
+      "provider": "Oracle",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "OCI Generative AI (Dedicated AI Clusters & Imported Models)",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "cloud-dedicated",
+      "default_posture": "No prompt or response retention for model inference; cluster is dedicated to the customer; no model training.",
+      "zdr_path": "default on Dedicated AI Clusters and Imported Models",
+      "carve_outs": "Opt-in stateful features (Stored Responses, Conversations, Files, or Memory) retain content until deleted. Fine-tuning datasets in Object Storage remain managed by the customer.",
+      "sources": [
+        "https://docs.oracle.com/en-us/iaas/Content/generative-ai/data-handling.htm"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Oracle OCI Generative AI Data Handling docs: 'The service doesn't retain your prompts and responses as part of model inference. Model providers don't use them for their own model training, model improvement, or other independent purposes.'",
+          "source": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/data-handling.htm"
+        }
+      ]
+    },
+    {
+      "id": "oracle-oci-genai-ondemand",
+      "provider": "Oracle",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "OCI Generative AI On-Demand (OCI-hosted Cohere, Meta Llama, OpenAI gpt-oss)",
+      "score": 0.5,
+      "flags": [
+        "s",
+        "f"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "cloud-managed",
+      "default_posture": "OCI-hosted on-demand foundation models do not retain prompts or responses as part of inference and are not sent to external providers.",
+      "zdr_path": "default on OCI-hosted on-demand models (Cohere, Meta Llama, OpenAI gpt-oss)",
+      "carve_outs": "Externally hosted on-demand models (Google Gemini and xAI Grok) forward inference requests to Google or xAI and are outside this lane. Opt-in Stored Responses, Conversations, Files, and Memory retain state.",
+      "sources": [
+        "https://docs.oracle.com/en-us/iaas/Content/generative-ai/data-handling.htm"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "s",
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Oracle OCI Generative AI Data Handling docs: Cohere, Meta Llama, and OpenAI gpt-oss are hosted by OCI Generative AI without inference prompt/response retention; Google Gemini and xAI Grok are forwarded externally.",
+          "source": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/data-handling.htm"
+        }
+      ]
+    },
+    {
+      "id": "ibm-watsonx-ai",
+      "provider": "IBM",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "watsonx.ai Foundation Model API & Prompt Lab",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "cloud-managed",
+      "default_posture": "IBM cannot access prompts or outputs; text submitted to the API or Prompt Lab is not stored, monitored, or logged unless explicitly saved.",
+      "zdr_path": "default on watsonx.ai foundation model inference",
+      "carve_outs": "Prompts or outputs explicitly saved as a prompt template, notebook, or asset persist in customer storage; optional watsonx.governance monitoring logs inputs if provisioned.",
+      "sources": [
+        "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-security.html?context=wx"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from IBM watsonx.ai docs: 'IBM cannot access your prompts or tuned models... Text that you add to or submit in the Prompt Lab or API is not stored unless you save it. IBM does not monitor or log foundation model input.'",
+          "source": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-security.html?context=wx"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-cortex-ai",
+      "provider": "Snowflake",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Snowflake Cortex AI Features (Functions, Agents, Search, Analyst)",
+      "score": 3.0,
+      "flags": [
+        "s"
+      ],
+      "evidence": "B",
+      "license": "mixed",
+      "hosting": "cloud-managed",
+      "default_posture": "Inputs and outputs are isolated per customer and not used to train models for other customers; no explicit zero-retention window published on the Trust & Safety FAQ.",
+      "zdr_path": null,
+      "carve_outs": "Preview features may carry separate terms. Cross-region inference and optional partner models may have distinct routing.",
+      "sources": [
+        "https://www.snowflake.com/en/legal/compliance/snowflake-ai-trust-and-safety/"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "s"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Snowflake AI Trust and Safety FAQ: 'No, we do not use your Usage Data or Customer Data (in each case, including any Inputs or Outputs of Snowflake AI Features) to train any Model to be made available for use by other customers.' Scored 3.0 because no explicit zero-retention or <=90d deletion window is published on the FAQ.",
+          "source": "https://www.snowflake.com/en/legal/compliance/snowflake-ai-trust-and-safety/"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-assistive-zdr",
+      "provider": "Databricks",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Databricks Partner-Powered AI Assistive Features",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "cloud-managed",
+      "default_posture": "No model training on prompts or responses; partner-powered assistive features route through zero data retention endpoints with model partners (no abuse monitoring retention).",
+      "zdr_path": "default for partner-powered AI assistive features under Databricks AI trust controls",
+      "carve_outs": "Traffic crosses to model partners (such as Azure OpenAI or Anthropic) under partner ZDR endpoints; Azure OpenAI content filtering applies where used. Separate workspace storage retains customer notebooks and tables.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/databricks/databricks-ai/databricks-ai-trust"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Azure Databricks AI Trust docs: 'Our model partners do not retain data you submit through these features, even for abuse monitoring. Our partner-powered AI assistive features use zero data retention endpoints from our model partners.'",
+          "source": "https://learn.microsoft.com/en-us/azure/databricks/databricks-ai/databricks-ai-trust"
+        }
+      ]
+    },
+    {
+      "id": "openai-chatgpt-enterprise-edu",
+      "provider": "OpenAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "ChatGPT Enterprise / Business / Edu (chat product, non-API)",
+      "score": 3.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "No model training on business data by default; chat conversations and uploaded files are retained according to workspace retention settings rather than zero data retention.",
+      "zdr_path": "API ZDR applies to eligible API endpoints only, not ChatGPT workspace chat history",
+      "carve_outs": "Connected third-party apps retrieve and send data per admin settings; opt-in feedback mechanisms can share data if enabled by users.",
+      "sources": [
+        "https://openai.com/enterprise-privacy/"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from OpenAI Enterprise Privacy page: 'By default, we do not use your business data for training our models... You control how long your data is retained (ChatGPT Enterprise, ChatGPT for Healthcare, ChatGPT Edu).'",
+          "source": "https://openai.com/enterprise-privacy/"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-claude-for-work",
+      "provider": "Anthropic",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Claude for Work (Team & Enterprise web/desktop chat, non-API)",
+      "score": 3.0,
+      "flags": [
+        "s",
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Commercial terms prohibit model training by default, but Claude for Work chat history is retained in the workspace and excluded from API ZDR agreements.",
+      "zdr_path": "Anthropic ZDR agreements apply only to eligible API endpoints and Commercial org API-key products such as Claude Code Enterprise",
+      "carve_outs": "Anthropic Privacy Center explicitly excludes standard Claude.ai / Claude for Work chat products from API Zero Data Retention agreements.",
+      "sources": [
+        "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "s",
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Anthropic Privacy Center: 'Under these agreements, the only products to which zero data retention applies are eligible Anthropic APIs, Anthropic products that use your Commercial organization API key (including Claude Code accessed via the API)...'",
+          "source": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to"
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-workspace",
+      "provider": "Google",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Gemini for Google Workspace (Gmail, Docs, Drive, Meet, Gemini app)",
+      "score": 3.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Workspace customer data is not used to train generative AI models outside the customer domain without permission; prompts and chats persist under Workspace retention controls.",
+      "zdr_path": "no zero data retention mode for Workspace chat history; use Vertex AI for API ZDR",
+      "carve_outs": "Conversations in the Gemini app and Workspace artifacts follow Google Workspace Vault and admin retention settings.",
+      "sources": [
+        "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Google Workspace Generative AI Privacy Hub (updated Dec 10, 2026): no model training on Workspace data without permission; prompts and chats retained under customer Workspace controls.",
+          "source": "https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-365-copilot",
+      "provider": "Microsoft",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Microsoft 365 Copilot & Copilot Chat",
+      "score": 3.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Prompts and responses are not used to train foundation models, and are retained in customer tenant storage governed by Microsoft Purview retention policies.",
+      "zdr_path": "no zero data retention mode for M365 Copilot chat history; Purview retention policies control lifecycle",
+      "carve_outs": "Retention policies for Microsoft 365 Copilot and Copilot Chat are configured separately from Teams chats in Microsoft Purview.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/retention-policies-copilot"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Microsoft Purview documentation: Copilot prompts and responses are stored in customer tenant locations governed by Purview retention policies rather than zero retention.",
+          "source": "https://learn.microsoft.com/en-us/purview/retention-policies-copilot"
+        }
+      ]
+    },
+    {
+      "id": "perplexity-embeddings-api",
+      "provider": "Perplexity",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Embeddings API (ZDR default)",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Zero data retention by default on the Perplexity Embeddings API: inputs and outputs are not stored or logged; no training.",
+      "zdr_path": "default on Perplexity Embeddings API",
+      "carve_outs": "Applies specifically to the Embeddings API; other Perplexity APIs require an account-level ZDR written agreement.",
+      "sources": [
+        "https://docs.perplexity.ai/docs/resources/privacy-security"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Perplexity API Privacy & Security docs: 'The exception is the Embeddings API, which applies ZDR by default: inputs and outputs are not stored or logged.'",
+          "source": "https://docs.perplexity.ai/docs/resources/privacy-security"
+        }
+      ]
+    },
+    {
+      "id": "perplexity-api-default",
+      "provider": "Perplexity",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "API Platform default (without written ZDR agreement)",
+      "score": 3.0,
+      "flags": [
+        "x"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "No training on Customer Content by default, but Zero Data Retention is not enabled by default and no fixed deletion window is published for non-ZDR accounts.",
+      "zdr_path": "account-level ZDR configuration under a written agreement with Perplexity for eligible customers",
+      "carve_outs": "Third-party models served through the API are subject to those providers' retention terms. Embeddings API is scored separately at 0.5.",
+      "sources": [
+        "https://docs.perplexity.ai/docs/resources/privacy-security"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Perplexity API Privacy & Security docs: 'No training by default... Zero Data Retention is not default: ZDR is available only to eligible customers through an account-level configuration under a written agreement with Perplexity.'",
+          "source": "https://docs.perplexity.ai/docs/resources/privacy-security"
+        }
+      ]
+    },
+    {
+      "id": "inference-net-zdr",
+      "provider": "Inference.net",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Serverless Inference API (non-ad models, ZDR default)",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "A",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "ZDR enabled by default on new teams: Customer Content held in host/GPU memory only, never written to disk, server logs, or backups; core dumps disabled; SOC 2 Type II.",
+      "zdr_path": "enabled by default for new teams on non-ad serverless models; managed under Settings -> General; DPA available on request",
+      "carve_outs": "Batch API, file uploads, and saved Playground snapshots are disabled while ZDR is enabled. Ad-supported models are excluded. Ephemeral KV/prompt caches hold non-plaintext numerical state in volatile memory only.",
+      "sources": [
+        "https://inference.net/zero-data-retention/"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "A",
+          "note": "Seeded from Inference.net Zero Data Retention Policy (updated Dec 23, 2026): 'Customer Content is held in host and GPU memory only as needed to fulfill the request and is never written to persistent storage, server logs, or backups... core dumps are disabled on inference nodes.'",
+          "source": "https://inference.net/zero-data-retention/"
+        }
+      ]
+    },
+    {
+      "id": "featherless-api",
+      "provider": "Featherless",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Open-Weights Inference API",
+      "score": 1.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "Featherless states it does not log chats, prompts, or completions sent through the API; requests are processed in real time and not stored on servers.",
+      "zdr_path": "default on API requests",
+      "carve_outs": "Policy-level documentation without published architectural verification or SOC 2 audit details on the privacy and logging page.",
+      "sources": [
+        "https://featherless.ai/docs/privacy-and-logging"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Featherless Privacy and Logging docs (updated Dec 18, 2026): 'Featherless does not log chats, prompts, or completions sent through our API. Requests made via the API are processed in real time and are not stored on our servers.'",
+          "source": "https://featherless.ai/docs/privacy-and-logging"
+        }
+      ]
+    },
+    {
+      "id": "friendliai-api",
+      "provider": "FriendliAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Friendli Model APIs & Dedicated Endpoints",
+      "score": 3.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "open-weights",
+      "hosting": "provider-hosted",
+      "default_posture": "By default, FriendliAI does not share request or response contents with third parties and does not use them to train models; no retention window or ZDR guarantee is published.",
+      "zdr_path": null,
+      "carve_outs": "Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention.",
+      "sources": [
+        "https://friendli.ai/docs/guides/data-handling"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from FriendliAI Data Privacy and Security docs (modified Oct 6, 2026): 'By default, FriendliAI does not share request or response contents with third parties. By default, FriendliAI does not use request or response contents to train models.'",
+          "source": "https://friendli.ai/docs/guides/data-handling"
+        }
+      ]
+    },
+    {
+      "id": "openai-whisper-transcriptions",
+      "provider": "OpenAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Audio Transcriptions & Translations (/v1/audio/transcriptions, /v1/audio/translations)",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "OpenAI Data Controls table lists no training, None for abuse monitoring retention, and None for application state retention by default.",
+      "zdr_path": "default on /v1/audio/transcriptions and /v1/audio/translations",
+      "carve_outs": "Applies to /v1/audio/transcriptions and /v1/audio/translations; /v1/audio/speech retains 30d abuse logs by default and /v1/audio/voices retains state until deleted.",
+      "sources": [
+        "https://platform.openai.com/docs/guides/your-data"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from OpenAI Data Controls endpoint table: /v1/audio/transcriptions and /v1/audio/translations list Training: No, Abuse monitoring retention: None, Application state retention: None, ZDR eligible: Yes.",
+          "source": "https://platform.openai.com/docs/guides/your-data"
+        }
+      ]
+    },
+    {
+      "id": "openai-moderations-api",
+      "provider": "OpenAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Moderations API (/v1/moderations)",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "OpenAI Data Controls table lists no training, None for abuse monitoring retention, and None for application state retention by default.",
+      "zdr_path": "default on /v1/moderations",
+      "carve_outs": "Applies specifically to the stateless /v1/moderations endpoint.",
+      "sources": [
+        "https://platform.openai.com/docs/guides/your-data"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from OpenAI Data Controls endpoint table: /v1/moderations lists Training: No, Abuse monitoring retention: None, Application state retention: None, ZDR eligible: Yes.",
+          "source": "https://platform.openai.com/docs/guides/your-data"
+        }
+      ]
+    },
+    {
+      "id": "openai-realtime-api-default",
+      "provider": "OpenAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Realtime API (/v1/realtime, default)",
+      "score": 2.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "No training by default; 30-day abuse monitoring retention; no application state stored.",
+      "zdr_path": "ZDR-eligible once approved for OpenAI API Zero Data Retention (drops abuse monitoring retention)",
+      "carve_outs": "Default tier retains abuse monitoring logs up to 30 days; /v1/live/sessions may retain up to 30 days if stored.",
+      "sources": [
+        "https://platform.openai.com/docs/guides/your-data"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from OpenAI Data Controls endpoint table: /v1/realtime lists Training: No, Abuse monitoring retention: 30 days, Application state: None, ZDR eligible: Yes.",
+          "source": "https://platform.openai.com/docs/guides/your-data"
+        }
+      ]
+    },
+    {
+      "id": "openai-embeddings-api-default",
+      "provider": "OpenAI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Embeddings API (/v1/embeddings, default)",
+      "score": 2.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "No training by default; 30-day abuse monitoring retention; no application state stored.",
+      "zdr_path": "ZDR-eligible once approved for OpenAI API Zero Data Retention",
+      "carve_outs": "Default tier retains abuse monitoring logs up to 30 days unless org/project ZDR is approved and enabled.",
+      "sources": [
+        "https://platform.openai.com/docs/guides/your-data"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from OpenAI Data Controls endpoint table: /v1/embeddings lists Training: No, Abuse monitoring retention: 30 days, Application state: None, ZDR eligible: Yes.",
+          "source": "https://platform.openai.com/docs/guides/your-data"
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-code-assist",
+      "provider": "Google",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Gemini Code Assist Standard & Enterprise",
+      "score": 1.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "cloud-managed",
+      "default_posture": "Stateless Google Cloud service: does not store prompts or responses in Google Cloud by default and does not use customer data to train models without permission.",
+      "zdr_path": "default on Gemini Code Assist Standard and Enterprise",
+      "carve_outs": "Optional Cloud Logging can be configured by customer admins to store prompts/responses; explicit user feedback forms can share logs if submitted. Individual/free tier is outside this row.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Google Cloud Gemini Code Assist docs: 'Because Gemini Code Assist Standard and Enterprise are stateless Google Cloud services, they don't store prompts and responses in Google Cloud... Google doesn't use your data to train our models without your permission.'",
+          "source": "https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance"
+        }
+      ]
+    },
+    {
+      "id": "sourcegraph-cody-enterprise",
+      "provider": "Sourcegraph",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Cody Enterprise (Sourcegraph Partner LLMs Zero Retention)",
+      "score": 1.0,
+      "flags": [
+        "s",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Sourcegraph and Partner LLMs do not train on Cody Enterprise code; Partner LLMs commit to Zero Retention of inputs, outputs, and embeddings beyond generation time.",
+      "zdr_path": "default on Cody Enterprise; self-hosted Enterprise with BYOK LLM removes Sourcegraph access to prompts",
+      "carve_outs": "Prompts are sent to third-party Partner LLM providers; enabling repository embeddings shares repository context with the third-party embedding/LLM provider under Zero Retention terms.",
+      "sources": [
+        "https://sourcegraph.com/terms/cody-notice"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "s",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Sourcegraph Cody Enterprise Terms of Use: 'Sourcegraph Partner LLMs will not retain any input or output from the model, including embeddings, beyond the time it takes to generate the output (Zero Retention).'",
+          "source": "https://sourcegraph.com/terms/cody-notice"
+        }
+      ]
+    },
+    {
+      "id": "cognition-devin-default",
+      "provider": "Cognition",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Devin AI (default posture before opt-out)",
+      "score": 4.0,
+      "flags": [
+        "s"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "By default, Cognition may use customer data for model training to improve Services, and retains data for the duration of the customer relationship.",
+      "zdr_path": "paid plans can opt out of training via Settings -> Data controls & privacy (Allow training off); no published ZDR",
+      "carve_outs": "Feedback Data and User Interaction Data are retained as long as needed; turning off Allow training stops model training on paid plans but does not establish zero data retention.",
+      "sources": [
+        "https://codeium.com/security"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 4.0,
+          "flags": [
+            "s"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Cognition Security docs: 'By default, we may use your data for model training purposes to improve and enhance the Services. If you're on a paid plan, you can opt out at any time by turning off Allow training under Data controls & privacy in Settings.'",
+          "source": "https://codeium.com/security"
+        }
+      ]
+    },
+    {
+      "id": "aws-amazon-q-developer-pro",
+      "provider": "AWS",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Amazon Q Developer Pro",
+      "score": 3.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "cloud-managed",
+      "default_posture": "Amazon Q stores questions, responses, and context (console metadata and code) in customer profile AWS Region or US Region to provide the service; Pro tier does not use content for service improvement.",
+      "zdr_path": null,
+      "carve_outs": "Free tier uses content for service improvement unless opted out; Pro tier retains conversation/context storage and routes certain features through US Regions.",
+      "sources": [
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-storage.html"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from AWS Amazon Q Developer Data Storage docs: 'Amazon Q stores your questions, its responses, and additional context, such as console metadata and code, to generate responses to your questions and requests.'",
+          "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/data-storage.html"
+        }
+      ]
+    },
+    {
+      "id": "google-cloud-stt-sync-streaming",
+      "provider": "Google",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Cloud Speech-to-Text API (Sync & Streaming, default without data logging opt-in)",
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "cloud-managed",
+      "default_posture": "Audio sent to sync or streaming endpoints is processed in memory and not stored; Google does not use content for training unless opted into data logging.",
+      "zdr_path": "default on Cloud Speech-to-Text sync and streaming endpoints (do not opt into data logging)",
+      "carve_outs": "Async endpoint stores transcripts for ~5 days (scored separately). Opting into the data logging program grants Google retention and improvement rights.",
+      "sources": [
+        "https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Google Cloud Speech-to-Text Data Usage FAQ: 'When you send audio to the Cloud Speech-to-Text API streaming or sync endpoints, Google processes it in memory and does not store any customer data.'",
+          "source": "https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq"
+        }
+      ]
+    },
+    {
+      "id": "google-cloud-stt-async",
+      "provider": "Google",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Cloud Speech-to-Text API (Async endpoint, default)",
+      "score": 2.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "cloud-managed",
+      "default_posture": "Input audio is not stored, but resulting transcripts are stored for approximately 5 days for retrieval; no training without data logging opt-in.",
+      "zdr_path": "use Sync or Streaming endpoints for in-memory zero storage (0.5)",
+      "carve_outs": "Transcripts persist ~5 days to allow async retrieval; opting into data logging enables model improvement use.",
+      "sources": [
+        "https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Google Cloud Speech-to-Text Data Usage FAQ: 'When you send audio to the Cloud Speech-to-Text API async endpoint, the resulting transcript is stored for a period of approximately 5 days to give you time to retrieve the transcript.'",
+          "source": "https://docs.cloud.google.com/speech-to-text/docs/v1/data-usage-faq"
+        }
+      ]
+    },
+    {
+      "id": "speechmatics-realtime",
+      "provider": "Speechmatics",
+      "origin": {
+        "iso": "GB",
+        "name": "United Kingdom"
+      },
+      "scope": "Speech-to-Text Realtime WebSocket API",
+      "score": 0.5,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Audio is streamed over WebSocket and never recorded or stored; transcripts are streamed back and discarded; processing happens in memory.",
+      "zdr_path": "default on Speechmatics Realtime WebSocket API",
+      "carve_outs": "Batch API retains audio and transcripts for 7 days by default (scored separately).",
+      "sources": [
+        "https://docs.speechmatics.com/administration/security-and-compliance"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Speechmatics Security and Compliance docs: 'Realtime. Audio is streamed over a WebSocket and is never recorded or stored. Transcripts are streamed back as they are produced and then discarded. Processing happens in memory.'",
+          "source": "https://docs.speechmatics.com/administration/security-and-compliance"
+        }
+      ]
+    },
+    {
+      "id": "speechmatics-batch",
+      "provider": "Speechmatics",
+      "origin": {
+        "iso": "GB",
+        "name": "United Kingdom"
+      },
+      "scope": "Speech-to-Text Batch API",
+      "score": 2.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Audio files, transcripts, and job configuration are stored for 7 days and deleted automatically, with manual earlier deletion available via API.",
+      "zdr_path": "use Realtime WebSocket API for in-memory zero storage (0.5) or delete jobs immediately via API",
+      "carve_outs": "7-day default retention window for async job retrieval unless explicitly deleted sooner via the Delete Job API.",
+      "sources": [
+        "https://docs.speechmatics.com/administration/security-and-compliance"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Speechmatics Security and Compliance docs: 'Batch. Audio files, transcripts, and job configuration are stored for 7 days, then deleted automatically. You can delete them sooner with the API.'",
+          "source": "https://docs.speechmatics.com/administration/security-and-compliance"
+        }
+      ]
+    },
+    {
+      "id": "gladia-enterprise-zdr",
+      "provider": "Gladia",
+      "origin": {
+        "iso": "FR",
+        "name": "France"
+      },
+      "scope": "Speech-to-Text API (Enterprise Zero Data Retention)",
+      "score": 1.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Ephemeral processing with immediate deletion after processing; results delivered via callbacks and not retrievable via API or playground.",
+      "zdr_path": "Enterprise plan request for dedicated Zero Data Retention option (distinct from custom retention value of 0, which deletes within 24h)",
+      "carve_outs": "API metadata and operational logs are handled separately from audio and transcripts. Standard and Free plans retain data up to 1 year.",
+      "sources": [
+        "https://docs.gladia.io/chapters/limits-and-specifications/data-retention"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 1.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Gladia Data Retention docs: 'Zero data retention (Enterprise): This separate option uses ephemeral processing and immediate deletion after processing... results are delivered through callbacks and are not available for later retrieval through the API or playground.'",
+          "source": "https://docs.gladia.io/chapters/limits-and-specifications/data-retention"
+        }
+      ]
+    },
+    {
+      "id": "gladia-api-standard",
+      "provider": "Gladia",
+      "origin": {
+        "iso": "FR",
+        "name": "France"
+      },
+      "scope": "Speech-to-Text API (Free / Standard retention)",
+      "score": 3.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Free accounts retain audio, transcripts, and metadata for 1 year by default; standard plans retain audio and transcripts for later API/playground retrieval.",
+      "zdr_path": "Enterprise plan required for custom retention or Zero Data Retention",
+      "carve_outs": "Retention exceeds the 90-day bounded threshold on default Free tier (1 year).",
+      "sources": [
+        "https://docs.gladia.io/chapters/limits-and-specifications/data-retention"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Gladia Data Retention docs: 'By default, Free accounts retain all data types for 1 year... Only Enterprise users are eligible for custom data retention and the zero data retention option.'",
+          "source": "https://docs.gladia.io/chapters/limits-and-specifications/data-retention"
+        }
+      ]
+    },
+    {
+      "id": "rev-ai-async-api",
+      "provider": "Rev AI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Asynchronous Speech-to-Text API",
+      "score": 2.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Jobs, media files, and transcripts are retained for a maximum of 30 days and then permanently deleted; customers can configure shorter auto-delete via account settings or delete_after_seconds.",
+      "zdr_path": "use delete_after_seconds or /delete API endpoint to purge immediately after retrieval; HIPAA plan excludes human transcription",
+      "carve_outs": "Accounting record of the job remains after content deletion; human transcription option (transcriber=human) is separate and not HIPAA-supported.",
+      "sources": [
+        "https://docs.rev.ai/api/security.md",
+        "https://docs.rev.ai/api/hipaa"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Rev AI Security docs: 'Jobs will remain for up to a maximum of 30 days. After 30 days, all associated data is deleted and is irretrievable.'",
+          "source": "https://docs.rev.ai/api/security.md"
+        }
+      ]
+    },
+    {
+      "id": "voyage-ai-api-default",
+      "provider": "Voyage AI",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "Embeddings & Rerank API (default without opt-out)",
+      "score": 4.0,
+      "flags": [],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Privacy policy grants Voyage AI a perpetual, irrevocable license to use API Customer Content to train AI models unless the customer explicitly opts out on the Website.",
+      "zdr_path": "opt out of training via Website opt-out functionality (applies prospectively only); no published ZDR",
+      "carve_outs": "Opt-out applies only to Customer Content submitted after opting out; no zero-retention commitment published on the privacy page.",
+      "sources": [
+        "https://www.voyageai.com/privacy"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 4.0,
+          "flags": [],
+          "evidence": "B",
+          "note": "Seeded from Voyage AI Privacy Policy: 'unless you opt out as described below, you grant Voyage AI (and its successors and assigns) a worldwide, irrevocable, perpetual, royalty-free, fully paid...' right for training AI models.",
+          "source": "https://www.voyageai.com/privacy"
+        }
+      ]
+    },
+    {
+      "id": "helicone-omit-logs",
+      "provider": "Helicone",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "AI Gateway / Observability with Omit Logs enabled",
+      "score": 0.5,
+      "flags": [
+        "f",
+        "x"
+      ],
+      "evidence": "B",
+      "license": "open-source",
+      "hosting": "provider-hosted",
+      "default_posture": "With Omit Logs headers enabled, request and response bodies are held only in memory and never written to long-term storage.",
+      "zdr_path": "pass Helicone-Omit-Request and Helicone-Omit-Response headers per request",
+      "carve_outs": "Upstream model provider retention still applies (flag x). Default Helicone observability without Omit Logs persists request and response payloads.",
+      "sources": [
+        "https://docs.helicone.ai/features/advanced-usage/omit-logs"
+      ],
+      "lane": "zdr",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 0.5,
+          "flags": [
+            "f",
+            "x"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Helicone Omit Logs docs: 'Omit requests, responses or both in your logs... All responses and requests are only stored in memory and never in long-term storage.'",
+          "source": "https://docs.helicone.ai/features/advanced-usage/omit-logs"
+        }
+      ]
+    },
+    {
+      "id": "langsmith-cloud-base",
+      "provider": "LangChain",
+      "origin": {
+        "iso": "US",
+        "name": "United States"
+      },
+      "scope": "LangSmith Cloud (Base trace retention tier)",
+      "score": 2.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "proprietary",
+      "hosting": "provider-hosted",
+      "default_posture": "Base tier retains traces in LangSmith Cloud for 14 days before automatic expiration; extended retention tier retains up to 180 days.",
+      "zdr_path": "self-hosted LangSmith Enterprise supports custom workspace TTL; Cloud is an observability store, not ZDR",
+      "carve_outs": "Traces added to datasets persist until manually deleted; extended retention tier increases trace storage to 30 to 180 days.",
+      "sources": [
+        "https://docs.langchain.com/langsmith/usage-and-billing",
+        "https://docs.langchain.com/langsmith/data-purging-compliance"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 2.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from LangSmith Usage and Billing / Data Purging docs: Cloud Base trace retention is 14 days; Extended retention is 30 to 180 days.",
+          "source": "https://docs.langchain.com/langsmith/usage-and-billing"
+        }
+      ]
+    },
+    {
+      "id": "langfuse-cloud-default",
+      "provider": "Langfuse",
+      "origin": {
+        "iso": "DE",
+        "name": "Germany"
+      },
+      "scope": "Langfuse Cloud (Pro/Enterprise configurable TTL; Hobby/Core no TTL)",
+      "score": 3.0,
+      "flags": [
+        "f"
+      ],
+      "evidence": "B",
+      "license": "open-source",
+      "hosting": "provider-hosted",
+      "default_posture": "Observability store: Hobby and Core tiers do not include automatic data retention expiration; Pro and Enterprise allow per-project TTL in days.",
+      "zdr_path": "self-host Langfuse open source for sovereign control (0.0), or configure short project TTL on Pro/Enterprise Cloud",
+      "carve_outs": "Project data retention TTL does not delete audit logs or saved dataset items even after original traces expire.",
+      "sources": [
+        "https://langfuse.com/docs/data-retention"
+      ],
+      "lane": "default",
+      "verified": "2026-12-29",
+      "ledger": [
+        {
+          "date": "2026-12-29",
+          "kind": "seeded",
+          "score": 3.0,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "Seeded from Langfuse Data Retention docs: 'Where is this feature available? Hobby: Not Available, Core: Not Available, Pro: Available, Enterprise: Available... Project data retention does not delete audit logs or dataset items.'",
+          "source": "https://langfuse.com/docs/data-retention"
+        }
+      ]
     }
   ],
   "vendors": {
