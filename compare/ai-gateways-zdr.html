@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Gateways ZDR Compared: OpenRouter vs Vercel vs Cloudflare vs Portkey | zdr.dev</title>
+  <meta name="description" content="Side-by-side ZDR comparison of OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway, and Portkey: audited ZDR routing, log toggles, hybrid VPC, and upstream.">
+  <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="canonical" href="https://zdr.dev/compare/ai-gateways-zdr">
+  <meta property="og:title" content="AI Gateways ZDR Compared: OpenRouter vs Vercel vs Cloudflare vs Portkey | zdr.dev">
+  <meta property="og:description" content="Side-by-side ZDR comparison of OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway, and Portkey: audited ZDR routing, log toggles, hybrid VPC, and upstream.">
+  <meta property="og:url" content="https://zdr.dev/compare/ai-gateways-zdr">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/compare/ai-gateways-zdr#webpage", "url": "https://zdr.dev/compare/ai-gateways-zdr", "name": "AI Gateways ZDR Compared: OpenRouter vs Vercel vs Cloudflare vs Portkey | zdr.dev", "description": "Side-by-side ZDR comparison of OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway, and Portkey: audited ZDR routing, log toggles, hybrid VPC, and upstream.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "What is ZDR?", "item": "https://zdr.dev/what-is-zdr"}, {"@type": "ListItem", "position": 3, "name": "AI gateways zero data retention (ZDR) compared", "item": "https://zdr.dev/compare/ai-gateways-zdr"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI gateways zero data retention (ZDR) compared?", "acceptedAnswer": {"@type": "Answer", "text": "AI gateways sit in front of upstream model providers, so residual retention depends on both gateway logging and whether the gateway enforces ZDR-only upstream routing. Scores below compare each gateway lane in the zdr.dev registry. vercel/ai-gateway · audited zdr: ZDR 0.5 (x) · A. openrouter/api · zdr only: ZDR 0.5 (f,x) · B. vercel/ai-gateway · zdr: ZDR 1.0 (f,x) · B. cloudflare/ai-gateway · logs off: ZDR 1.0 (x) · B. portkey/gateway · hybrid vpc: ZDR 1.0 (x) · B. cloudflare/ai-gateway · default: ZDR 2.0 (f,x) · B. portkey/gateway · saas enterprise: ZDR 2.0 (f,x) · B. openrouter/api · zdr, self-serve default: ZDR 3.0 (s,f,x) · B. openrouter/api · default: ZDR 3.0 (x) · B."}}, {"@type": "Question", "name": "Where does this comparison data come from?", "acceptedAnswer": {"@type": "Answer", "text": "Every score, exception flag, and carve-out on this page is generated directly from zdr.dev's primary-source registry (registry.json), last verified Dec 29, 2026."}}]}]}</script>
+  <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="../feed.xml">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="wm-lockup" href="/">
+          <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="currentColor" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <div class="nav-panel" id="site-menu">
+          <nav class="links" aria-label="Primary">
+            <a href="../rankings">Rankings</a>
+          <a href="../registry">Registry</a>
+          <a href="../what-is-zdr" aria-current="page">What is ZDR?</a>
+          <a href="../changelog">Changelog</a>
+          <a href="../methodology">Methodology</a>
+          <a href="../consulting">Consulting</a>
+          </nav>
+          <div class="nav-cta">
+            <a class="nav-expert" href="../contact">Speak to a ZDR expert</a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span></button>
+      </div>
+    </header>
+  <div class="wrap" id="main">
+    <article class="dossier">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">zdr.dev</a>
+        <span aria-hidden="true">/</span>
+        <a href="/what-is-zdr">What is ZDR?</a>
+        <span aria-hidden="true">/</span>
+        <span>AI gateways zero data retention (ZDR) compared</span>
+      </nav>
+      <h1 class="site-h1">AI gateways zero data retention (ZDR) compared</h1>
+      <p class="site-sub">Endpoint-level comparison from primary provider documentation. Last verified Dec 29, 2026.</p>
+
+      <section class="dossier-answer" aria-labelledby="comp-ans-h">
+        <h2 id="comp-ans-h">Summary</h2>
+        <p>AI gateways sit in front of upstream model providers, so residual retention depends on both gateway logging and whether the gateway enforces ZDR-only upstream routing. Scores below compare each gateway lane in the zdr.dev registry.</p>
+      </section>
+
+      <section aria-labelledby="comp-table-h">
+        <h2 id="comp-table-h">Side-by-side endpoint scores</h2>
+        <div class="table-wrap">
+          <table class="facts seo-table">
+            <thead>
+              <tr><th>Endpoint</th><th>Provider</th><th>ZDR Score</th><th>Lane</th><th>Flags</th><th>Key carve-outs</th></tr>
+            </thead>
+            <tbody>
+          <tr><td><a href="/e/vercel-ai-gateway-audited-zdr">vercel/ai-gateway · audited zdr</a></td><td><a href="/p/vercel">Vercel</a></td><td><span class="chip c05">ZDR 0.5 (x) · A</span></td><td>ZDR</td><td><code>x</code></td><td>Gateway acts as routing intermediary to audited downstream hosts (flag x); launch partners (Baseten, Modal, Wafer) announced Nov 23, 2026.</td></tr>
+          <tr><td><a href="/e/openrouter-zdr-only">openrouter/api · zdr only</a></td><td><a href="/p/openrouter">OpenRouter</a></td><td><span class="chip c05">ZDR 0.5 (f,x) · B</span></td><td>ZDR</td><td><code>f,x</code></td><td>CSAM screening in flight with retention of flagged content (universal floor); Vertex via BYOK counts as ZDR only on the customer&#x27;s own declaration (&#x27;Declare ZDR on your BYOK key&#x27;), not verified by OpenRouter; plugins and web search keep their own policies; upstream ZDR is claimed, not verified here.</td></tr>
+          <tr><td><a href="/e/vercel-ai-gateway-zdr">vercel/ai-gateway · zdr</a></td><td><a href="/p/vercel">Vercel</a></td><td><span class="chip c10">ZDR 1.0 (f,x) · B</span></td><td>ZDR</td><td><code>f,x</code></td><td>Some tools and request types fall outside the ZDR commitment (flag f); gateway routes to third-party downstream providers (flag x).</td></tr>
+          <tr><td><a href="/e/cloudflare-ai-gateway-logs-off">cloudflare/ai-gateway · logs off</a></td><td><a href="/p/cloudflare">Cloudflare</a></td><td><span class="chip c10">ZDR 1.0 (x) · B</span></td><td>ZDR</td><td><code>x</code></td><td>Unified Billing / x402 requests still log billing metadata (without request/response bodies); downstream model provider retention applies separately (flag x).</td></tr>
+          <tr><td><a href="/e/portkey-hybrid-vpc">portkey/gateway · hybrid vpc</a></td><td><a href="/p/portkey">Portkey</a></td><td><span class="chip c10">ZDR 1.0 (x) · B</span></td><td>Enterprise</td><td><code>x</code></td><td>Control-plane metrics are sent to Portkey ClickHouse (IP/URL redaction supported); downstream model provider retention applies separately (flag x).</td></tr>
+          <tr><td><a href="/e/cloudflare-ai-gateway-default">cloudflare/ai-gateway · default</a></td><td><a href="/p/cloudflare">Cloudflare</a></td><td><span class="chip c20">ZDR 2.0 (f,x) · B</span></td><td>API default</td><td><code>f,x</code></td><td>Logs retain request/response bodies by default (flag f); downstream model provider retention applies separately (flag x).</td></tr>
+          <tr><td><a href="/e/portkey-saas-enterprise">portkey/gateway · saas enterprise</a></td><td><a href="/p/portkey">Portkey</a></td><td><span class="chip c20">ZDR 2.0 (f,x) · B</span></td><td>Enterprise</td><td><code>f,x</code></td><td>Logs retained up to 90 days on SaaS Enterprise (flag f); downstream LLM providers process payloads under their own terms (flag x).</td></tr>
+          <tr><td><a href="/e/openrouter-zdr">openrouter/api · zdr, self-serve default</a></td><td><a href="/p/openrouter">OpenRouter</a></td><td><span class="chip c30">ZDR 3.0 (s,f,x) · B</span></td><td>API default</td><td><code>s,f,x</code></td><td>Safety Retention endpoints (Google and all other models) admitted by default on self-serve; CSAM screening in flight on all traffic with retention of flagged content and legal-duty sharing (NCMEC); plugins and web search keep their own policies; implicit prompt cache not treated as retention; upstream ZDR is claimed, not verified here.</td></tr>
+          <tr><td><a href="/e/openrouter-default">openrouter/api · default</a></td><td><a href="/p/openrouter">OpenRouter</a></td><td><span class="chip c30">ZDR 3.0 (x) · B</span></td><td>API default</td><td><code>x</code></td><td>Plugins and tools are outside ZDR enforcement; anonymous prompt categorization is sampled; CSAM-flagged content may be retained for human review and shared for legal duties such as NCMEC reports.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Provider hubs: <a href="/p/openrouter">OpenRouter ZDR hub</a> · <a href="/p/vercel">Vercel ZDR hub</a> · <a href="/p/cloudflare">Cloudflare ZDR hub</a> · <a href="/p/portkey">Portkey ZDR hub</a></p>
+      </section>
+
+      <section class="faq-section" aria-labelledby="comp-faq-h">
+        <h2 id="comp-faq-h">Frequently asked questions</h2>
+        <div class="faq-item"><h3>AI gateways zero data retention (ZDR) compared?</h3><p>AI gateways sit in front of upstream model providers, so residual retention depends on both gateway logging and whether the gateway enforces ZDR-only upstream routing. Scores below compare each gateway lane in the zdr.dev registry. vercel/ai-gateway · audited zdr: ZDR 0.5 (x) · A. openrouter/api · zdr only: ZDR 0.5 (f,x) · B. vercel/ai-gateway · zdr: ZDR 1.0 (f,x) · B. cloudflare/ai-gateway · logs off: ZDR 1.0 (x) · B. portkey/gateway · hybrid vpc: ZDR 1.0 (x) · B. cloudflare/ai-gateway · default: ZDR 2.0 (f,x) · B. portkey/gateway · saas enterprise: ZDR 2.0 (f,x) · B. openrouter/api · zdr, self-serve default: ZDR 3.0 (s,f,x) · B. openrouter/api · default: ZDR 3.0 (x) · B.</p></div>
+        <div class="faq-item"><h3>Where does this comparison data come from?</h3><p>Every score, exception flag, and carve-out on this page is generated directly from zdr.dev&#x27;s primary-source registry (registry.json), last verified Dec 29, 2026.</p></div>
+      </section>
+
+      <section class="alert-box" aria-labelledby="alert-h-compare-ai-gateways-zdr">
+        <div class="alert-box-copy">
+          <h2 id="alert-h-compare-ai-gateways-zdr">Get alerts when these providers&#x27; retention terms change</h2>
+          <p>We watch primary policy pages every day and log verified updates to the public ledger. Leave your email for change alerts on this record, or request a neutral vendor assessment.</p>
+        </div>
+        <form class="alert-form" action="/api/subscribe" method="post">
+          <label class="sr-only" for="alert-email-compare-ai-gateways-zdr">Work email</label>
+          <input id="alert-email-compare-ai-gateways-zdr" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
+          <input type="hidden" name="endpoint" value="compare:ai-gateways-zdr">
+          <input type="text" name="company_site" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <button type="submit" class="btn-primary">Get policy alerts</button>
+          <a class="text-link alert-review-link" href="/contact?intent=review">Request a vendor comparison assessment</a>
+          <p class="alert-status" role="status" hidden></p>
+        </form>
+      </section>
+    </article>
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="foot-plain">
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
+          <p class="dim place">San Francisco, CA</p>
+          <p class="dim"><a href="../contact">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Research</p>
+          <p><a href="../what-is-zdr">What is ZDR?</a></p>
+          <p><a href="../rankings">Rankings</a></p>
+          <p><a href="../changelog">Changelog</a> · <a href="../feed.xml">Atom</a></p>
+          <p><a href="../compare/openai-vs-anthropic-zdr">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="../compare/bedrock-vs-azure-vs-vertex-zdr">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="../why">Position paper (Why ZDR)</a></p>
+          <p><a href="../scale">Scale</a> · <a href="../spec/v1">Spec v1</a> · <a href="../methodology">Methodology</a></p>
+          <p><a href="../crosswalk">ZDR Crosswalk</a> · <a href="../clause">Contract clause</a></p>
+          <p><a href="../api">API &amp; MCP</a> · <a href="../check">Coverage check</a></p>
+          <p><a href="../kit">Reviewer kits</a> · <a href="../state-of-zdr">State of ZDR</a></p>
+          <p><a href="../registry.json">registry.json</a> · <a href="../llms.txt">llms.txt</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Work with us</p>
+          <p><a href="../consulting">Consulting</a></p>
+          <p><a href="../contact">Speak to a ZDR expert</a></p>
+        </div>
+      </div>
+      <p class="dict-foot"><i>zero data retention</i> (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.</p>
+      <p class="foot-fine">Sponsored by <a href="https://www.securitypalhq.com/?utm_source=zdr.dev" target="_blank" rel="noopener">SecurityPal AI</a>. zdr.dev is a special product of SecurityPal AI, a San Francisco-based Delaware C corporation. We abide by U.S. law, SOC 2 Type 2 standards, and GDPR requirements.</p>
+    </footer>
+  </div>
+    <div class="mobile-expert-bar" id="mobile-expert-bar" hidden>
+      <a class="btn-primary" href="../contact">Speak to a ZDR expert</a>
+    </div>
+<script>
+(function () {
+  var nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  function set() {
+    document.documentElement.style.setProperty("--nav-h", Math.round(nav.getBoundingClientRect().height) + "px");
+  }
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+  window.addEventListener("resize", set);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector(".nav-toggle");
+  var panel = document.getElementById("site-menu");
+  if (btn && panel) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.classList.toggle("is-open", !open);
+      btn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    });
+  }
+  var bar = document.getElementById("mobile-expert-bar");
+  if (!bar) return;
+  var hero = document.querySelector(".hero") || document.querySelector(".hero-compact");
+  function syncBar() {
+    if (window.matchMedia && !window.matchMedia("(max-width: 640px)").matches) {
+      bar.hidden = true;
+      bar.classList.remove("is-on");
+      document.documentElement.classList.remove("has-mobile-expert");
+      return;
+    }
+    var past = true;
+    if (hero) {
+      var r = hero.getBoundingClientRect();
+      past = r.bottom < 8;
+    }
+    bar.hidden = !past;
+    bar.classList.toggle("is-on", past);
+    document.documentElement.classList.toggle("has-mobile-expert", past);
+  }
+  syncBar();
+  window.addEventListener("scroll", syncBar, { passive: true });
+  window.addEventListener("resize", syncBar);
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || h.indexOf("mailto:") === 0) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.origin === location.origin) return;
+    } catch (err) { return; }
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+
+  var rubric = "The ZDR Scale (zdr.dev)\nLower is better. Grade the endpoint (model x platform x feature), never the company.\n\nzero data retention (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.\n\nScale\n4.0 Open intake. Trains on content by default, or retention undefined/indefinite.\n3.0 No-training. No training, but retention unbounded or unspecified.\n2.0 Bounded retention. Content retained a defined window (<=90d) for abuse monitoring, possibly human-reviewed, then deleted.\n1.0 Contractual ZDR. Paper ZDR: no content retention by agreement, with typed carve-outs in force.\n0.5 Architectural ZDR. Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing.\n0.0 Sovereign. No external party ever receives plaintext. Earned by architectural verification, never purchased.\n\nException flags\ns  safety-flag retention beyond base window\nf  stateful-feature carve-outs (files, batch, threads, caching, grounding)\nh  human review possible\nr  revocable: provider reserves unilateral downgrade\nx  subprocessor exposure\n\nEvidence grades\nV  cryptographically verified (TEE attestation, transparency logs)\nA  contractual (DPA/agreement-backed)\nB  published documentation\nC  marketing or support-article claims\n\nMethod\nScore published promises. Cite the sentence. Do not invent scores.\n";
+  document.querySelectorAll(".copy-rubric").forEach(function (btn) {
+    var label = btn.getAttribute("data-label") || "ZDR Assessment Prompt";
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rubric).then(done).catch(function () {
+          window.prompt("ZDR Assessment Prompt", rubric);
+        });
+      } else {
+        window.prompt("ZDR Assessment Prompt", rubric);
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var forms = document.querySelectorAll(".alert-form");
+  if (!forms.length) return;
+  forms.forEach(function (form) {
+    var status = form.querySelector(".alert-status");
+    var btn = form.querySelector('button[type="submit"]');
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var emailInput = form.querySelector('input[name="email"]');
+      var epInput = form.querySelector('input[name="endpoint"]');
+      var hpInput = form.querySelector('input[name="company_site"]');
+      var email = emailInput ? emailInput.value.trim() : "";
+      if (!email) return;
+      if (btn) btn.disabled = true;
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Saving alert subscription...";
+      }
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          endpoint: epInput ? epInput.value : "all",
+          company_site: hpInput ? hpInput.value : ""
+        })
+      }).then(function (res) {
+        if (res.ok) {
+          if (status) status.textContent = "Subscribed. We will email you when this retention record changes.";
+          if (emailInput) emailInput.value = "";
+        } else if (res.status === 429) {
+          if (status) status.textContent = "Too many requests from this network. Please try again in an hour.";
+        } else {
+          if (status) status.textContent = "Please enter a valid email address and try again.";
+        }
+      }).catch(function () {
+        if (status) status.textContent = "Could not reach the alert service. Email expert@zdr.dev to subscribe.";
+      }).finally(function () {
+        if (btn) btn.disabled = false;
+      });
+    });
+  });
+})();
+</script>
+
+<script src="../gloss.js"></script>
+<script src="../theme.js"></script>
+</body>
+</html>

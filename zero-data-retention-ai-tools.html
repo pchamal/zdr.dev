@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which AI Tools Offer Zero Data Retention (ZDR)? | zdr.dev</title>
+  <meta name="description" content="Verified list of 35 AI APIs, clouds, gateways, coding tools, and voice/search endpoints offering Zero Data Retention (ZDR 1.0 or better) as of Dec 29, 2026.">
+  <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="canonical" href="https://zdr.dev/zero-data-retention-ai-tools">
+  <meta property="og:title" content="Which AI Tools Offer Zero Data Retention (ZDR)? | zdr.dev">
+  <meta property="og:description" content="Verified list of 35 AI APIs, clouds, gateways, coding tools, and voice/search endpoints offering Zero Data Retention (ZDR 1.0 or better) as of Dec 29, 2026.">
+  <meta property="og:url" content="https://zdr.dev/zero-data-retention-ai-tools">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "Which AI tools offer ZDR?", "item": "/zero-data-retention-ai-tools"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which AI tools offer zero data retention for company data?", "acceptedAnswer": {"@type": "Answer", "text": "As of Dec 29, 2026, 35 of 62 graded endpoints across 31 providers on zdr.dev score ZDR 1.0 or better (13 at architectural ZDR 0.5 or lower, and 22 at contractual ZDR 1.0). ZDR applies per endpoint and lane, not across an entire company."}}, {"@type": "Question", "name": "What is the difference between ZDR 0.5 and ZDR 1.0?", "acceptedAnswer": {"@type": "Answer", "text": "ZDR 0.5 (Architectural ZDR) means prompts and outputs are not written to durable storage by default or under an API-enforced mode, with zero operator access. ZDR 1.0 (Contractual ZDR) means the provider commits by contract or policy not to retain prompts and outputs on eligible stateless endpoints, usually after approval or enterprise configuration."}}, {"@type": "Question", "name": "Why do some AI tools still retain data even with ZDR enabled?", "acceptedAnswer": {"@type": "Answer", "text": "Stateful features (files, assistants, batch jobs, conversation storage, grounding, or observability traces) and covered frontier models often sit outside ZDR scope. On zdr.dev, exception flags (s, f, h, r, x) mark those exact carve-outs."}}]}]}</script>
+  <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="wm-lockup" href="/">
+          <svg class="dial" width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="26" r="18" stroke="currentColor" stroke-width="3"/><line x1="24" y1="1" x2="24" y2="14" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="wm-sm">zdr<span class="tld">.dev</span></span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <div class="nav-panel" id="site-menu">
+          <nav class="links" aria-label="Primary">
+            <a href="rankings" aria-current="page">Rankings</a>
+          <a href="registry">Registry</a>
+          <a href="what-is-zdr">What is ZDR?</a>
+          <a href="changelog">Changelog</a>
+          <a href="methodology">Methodology</a>
+          <a href="consulting">Consulting</a>
+          </nav>
+          <div class="nav-cta">
+            <a class="nav-expert" href="contact">Speak to a ZDR expert</a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-ico" aria-hidden="true"></span></button>
+      </div>
+    </header>
+  <div class="wrap" id="main">
+    <article class="prose-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/what-is-zdr">What is ZDR?</a>
+        <span aria-hidden="true">/</span>
+        <span>AI tools with ZDR</span>
+      </nav>
+      <h1>Which AI tools offer zero data retention (ZDR) for company data?</h1>
+      <p class="lede"><strong>Short answer:</strong> As of Dec 29, 2026, <strong>35 endpoints</strong> across <strong>31 providers</strong> in the zdr.dev registry meet Zero Data Retention (score <code>1.0</code> or lower): 13 at architectural ZDR (<code>0.5</code> or lower) and 22 at contractual ZDR (<code>1.0</code>). Always verify the exact endpoint, tier, and feature flags, because ZDR applies per endpoint rather than per company.</p>
+      <p class="dim">Related guides: <a href="/what-is-zdr">What is ZDR?</a> &middot; <a href="/crosswalk">ZDR Program Crosswalk</a> &middot; <a href="/check">Self-serve Coverage Check</a> &middot; <a href="/compare/ai-gateways-zdr">AI Gateways ZDR</a> &middot; <a href="/compare/ai-coding-tools-zdr">AI Coding Tools ZDR</a> &middot; <a href="/compare/deepseek-qwen-kimi-zdr-hosts">Open-Weights ZDR Hosts</a> &middot; <a href="/kit">Reviewer Kits</a></p>
+
+      <h2>Architectural ZDR (Score 0.5 or lower) &middot; 13 endpoints</h2>
+      <p>No durable storage of prompts or outputs on the listed lane, with zero operator access by default or via an enforceable API mode.</p>
+      <div class="table-wrap">
+        <table class="reg-table">
+          <thead><tr><th>Endpoint</th><th>ZDR Score</th><th>How to qualify / enable</th></tr></thead>
+          <tbody>
+          <tr><td><a href="/e/bedrock-none-mode"><strong>aws/bedrock · mode:none</strong></a> <span class="dim">(<a href="/p/aws">AWS</a>)</span></td><td><span class="chip c05">ZDR 0.5 · A</span></td><td>first-class API, SCP-enforceable; retention-requiring models are rejected unless a trusted access program such as.</td></tr>
+          <tr><td><a href="/e/modal-model-apis-zdr"><strong>modal/model-apis · audited zdr</strong></a> <span class="dim">(<a href="/p/modal">Modal</a>)</span></td><td><span class="chip c05">ZDR 0.5 · A</span></td><td>default on Model APIs; audit report available via Trust Center</td></tr>
+          <tr><td><a href="/e/vercel-ai-gateway-audited-zdr"><strong>vercel/ai-gateway · audited zdr</strong></a> <span class="dim">(<a href="/p/vercel">Vercel</a>)</span></td><td><span class="chip c05">ZDR 0.5 (x) · A</span></td><td>self-serve Audited ZDR toggle in AI Gateway Restrictions card</td></tr>
+          <tr><td><a href="/e/baseten-dedicated-sync"><strong>baseten/dedicated · sync</strong></a> <span class="dim">(<a href="/p/baseten">Baseten</a>)</span></td><td><span class="chip c05">ZDR 0.5 (f) · B</span></td><td>default for synchronous Dedicated Inference</td></tr>
+          <tr><td><a href="/e/baseten-model-apis"><strong>baseten/model-apis · zdr</strong></a> <span class="dim">(<a href="/p/baseten">Baseten</a>)</span></td><td><span class="chip c05">ZDR 0.5 · B</span></td><td>default on Model APIs</td></tr>
+          <tr><td><a href="/e/deepinfra-open-models"><strong>deepinfra/api · open models</strong></a> <span class="dim">(<a href="/p/deepinfra">DeepInfra</a>)</span></td><td><span class="chip c05">ZDR 0.5 (f) · B</span></td><td>default for DeepInfra-hosted open-weights text models</td></tr>
+          <tr><td><a href="/e/fireworks-open-models"><strong>fireworks/api · open models</strong></a> <span class="dim">(<a href="/p/fireworks-ai">Fireworks AI</a>)</span></td><td><span class="chip c05">ZDR 0.5 (f) · B</span></td><td>account admins can turn on the Zero Data Retention policy to reject requests and jobs that would persist or log.</td></tr>
+          <tr><td><a href="/e/groq-zdr"><strong>groq/api · zdr toggled</strong></a> <span class="dim">(<a href="/p/groq">Groq</a>)</span></td><td><span class="chip c05">ZDR 0.5 · B</span></td><td>self-serve console toggle, all customers</td></tr>
+          <tr><td><a href="/e/openrouter-zdr-only"><strong>openrouter/api · zdr only</strong></a> <span class="dim">(<a href="/p/openrouter">OpenRouter</a>)</span></td><td><span class="chip c05">ZDR 0.5 (f,x) · B</span></td><td>account privacy setting ZDR only (default for enterprise accounts); guardrails can only be stricter</td></tr>
+          <tr><td><a href="/e/perplexity-api"><strong>perplexity/api · chat completions</strong></a> <span class="dim">(<a href="/p/perplexity">Perplexity</a>)</span></td><td><span class="chip c05">ZDR 0.5 · B</span></td><td>Default on this endpoint</td></tr>
+          <tr><td><a href="/e/xai-zdr"><strong>xai/api · zdr toggled</strong></a> <span class="dim">(<a href="/p/xai">xAI</a>)</span></td><td><span class="chip c05">ZDR 0.5 (r) · B</span></td><td>Default on this endpoint</td></tr>
+          <tr><td><a href="/e/cerebras"><strong>cerebras/api · inference</strong></a> <span class="dim">(<a href="/p/cerebras">Cerebras</a>)</span></td><td><span class="chip c05">ZDR 0.5 · C</span></td><td>Default on this endpoint</td></tr>
+          <tr><td><a href="/e/nodecode-cyber-v1"><strong>nodecode/api · cyber v1</strong></a> <span class="dim">(<a href="/p/nodecode">Nodecode</a>)</span></td><td><span class="chip c05">ZDR 0.5 (f) · C</span></td><td>Default for paid requests on Cyber v1; no toggle or enterprise agreement. The terms say a signed agreement prevails.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Contractual ZDR (Score 1.0) &middot; 22 endpoints</h2>
+      <p>Contractual or policy-backed zero data retention, typically requiring enterprise tier, account approval, or explicit configuration. Check each dossier for feature and model carve-outs.</p>
+      <div class="table-wrap">
+        <table class="reg-table">
+          <thead><tr><th>Endpoint</th><th>ZDR Score</th><th>How to qualify / enable</th></tr></thead>
+          <tbody>
+          <tr><td><a href="/e/claude-code-enterprise-zdr"><strong>anthropic/claude-code · ent zdr</strong></a> <span class="dim">(<a href="/p/anthropic">Anthropic</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,f) · A</span></td><td>qualified Claude for Enterprise accounts; requires separate sales enablement by Anthropic</td></tr>
+          <tr><td><a href="/e/anthropic-api-zdr-noncovered"><strong>anthropic/api · zdr org, non-covered</strong></a> <span class="dim">(<a href="/p/anthropic">Anthropic</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></td><td>Default on this endpoint</td></tr>
+          <tr><td><a href="/e/cartesia-enterprise-zdr"><strong>cartesia/api · ent zdr</strong></a> <span class="dim">(<a href="/p/cartesia">Cartesia</a>)</span></td><td><span class="chip c10">ZDR 1.0 · A</span></td><td>opt-in for Cartesia Enterprise customers</td></tr>
+          <tr><td><a href="/e/elevenlabs-zrm-enterprise"><strong>elevenlabs/api · ent zrm</strong></a> <span class="dim">(<a href="/p/elevenlabs">ElevenLabs</a>)</span></td><td><span class="chip c10">ZDR 1.0 (f) · A</span></td><td>sales-gated Enterprise Zero Retention Mode</td></tr>
+          <tr><td><a href="/e/openai-api-zdr"><strong>openai/api · zdr org</strong></a> <span class="dim">(<a href="/p/openai">OpenAI</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · A</span></td><td>Default on this endpoint</td></tr>
+          <tr><td><a href="/e/alibaba-qwen-model-studio-zdr"><strong>alibaba/qwen · model studio zdr</strong></a> <span class="dim">(<a href="/p/alibaba">Alibaba</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · B</span></td><td>enterprise customers on the international site (regions outside the Chinese mainland) apply through an Alibaba Cloud.</td></tr>
+          <tr><td><a href="/e/brave-search-api-zdr"><strong>brave/search-api · zdr</strong></a> <span class="dim">(<a href="/p/brave">Brave</a>)</span></td><td><span class="chip c10">ZDR 1.0 · B</span></td><td>Brave Search API ZDR tier</td></tr>
+          <tr><td><a href="/e/cloudflare-ai-gateway-logs-off"><strong>cloudflare/ai-gateway · logs off</strong></a> <span class="dim">(<a href="/p/cloudflare">Cloudflare</a>)</span></td><td><span class="chip c10">ZDR 1.0 (x) · B</span></td><td>self-serve Settings toggle or per-request log override</td></tr>
+          <tr><td><a href="/e/cloudflare-workers-ai"><strong>cloudflare/workers-ai</strong></a> <span class="dim">(<a href="/p/cloudflare">Cloudflare</a>)</span></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>Default on this endpoint</td></tr>
+          <tr><td><a href="/e/cohere-zdr"><strong>cohere/api · zdr</strong></a> <span class="dim">(<a href="/p/cohere">Cohere</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,r) · B</span></td><td>Default on this endpoint</td></tr>
+          <tr><td><a href="/e/cursor-privacy-mode"><strong>cursor/ide · privacy mode</strong></a> <span class="dim">(<a href="/p/cursor">Cursor</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,x) · B</span></td><td>self-serve Privacy Mode toggle (on by default and admin-enforceable for Teams)</td></tr>
+          <tr><td><a href="/e/exa-api-zdr"><strong>exa/api · zdr</strong></a> <span class="dim">(<a href="/p/exa">Exa</a>)</span></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>team-level enablement on Growth and Enterprise plans</td></tr>
+          <tr><td><a href="/e/firecrawl-enterprise-zdr"><strong>firecrawl/api · ent zdr</strong></a> <span class="dim">(<a href="/p/firecrawl">Firecrawl</a>)</span></td><td><span class="chip c10">ZDR 1.0 (f,x) · B</span></td><td>Enterprise plan ZDR enablement</td></tr>
+          <tr><td><a href="/e/github-copilot-business-enterprise"><strong>github/copilot · business/ent</strong></a> <span class="dim">(<a href="/p/github">GitHub</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,x) · B</span></td><td>included on Copilot Business and Enterprise for standard models</td></tr>
+          <tr><td><a href="/e/vertex-geap"><strong>google/vertex · geap</strong></a> <span class="dim">(<a href="/p/google">Google</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,f,r) · B</span></td><td>cache disable per project; customers on a Google Cloud Master Agreement are exempt from ToS abuse prompt logging and.</td></tr>
+          <tr><td><a href="/e/hyperbolic-inference"><strong>hyperbolic/api · inference</strong></a> <span class="dim">(<a href="/p/hyperbolic">Hyperbolic</a>)</span></td><td><span class="chip c10">ZDR 1.0 · B</span></td><td>default on Hyperbolic Inference API</td></tr>
+          <tr><td><a href="/e/azure-openai-foundry"><strong>microsoft/azure-openai · foundry</strong></a> <span class="dim">(<a href="/p/microsoft">Microsoft</a>)</span></td><td><span class="chip c10">ZDR 1.0 (s,f,h,r) · B</span></td><td>Limited Access form, account-managed customers; verify via ContentLogging:false</td></tr>
+          <tr><td><a href="/e/mistral-zdr"><strong>mistral/api · zdr approved</strong></a> <span class="dim">(<a href="/p/mistral">Mistral</a>)</span></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>application: pay-as-you-go, stated justification, discretionary approval</td></tr>
+          <tr><td><a href="/e/nebius-token-factory-zdr"><strong>nebius/token-factory · zdr</strong></a> <span class="dim">(<a href="/p/nebius">Nebius</a>)</span></td><td><span class="chip c10">ZDR 1.0 · B</span></td><td>self-serve toggle in Nebius Token Factory account settings</td></tr>
+          <tr><td><a href="/e/portkey-hybrid-vpc"><strong>portkey/gateway · hybrid vpc</strong></a> <span class="dim">(<a href="/p/portkey">Portkey</a>)</span></td><td><span class="chip c10">ZDR 1.0 (x) · B</span></td><td>Enterprise Hybrid deployment</td></tr>
+          <tr><td><a href="/e/together-zdr"><strong>together/api · zdr on</strong></a> <span class="dim">(<a href="/p/together-ai">Together AI</a>)</span></td><td><span class="chip c10">ZDR 1.0 (f) · B</span></td><td>on by default for new organizations; otherwise self-serve: organization privacy settings, turn Prompt storage off.</td></tr>
+          <tr><td><a href="/e/vercel-ai-gateway-zdr"><strong>vercel/ai-gateway · zdr</strong></a> <span class="dim">(<a href="/p/vercel">Vercel</a>)</span></td><td><span class="chip c10">ZDR 1.0 (f,x) · B</span></td><td>self-serve Restrictions setting on Pro/Enterprise or purchased credits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How to verify ZDR for your company stack</h2>
+      <ol>
+        <li><strong>Check the exact lane, not the vendor logo.</strong> Default API tiers at OpenAI, Anthropic, Mistral, and Together AI retain logs (score 2.0 to 3.0) until ZDR is approved and enabled.</li>
+        <li><strong>Watch the exception flags.</strong> Flags <code>f</code> (stateful features), <code>s</code> (scope exclusions), <code>h</code> (human review), <code>r</code> (revocable), and <code>x</code> (subprocessor hops) show where data can still be stored.</li>
+        <li><strong>Verify your full vendor list.</strong> Paste your stack into the <a href="/check">Coverage Check</a> or download per-provider <a href="/kit">Reviewer Kits</a> with primary policy quotes.</li>
+      </ol>
+    </article>
+    <footer class="foot">
+      <div class="foot-grid">
+        <div class="foot-plain">
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
+          <p class="dim place">San Francisco, CA</p>
+          <p class="dim"><a href="contact">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Research</p>
+          <p><a href="what-is-zdr">What is ZDR?</a></p>
+          <p><a href="rankings">Rankings</a></p>
+          <p><a href="changelog">Changelog</a> · <a href="feed.xml">Atom</a></p>
+          <p><a href="compare/openai-vs-anthropic-zdr">OpenAI vs Anthropic ZDR</a></p>
+          <p><a href="compare/bedrock-vs-azure-vs-vertex-zdr">Bedrock vs Azure vs Vertex</a></p>
+          <p><a href="why">Position paper (Why ZDR)</a></p>
+          <p><a href="scale">Scale</a> · <a href="spec/v1">Spec v1</a> · <a href="methodology">Methodology</a></p>
+          <p><a href="crosswalk">ZDR Crosswalk</a> · <a href="clause">Contract clause</a></p>
+          <p><a href="api">API &amp; MCP</a> · <a href="check">Coverage check</a></p>
+          <p><a href="kit">Reviewer kits</a> · <a href="state-of-zdr">State of ZDR</a></p>
+          <p><a href="registry.json">registry.json</a> · <a href="llms.txt">llms.txt</a></p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-h">Work with us</p>
+          <p><a href="consulting">Consulting</a></p>
+          <p><a href="contact">Speak to a ZDR expert</a></p>
+        </div>
+      </div>
+      <p class="dict-foot"><i>zero data retention</i> (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.</p>
+      <p class="foot-fine">Sponsored by <a href="https://www.securitypalhq.com/?utm_source=zdr.dev" target="_blank" rel="noopener">SecurityPal AI</a>. zdr.dev is a special product of SecurityPal AI, a San Francisco-based Delaware C corporation. We abide by U.S. law, SOC 2 Type 2 standards, and GDPR requirements.</p>
+    </footer>
+  </div>
+    <div class="mobile-expert-bar" id="mobile-expert-bar" hidden>
+      <a class="btn-primary" href="contact">Speak to a ZDR expert</a>
+    </div>
+<script>
+(function () {
+  var nav = document.querySelector(".site-nav");
+  if (!nav) return;
+  function set() {
+    document.documentElement.style.setProperty("--nav-h", Math.round(nav.getBoundingClientRect().height) + "px");
+  }
+  set();
+  if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+  window.addEventListener("resize", set);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector(".nav-toggle");
+  var panel = document.getElementById("site-menu");
+  if (btn && panel) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.classList.toggle("is-open", !open);
+      btn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    });
+  }
+  var bar = document.getElementById("mobile-expert-bar");
+  if (!bar) return;
+  var hero = document.querySelector(".hero") || document.querySelector(".hero-compact");
+  function syncBar() {
+    if (window.matchMedia && !window.matchMedia("(max-width: 640px)").matches) {
+      bar.hidden = true;
+      bar.classList.remove("is-on");
+      document.documentElement.classList.remove("has-mobile-expert");
+      return;
+    }
+    var past = true;
+    if (hero) {
+      var r = hero.getBoundingClientRect();
+      past = r.bottom < 8;
+    }
+    bar.hidden = !past;
+    bar.classList.toggle("is-on", past);
+    document.documentElement.classList.toggle("has-mobile-expert", past);
+  }
+  syncBar();
+  window.addEventListener("scroll", syncBar, { passive: true });
+  window.addEventListener("resize", syncBar);
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    var h = a.getAttribute("href") || "";
+    if (!h || h.charAt(0) === "#" || h.indexOf("mailto:") === 0) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.origin === location.origin) return;
+    } catch (err) { return; }
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+
+  var rubric = "The ZDR Scale (zdr.dev)\nLower is better. Grade the endpoint (model x platform x feature), never the company.\n\nzero data retention (ZDR), n. The claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes.\n\nScale\n4.0 Open intake. Trains on content by default, or retention undefined/indefinite.\n3.0 No-training. No training, but retention unbounded or unspecified.\n2.0 Bounded retention. Content retained a defined window (<=90d) for abuse monitoring, possibly human-reviewed, then deleted.\n1.0 Contractual ZDR. Paper ZDR: no content retention by agreement, with typed carve-outs in force.\n0.5 Architectural ZDR. Nothing durably written by provider; stateful features blocked/rejected; still third-party plaintext processing.\n0.0 Sovereign. No external party ever receives plaintext. Earned by architectural verification, never purchased.\n\nException flags\ns  safety-flag retention beyond base window\nf  stateful-feature carve-outs (files, batch, threads, caching, grounding)\nh  human review possible\nr  revocable: provider reserves unilateral downgrade\nx  subprocessor exposure\n\nEvidence grades\nV  cryptographically verified (TEE attestation, transparency logs)\nA  contractual (DPA/agreement-backed)\nB  published documentation\nC  marketing or support-article claims\n\nMethod\nScore published promises. Cite the sentence. Do not invent scores.\n";
+  document.querySelectorAll(".copy-rubric").forEach(function (btn) {
+    var label = btn.getAttribute("data-label") || "ZDR Assessment Prompt";
+    btn.addEventListener("click", function () {
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rubric).then(done).catch(function () {
+          window.prompt("ZDR Assessment Prompt", rubric);
+        });
+      } else {
+        window.prompt("ZDR Assessment Prompt", rubric);
+      }
+    });
+  });
+})();
+</script>
+<script src="gloss.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

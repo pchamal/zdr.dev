@@ -219,11 +219,11 @@ def score_chip_short(ep: dict) -> str:
     )
 
 
-INDEX_TITLE = "Zero Data Retention (ZDR) Rankings & Registry | zdr.dev"
+INDEX_TITLE = "ZDR (Zero Data Retention) for AI APIs: Endpoint Rankings | zdr.dev"
 INDEX_DESC = (
-    "Independent zero data retention (ZDR) rankings for AI endpoints. "
-    "Lower is better on the ZDR Scale. Compare residual retention, then get expert help "
-    "reviewing coverage, configuration, and negotiation questions."
+    "ZDR (zero data retention) for AI APIs: independent 0.0 to 4.0 endpoint rankings "
+    "(model x platform x feature) across OpenAI, Anthropic, Google, AWS Bedrock, Azure, "
+    "DeepSeek, Mistral, Fireworks, and more, with primary policy quotes."
 )
 INDEX_HEAD = (
     '  <link rel="canonical" href="https://zdr.dev/">\n'
@@ -2107,6 +2107,19 @@ def main() -> None:
             pure_order_fn=pure_score_order,
             summary_fn=gen_ux.retention_summary,
             lane_label_fn=gen_ux.lane_label,
+        )
+    )
+    (SITE / "zero-data-retention-ai-tools.html").write_text(
+        gen_seo.zdr_ai_tools_page(
+            data,
+            esc=esc,
+            page_fn=page,
+            chip_fn=chip,
+            fmt_score_fn=fmt_score,
+            notation_fn=notation,
+            label_of_fn=label_of,
+            pure_order_fn=pure_score_order,
+            summary_fn=gen_ux.retention_summary,
         )
     )
     (SITE / "zero-data-retention.html").write_text(

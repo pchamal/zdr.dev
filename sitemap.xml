@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zdr.dev/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/what-is-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/zero-data-retention-ai-tools</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/rankings</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/registry</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/changelog</loc><lastmod>2026-12-29</lastmod></url>
@@ -21,6 +22,9 @@
   <url><loc>https://zdr.dev/kit</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/registry.json</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/feed.xml</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/compare/ai-gateways-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/compare/ai-coding-tools-zdr</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://zdr.dev/compare/deepseek-qwen-kimi-zdr-hosts</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/compare/openai-vs-anthropic-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/compare/bedrock-vs-azure-vs-vertex-zdr</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://zdr.dev/p/alibaba</loc><lastmod>2026-12-29</lastmod></url>
