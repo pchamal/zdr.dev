@@ -84,7 +84,186 @@ SHORT_ENDPOINT_NAMES = {
     "nodecode-cyber-v1": "Nodecode API",
 }
 
+# Answer-first custom titles, meta descriptions, and H1s for high-impression priority pages.
+# Facts are strictly grounded in registry.json.
+PRIORITY_ENDPOINT_SNIPPETS = {
+    "mistral-zdr": {
+        "title": "Does Mistral offer ZDR? Yes, on request (Score 1.0) | zdr.dev",
+        "description": (
+            "Yes, on request for pay-as-you-go accounts with discretionary approval. "
+            "Mistral ZDR scores ZDR 1.0 (f) B for stateless API endpoints; Agents, Batch, Files, and Labs excluded."
+        ),
+        "h1": "Does Mistral offer ZDR? Yes, on request for stateless API endpoints",
+    },
+    "mistral-default": {
+        "title": "Does Mistral API have ZDR by default? No, 30d logs (2.0) | zdr.dev",
+        "description": (
+            "No by default. Mistral first-party API keeps 30-day rolling abuse logs in the EU "
+            "(ZDR 2.0 (f) B). Contractual ZDR (1.0) requires pay-as-you-go approval."
+        ),
+        "h1": "Does Mistral API have ZDR by default? No, 30-day rolling abuse logs",
+    },
+    "fireworks-open-models": {
+        "title": "Does Fireworks AI have ZDR? Yes, by default (Score 0.5) | zdr.dev",
+        "description": (
+            "Yes, by default for open models. Fireworks AI scores ZDR 0.5 (f) B: volatile memory only, "
+            "with admin ZDR policy enforcement. Excludes Batch API and Responses store=true."
+        ),
+        "h1": "Does Fireworks AI have ZDR? Yes, by default for open models",
+    },
+    "vertex-geap": {
+        "title": "Does Google Vertex AI have ZDR? Yes, cache off (1.0) | zdr.dev",
+        "description": (
+            "Yes, for non-frontier models on a Google Cloud Master Agreement with 24h caching disabled "
+            "(ZDR 1.0 (s,f,r) B). Excludes frontier models and partner-gated models."
+        ),
+        "h1": "Does Google Vertex AI have ZDR? Yes, on Master Agreement with cache off",
+    },
+    "gemini-api-paid": {
+        "title": "Does Google Gemini API have ZDR? No, 55d logs (2.0) | zdr.dev",
+        "description": (
+            "No on Gemini Developer API paid tier (ZDR 2.0 (f,h) B): up to 55-day abuse and developer logs, "
+            "30-day search grounding. Google directs ZDR workloads to Vertex AI."
+        ),
+        "h1": "Does Google Gemini API have ZDR? No, paid tier retains logs up to 55 days",
+    },
+    "bedrock-none-mode": {
+        "title": "Does AWS Bedrock have ZDR? Yes, mode:none (0.5) | zdr.dev",
+        "description": (
+            "Yes, architectural ZDR (0.5 A) with data_retention_mode:none for non-covered models: "
+            "zero operator access, SCP-enforceable. Covered frontier models need separate ZDR approval."
+        ),
+        "h1": "Does AWS Bedrock have ZDR? Yes, with data_retention_mode:none",
+    },
+    "azure-openai-foundry": {
+        "title": "Does Azure OpenAI / Foundry have ZDR? Yes, via MAM (1.0) | zdr.dev",
+        "description": (
+            "Yes, via Modified Abuse Monitoring (Limited Access approval, ContentLogging:false) "
+            "for pre-2027-01-15 models (ZDR 1.0 (s,f,h,r) B). Automated review continues."
+        ),
+        "h1": "Does Azure OpenAI / Foundry have ZDR? Yes, via Modified Abuse Monitoring",
+    },
+}
+
+PRIORITY_HUB_SNIPPETS = {
+    "Mistral": {
+        "title": "Does Mistral have ZDR? Yes on request (1.0) vs default (2.0) | zdr.dev",
+        "description": (
+            "Yes, Mistral offers contractual ZDR (1.0) on request for approved pay-as-you-go stateless "
+            "endpoints. Default API keeps 30-day rolling EU abuse logs (2.0)."
+        ),
+        "h1": "Does Mistral have ZDR? Yes on request (1.0), no by default (2.0)",
+    },
+    "Fireworks AI": {
+        "title": "Does Fireworks AI have ZDR? Yes, by default (0.5) | zdr.dev",
+        "description": (
+            "Yes, Fireworks AI offers architectural ZDR (0.5) by default for open models in volatile "
+            "memory only. Batch API and Responses store=true are excluded."
+        ),
+        "h1": "Does Fireworks AI have ZDR? Yes, by default for open models (0.5)",
+    },
+    "Google": {
+        "title": "Does Google have ZDR? Vertex AI yes (1.0), Gemini no (2.0) | zdr.dev",
+        "description": (
+            "Vertex AI offers contractual ZDR (1.0) for non-frontier models on a Master Agreement with "
+            "cache off. Gemini Developer API paid tier has no ZDR (2.0, up to 55d logs)."
+        ),
+        "h1": "Does Google have ZDR? Vertex AI yes (1.0), Gemini API no (2.0)",
+    },
+    "AWS": {
+        "title": "Does AWS Bedrock have ZDR? Yes, mode:none (Score 0.5) | zdr.dev",
+        "description": (
+            "Yes, Amazon Bedrock scores ZDR 0.5 A under data_retention_mode:none for non-covered "
+            "models: no durable storage and no model-provider sharing. SCP-enforceable."
+        ),
+        "h1": "Does AWS Bedrock have ZDR? Yes, architectural ZDR under mode:none (0.5)",
+    },
+    "Microsoft": {
+        "title": "Does Microsoft Azure Foundry have ZDR? Yes, via MAM (1.0) | zdr.dev",
+        "description": (
+            "Yes, Azure OpenAI / Foundry offers contractual ZDR (1.0) via Modified Abuse Monitoring "
+            "(Limited Access, ContentLogging:false) for models made available before Jan 15, 2027."
+        ),
+        "h1": "Does Microsoft Azure Foundry have ZDR? Yes, via Modified Abuse Monitoring (1.0)",
+    },
+}
+
 COMPARISONS = [
+    {
+        "slug": "ai-gateways-zdr",
+        "title": "AI Gateways ZDR Compared: OpenRouter vs Vercel vs Cloudflare vs Portkey | zdr.dev",
+        "h1": "AI gateways zero data retention (ZDR) compared",
+        "description": (
+            "Side-by-side ZDR comparison of OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway, "
+            "and Portkey: audited ZDR routing, log toggles, hybrid VPC, and upstream retention."
+        ),
+        "intro": (
+            "AI gateways sit in front of upstream model providers, so residual retention depends on "
+            "both gateway logging and whether the gateway enforces ZDR-only upstream routing. "
+            "Scores below compare each gateway lane in the zdr.dev registry."
+        ),
+        "providers": ["OpenRouter", "Vercel", "Cloudflare", "Portkey"],
+        "endpoint_ids": [
+            "vercel-ai-gateway-audited-zdr",
+            "openrouter-zdr-only",
+            "vercel-ai-gateway-zdr",
+            "cloudflare-ai-gateway-logs-off",
+            "portkey-hybrid-vpc",
+            "cloudflare-ai-gateway-default",
+            "portkey-saas-enterprise",
+            "openrouter-zdr",
+            "openrouter-default",
+        ],
+    },
+    {
+        "slug": "ai-coding-tools-zdr",
+        "title": "AI Coding Tools ZDR Compared: Cursor vs GitHub Copilot vs Claude Code | zdr.dev",
+        "h1": "AI coding tools zero data retention (ZDR) compared",
+        "description": (
+            "Compare zero data retention (ZDR) for AI coding tools: Cursor Privacy Mode, "
+            "GitHub Copilot Business/Enterprise, and Claude Code Enterprise ZDR."
+        ),
+        "intro": (
+            "Coding assistants send repository snippets, diffs, and prompts to upstream model APIs. "
+            "All three endpoints below reach contractual ZDR (1.0) when configured on their enterprise "
+            "or privacy-mode lanes, with different scope and subprocessor carve-outs."
+        ),
+        "providers": ["Cursor", "GitHub", "Anthropic"],
+        "endpoint_ids": [
+            "claude-code-enterprise-zdr",
+            "cursor-privacy-mode",
+            "github-copilot-business-enterprise",
+        ],
+    },
+    {
+        "slug": "deepseek-qwen-kimi-zdr-hosts",
+        "title": "DeepSeek, Qwen, Kimi & GLM ZDR: First-Party API vs ZDR Hosts | zdr.dev",
+        "h1": "DeepSeek, Qwen, Kimi, GLM, and MiniMax: first-party APIs vs ZDR hosts",
+        "description": (
+            "First-party DeepSeek, Moonshot Kimi, MiniMax, and Z.AI APIs do not offer default ZDR "
+            "(scores 3.0 to 4.0). Compare verified ZDR open-weights hosts scoring 0.5 to 1.0."
+        ),
+        "intro": (
+            "Open-weights models such as DeepSeek, Qwen, Kimi, GLM, and MiniMax can be called either "
+            "through first-party APIs (most scoring 2.0 to 4.0) or through third-party ZDR inference "
+            "hosts and clouds scoring 0.5 to 1.0. Because zdr.dev grades endpoints rather than model "
+            "families, switching host changes the retention posture."
+        ),
+        "providers": ["DeepSeek", "Alibaba", "Moonshot", "Z.AI", "MiniMax", "AWS", "Fireworks AI", "Baseten", "Together AI"],
+        "endpoint_ids": [
+            "bedrock-none-mode",
+            "fireworks-open-models",
+            "baseten-model-apis",
+            "deepinfra-open-models",
+            "together-zdr",
+            "alibaba-qwen-model-studio-zdr",
+            "alibaba-qwen-model-studio",
+            "z-ai-api",
+            "deepseek-api-firstparty",
+            "moonshot-kimi-api",
+            "minimax-api",
+        ],
+    },
     {
         "slug": "openai-vs-anthropic-zdr",
         "title": "OpenAI vs Anthropic ZDR: Zero Data Retention Compared | zdr.dev",
@@ -292,6 +471,11 @@ def endpoint_seo(ep: dict, data: dict, *, notation_fn, fmt_score_fn, summary_fn)
             f"{zdr_path}",
         ),
     ]
+    override = PRIORITY_ENDPOINT_SNIPPETS.get(ep_id)
+    if override:
+        title = override["title"]
+        desc = trim_meta(override["description"], 158)
+        h1 = override["h1"]
     return {
         "title": title,
         "description": desc,
@@ -713,6 +897,12 @@ def provider_hub_page(
 
     logo = provider_logo_fn(esc, provider, prefix="../", size=28, cls="dossier-logo")
     contact_href = f"/contact?provider={quote(provider)}&intent=review"
+    hub_h1 = f"{provider} zero data retention (ZDR) endpoints"
+    hub_ov = PRIORITY_HUB_SNIPPETS.get(provider)
+    if hub_ov:
+        title_cand = hub_ov["title"]
+        hub_h1 = hub_ov["h1"]
+        short_answer = hub_ov["description"]
     body = f"""    <article class="dossier">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/rankings">Rankings</a>
@@ -724,7 +914,7 @@ def provider_hub_page(
       <header class="dossier-head">
         <div class="dossier-title-row">
           {logo}
-          <h1>{esc(provider)} zero data retention (ZDR) endpoints</h1>
+          <h1>{esc(hub_h1)}</h1>
         </div>
         <p class="dim">zdr.dev grades endpoints (model &times; platform &times; feature), never companies. Last verified {esc(ver_full)}.</p>
       </header>
@@ -1113,6 +1303,7 @@ def build_sitemap_xml(data: dict) -> str:
     urls: list[tuple[str, str]] = [
         (f"{SITE_URL}/", verified),
         (f"{SITE_URL}/what-is-zdr", verified),
+        (f"{SITE_URL}/zero-data-retention-ai-tools", verified),
         (f"{SITE_URL}/rankings", verified),
         (f"{SITE_URL}/registry", verified),
         (f"{SITE_URL}/changelog", verified),
@@ -1277,24 +1468,99 @@ LEAD_INLINE_JS = """<script>
 </script>"""
 
 
-OPEN_WEIGHT_PROVIDERS = {"Meta", "DeepSeek", "Alibaba", "Mistral", "Moonshot", "Z.ai", "MiniMax"}
+OPEN_WEIGHT_PROVIDERS = {"Meta", "DeepSeek", "Alibaba", "Mistral", "Moonshot", "Z.AI", "MiniMax"}
 OPEN_WEIGHT_HOST_IDS = {
     "bedrock-none-mode",
     "vertex-geap",
     "fireworks-open-models",
+    "baseten-model-apis",
+    "modal-model-apis-zdr",
+    "deepinfra-open-models",
     "together-zdr",
     "groq-zdr",
     "cerebras",
+    "nebius-token-factory-zdr",
+    "hyperbolic-inference",
+    "cloudflare-workers-ai",
     "openrouter-zdr-only",
+    "vercel-ai-gateway-audited-zdr",
 }
 MODEL_FAMILY_ZDR_HOSTS = {
-    "OpenAI": ["openai-api-zdr", "azure-openai-foundry", "bedrock-none-mode", "openrouter-zdr-only"],
-    "Anthropic": ["anthropic-api-zdr-noncovered", "bedrock-none-mode", "vertex-geap", "openrouter-zdr-only"],
-    "Google": ["vertex-geap", "openrouter-zdr-only"],
+    "OpenAI": ["openai-api-zdr", "azure-openai-foundry", "bedrock-none-mode", "openrouter-zdr-only", "vercel-ai-gateway-audited-zdr"],
+    "Anthropic": ["anthropic-api-zdr-noncovered", "bedrock-none-mode", "vertex-geap", "openrouter-zdr-only", "vercel-ai-gateway-audited-zdr"],
+    "Google": ["vertex-geap", "openrouter-zdr-only", "vercel-ai-gateway-audited-zdr"],
     "Cohere": ["cohere-zdr", "bedrock-none-mode", "openrouter-zdr-only"],
-    "Mistral": ["mistral-zdr", "bedrock-none-mode", "vertex-geap", "openrouter-zdr-only"],
-    "xAI": ["xai-zdr", "openrouter-zdr-only"],
-    "Alibaba": ["alibaba-qwen-model-studio-zdr", "bedrock-none-mode", "fireworks-open-models", "together-zdr", "cerebras", "openrouter-zdr-only"],
+    "Mistral": ["mistral-zdr", "bedrock-none-mode", "vertex-geap", "fireworks-open-models", "together-zdr", "deepinfra-open-models", "openrouter-zdr-only"],
+    "xAI": ["xai-zdr", "openrouter-zdr-only", "vercel-ai-gateway-audited-zdr"],
+    "DeepSeek": [
+        "bedrock-none-mode",
+        "vertex-geap",
+        "fireworks-open-models",
+        "baseten-model-apis",
+        "modal-model-apis-zdr",
+        "deepinfra-open-models",
+        "together-zdr",
+        "nebius-token-factory-zdr",
+        "hyperbolic-inference",
+        "openrouter-zdr-only",
+        "vercel-ai-gateway-audited-zdr",
+    ],
+    "Alibaba": [
+        "alibaba-qwen-model-studio-zdr",
+        "bedrock-none-mode",
+        "vertex-geap",
+        "fireworks-open-models",
+        "baseten-model-apis",
+        "deepinfra-open-models",
+        "together-zdr",
+        "cerebras",
+        "nebius-token-factory-zdr",
+        "hyperbolic-inference",
+        "openrouter-zdr-only",
+        "vercel-ai-gateway-audited-zdr",
+    ],
+    "Moonshot": [
+        "bedrock-none-mode",
+        "fireworks-open-models",
+        "baseten-model-apis",
+        "deepinfra-open-models",
+        "together-zdr",
+        "groq-zdr",
+        "openrouter-zdr-only",
+        "vercel-ai-gateway-audited-zdr",
+    ],
+    "Z.AI": [
+        "fireworks-open-models",
+        "baseten-model-apis",
+        "modal-model-apis-zdr",
+        "deepinfra-open-models",
+        "together-zdr",
+        "cerebras",
+        "openrouter-zdr-only",
+        "vercel-ai-gateway-audited-zdr",
+    ],
+    "MiniMax": [
+        "fireworks-open-models",
+        "baseten-model-apis",
+        "deepinfra-open-models",
+        "together-zdr",
+        "openrouter-zdr-only",
+        "vercel-ai-gateway-audited-zdr",
+    ],
+    "Meta": [
+        "bedrock-none-mode",
+        "vertex-geap",
+        "fireworks-open-models",
+        "groq-zdr",
+        "cerebras",
+        "baseten-model-apis",
+        "deepinfra-open-models",
+        "together-zdr",
+        "nebius-token-factory-zdr",
+        "cloudflare-workers-ai",
+        "openrouter-zdr-only",
+        "vercel-ai-gateway-audited-zdr",
+    ],
 }
 
 
@@ -1341,7 +1607,7 @@ def where_to_run_zdr_html(esc, chip_fn, label_of_fn, data: dict, ep: dict) -> st
     cands = sorted(
         [(by_id[cid], reason) for cid, reason in cand_ids],
         key=lambda item: (float(item[0]["score"]), ev_order.get(item[0].get("evidence", "C"), 9), item[0]["provider"]),
-    )[:6]
+    )[:8]
 
     rows = []
     for c, reason in cands:
@@ -1383,3 +1649,130 @@ def claim_dossier_html(esc, ep: dict) -> str:
           </form>
         </details>
       </section>"""
+
+
+def zdr_ai_tools_page(
+    data: dict,
+    *,
+    esc,
+    page_fn,
+    chip_fn,
+    fmt_score_fn,
+    notation_fn,
+    label_of_fn,
+    pure_order_fn,
+    summary_fn,
+) -> str:
+    """Answer page targeting 'which ai tools offer zero data retention for company data?'"""
+    verified = data["last_verified"]
+    ver_full = full_date(verified)
+    ordered = pure_order_fn(data["endpoints"])
+    zdr_eps = [e for e in ordered if float(e["score"]) <= 1.0]
+    arch_eps = [e for e in zdr_eps if float(e["score"]) <= 0.5]
+    contract_eps = [e for e in zdr_eps if 0.5 < float(e["score"]) <= 1.0]
+    total_eps = len(ordered)
+    zdr_providers = sorted({e["provider"] for e in zdr_eps})
+
+    def render_table(eps: list[dict]) -> str:
+        rows = []
+        for ep in eps:
+            pslug = provider_slug(ep["provider"])
+            zpath = ep.get("zdr_path") or "Default on this endpoint"
+            rows.append(
+                f'          <tr>'
+                f'<td><a href="/e/{esc(ep["id"])}"><strong>{esc(label_of_fn(ep))}</strong></a> '
+                f'<span class="dim">(<a href="/p/{esc(pslug)}">{esc(ep["provider"])}</a>)</span></td>'
+                f'<td>{chip_fn(ep)}</td>'
+                f'<td>{esc(trim_meta(zpath, 120))}</td>'
+                f'</tr>'
+            )
+        joined = chr(10).join(rows)
+        return (
+            '      <div class="table-wrap">\n'
+            '        <table class="reg-table">\n'
+            '          <thead><tr><th>Endpoint</th><th>ZDR Score</th><th>How to qualify / enable</th></tr></thead>\n'
+            '          <tbody>\n'
+            f'{joined}\n'
+            '          </tbody>\n'
+            '        </table>\n'
+            '      </div>'
+        )
+
+    faqs = [
+        (
+            "Which AI tools offer zero data retention for company data?",
+            f"As of {ver_full}, {len(zdr_eps)} of {total_eps} graded endpoints across {len(zdr_providers)} providers "
+            f"on zdr.dev score ZDR 1.0 or better ({len(arch_eps)} at architectural ZDR 0.5 or lower, and "
+            f"{len(contract_eps)} at contractual ZDR 1.0). ZDR applies per endpoint and lane, not across an entire company.",
+        ),
+        (
+            "What is the difference between ZDR 0.5 and ZDR 1.0?",
+            "ZDR 0.5 (Architectural ZDR) means prompts and outputs are not written to durable storage by default or under "
+            "an API-enforced mode, with zero operator access. ZDR 1.0 (Contractual ZDR) means the provider commits by "
+            "contract or policy not to retain prompts and outputs on eligible stateless endpoints, usually after approval "
+            "or enterprise configuration.",
+        ),
+        (
+            "Why do some AI tools still retain data even with ZDR enabled?",
+            "Stateful features (files, assistants, batch jobs, conversation storage, grounding, or observability traces) "
+            "and covered frontier models often sit outside ZDR scope. On zdr.dev, exception flags (s, f, h, r, x) mark "
+            "those exact carve-outs.",
+        ),
+    ]
+    canon = f"{SITE_URL}/zero-data-retention-ai-tools"
+    title = "Which AI Tools Offer Zero Data Retention (ZDR)? | zdr.dev"
+    desc = trim_meta(
+        f"Verified list of {len(zdr_eps)} AI APIs, clouds, gateways, coding tools, and voice/search endpoints "
+        f"offering Zero Data Retention (ZDR 1.0 or better) as of {ver_full}.",
+        158,
+    )
+    extra_head = (
+        f'  <link rel="canonical" href="{canon}">\n'
+        f'  <meta property="og:title" content="{esc(title)}">\n'
+        f'  <meta property="og:description" content="{esc(desc)}">\n'
+        f'  <meta property="og:url" content="{canon}">\n'
+        f'  <meta property="og:type" content="article">\n'
+        + ld_script([
+            org_node(),
+            breadcrumb_ld([("Home", "/"), ("Which AI tools offer ZDR?", "/zero-data-retention-ai-tools")]),
+            faq_ld(faqs),
+        ])
+    )
+
+    body = f"""    <article class="prose-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/what-is-zdr">What is ZDR?</a>
+        <span aria-hidden="true">/</span>
+        <span>AI tools with ZDR</span>
+      </nav>
+      <h1>Which AI tools offer zero data retention (ZDR) for company data?</h1>
+      <p class="lede"><strong>Short answer:</strong> As of {esc(ver_full)}, <strong>{len(zdr_eps)} endpoints</strong> across <strong>{len(zdr_providers)} providers</strong> in the zdr.dev registry meet Zero Data Retention (score <code>1.0</code> or lower): {len(arch_eps)} at architectural ZDR (<code>0.5</code> or lower) and {len(contract_eps)} at contractual ZDR (<code>1.0</code>). Always verify the exact endpoint, tier, and feature flags, because ZDR applies per endpoint rather than per company.</p>
+      <p class="dim">Related guides: <a href="/what-is-zdr">What is ZDR?</a> &middot; <a href="/crosswalk">ZDR Program Crosswalk</a> &middot; <a href="/check">Self-serve Coverage Check</a> &middot; <a href="/compare/ai-gateways-zdr">AI Gateways ZDR</a> &middot; <a href="/compare/ai-coding-tools-zdr">AI Coding Tools ZDR</a> &middot; <a href="/compare/deepseek-qwen-kimi-zdr-hosts">Open-Weights ZDR Hosts</a> &middot; <a href="/kit">Reviewer Kits</a></p>
+
+      <h2>Architectural ZDR (Score 0.5 or lower) &middot; {len(arch_eps)} endpoints</h2>
+      <p>No durable storage of prompts or outputs on the listed lane, with zero operator access by default or via an enforceable API mode.</p>
+{render_table(arch_eps)}
+
+      <h2>Contractual ZDR (Score 1.0) &middot; {len(contract_eps)} endpoints</h2>
+      <p>Contractual or policy-backed zero data retention, typically requiring enterprise tier, account approval, or explicit configuration. Check each dossier for feature and model carve-outs.</p>
+{render_table(contract_eps)}
+
+      <h2>How to verify ZDR for your company stack</h2>
+      <ol>
+        <li><strong>Check the exact lane, not the vendor logo.</strong> Default API tiers at OpenAI, Anthropic, Mistral, and Together AI retain logs (score 2.0 to 3.0) until ZDR is approved and enabled.</li>
+        <li><strong>Watch the exception flags.</strong> Flags <code>f</code> (stateful features), <code>s</code> (scope exclusions), <code>h</code> (human review), <code>r</code> (revocable), and <code>x</code> (subprocessor hops) show where data can still be stored.</li>
+        <li><strong>Verify your full vendor list.</strong> Paste your stack into the <a href="/check">Coverage Check</a> or download per-provider <a href="/kit">Reviewer Kits</a> with primary policy quotes.</li>
+      </ol>
+    </article>"""
+
+    return page_fn(
+        title,
+        body,
+        current="rankings",
+        verified=verified,
+        prefix="",
+        description=desc,
+        extra_head=extra_head,
+    )

@@ -26,6 +26,9 @@ Last verified: 2026-12-29. 62 endpoints across 41 providers. Full markdown diges
 - Raw JSON dataset: https://zdr.dev/registry.json
 
 ## Comparisons
+- AI gateways zero data retention (ZDR) compared: https://zdr.dev/compare/ai-gateways-zdr
+- AI coding tools zero data retention (ZDR) compared: https://zdr.dev/compare/ai-coding-tools-zdr
+- DeepSeek, Qwen, Kimi, GLM, and MiniMax: first-party APIs vs ZDR hosts: https://zdr.dev/compare/deepseek-qwen-kimi-zdr-hosts
 - OpenAI vs Anthropic zero data retention (ZDR) compared: https://zdr.dev/compare/openai-vs-anthropic-zdr
 - AWS Bedrock vs Azure OpenAI vs Google Vertex AI ZDR compared: https://zdr.dev/compare/bedrock-vs-azure-vs-vertex-zdr
 
