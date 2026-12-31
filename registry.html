@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Provider Registry: Zero Data Retention (ZDR) Endpoint Reviews | zdr.dev">
   <meta name="twitter:description" content="Searchable zero data retention (ZDR) registry for AI endpoints. Compare published terms, exceptions, evidence grades, and source-review dates.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "Dataset", "@id": "https://zdr.dev/#dataset", "name": "zdr.dev AI Zero Data Retention Registry", "description": "Machine-readable registry of 95 graded AI endpoints scored on the ZDR Scale (4.0 open intake down to 0.0 sovereign), with exception flags, evidence grades, primary-source citations, and policy-change ledgers.", "url": "https://zdr.dev/registry", "dateModified": "2026-12-29", "creator": {"@id": "https://zdr.dev/#organization"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://zdr.dev/registry.json"}]}, {"@type": "CollectionPage", "@id": "https://zdr.dev/registry#webpage", "name": "Provider Registry", "url": "https://zdr.dev/registry", "description": "Searchable zero data retention (ZDR) registry for AI endpoints. Compare published terms, exceptions, evidence grades, and source-review dates.", "dateModified": "2026-12-29", "isPartOf": {"@type": "WebSite", "name": "zdr.dev", "url": "https://zdr.dev/"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "Dataset", "@id": "https://zdr.dev/#dataset", "name": "zdr.dev AI Zero Data Retention Registry", "description": "Machine-readable registry of 95 graded AI endpoints scored on the ZDR Scale (4.0 open intake down to 0.0 sovereign), with exception flags, evidence grades, primary-source citations, and policy-change ledgers.", "url": "https://zdr.dev/registry", "dateModified": "2026-12-31", "creator": {"@id": "https://zdr.dev/#organization"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://zdr.dev/registry.json"}]}, {"@type": "CollectionPage", "@id": "https://zdr.dev/registry#webpage", "name": "Provider Registry", "url": "https://zdr.dev/registry", "description": "Searchable zero data retention (ZDR) registry for AI endpoints. Compare published terms, exceptions, evidence grades, and source-review dates.", "dateModified": "2026-12-31", "isPartOf": {"@type": "WebSite", "name": "zdr.dev", "url": "https://zdr.dev/"}}]}</script>
   <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@
       <p class="hero-context">Searchable endpoint register</p>
       <h1 class="site-h1" id="registry-h1">Provider registry</h1>
       <p class="site-sub">Find the service you use. Check what its published terms cover, the exceptions, and the evidence behind our assessment. For the viral scoreboard view, see <a href="/rankings">ZDR Rankings</a>.</p>
-      <p class="rankings-meta mono">Last verified 2026-12-29 · 95 services</p>
+      <p class="rankings-meta mono">Last verified 2026-12-31 · 95 services</p>
     </header>
 
     <section class="registry" id="registry" aria-labelledby="registry-h2">
@@ -150,6 +150,16 @@
             <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a><span class="flag-note">f</span></td>
             <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
             <td class="col-sources mono">2026-12-27</td>
+          </tr>
+          <tr data-id="friendliai-api" data-score="0.5" data-origin="US" data-endpoint="friendliai/api · default" data-verified="2026-12-31" data-sink-cn="0" data-search="FriendliAI Friendli Model APIs &amp; Dedicated Endpoints friendliai-api friendliai/api · default FriendliAI states it doesn&#x27;t store inputs and outputs, and by default doesn&#x27;t share them with third parties or use them to train models. It stores request metadata such as token counts and timestamps. Friendli Engine temporarily stores a KV cache computed from inputs and outputs in GPU memory by default. With Dedicated Endpoints, customers can turn on KV cache offloading to CPU memory or disk (flag f). No cache duration is published. FriendliAI retains request metadata such as token counts and timestamps.">
+            <td class="col-service">
+              <a class="service-link" href="/e/friendliai-api"><span class="svc-provider"><img class="prov-logo" src="assets/providers/friendliai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">FriendliAI</span></span><span class="svc-scope">Friendli Model APIs &amp; Dedicated Endpoints</span></a>
+              <span class="svc-id mono">friendliai/api · default</span>
+            </td>
+            <td class="col-retention">FriendliAI states it doesn&#x27;t store inputs and outputs, and by default doesn&#x27;t share them with third parties or use them to train models. It stores request metadata such as token counts and timestamps. Friendli Engine temporarily stores a KV cache computed from inputs and outputs in GPU memory by default. With Dedicated Endpoints, customers can turn on KV cache offloading to CPU memory or disk (flag f). No cache duration is published. FriendliAI retains request metadata such as token counts and timestamps.</td>
+            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c05">ZDR 0.5</span></a><span class="flag-note">f</span></td>
+            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
+            <td class="col-sources mono">2026-12-31</td>
           </tr>
           <tr data-id="google-cloud-stt-sync-streaming" data-score="0.5" data-origin="US" data-endpoint="google/cloud-stt · sync &amp; streaming" data-verified="2026-12-29" data-sink-cn="0" data-search="Google Cloud Speech-to-Text API (Sync &amp; Streaming, default without data logging opt-in) google-cloud-stt-sync-streaming google/cloud-stt · sync &amp; streaming Audio sent to sync or streaming endpoints is processed in memory and not stored; Google does not use content for training unless opted into data logging. Async endpoint stores transcripts for ~5 days (scored separately). Opting into the data logging program grants Google retention and improvement rights.">
             <td class="col-service">
@@ -781,16 +791,6 @@
             <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
             <td class="col-sources mono">2026-12-29</td>
           </tr>
-          <tr data-id="friendliai-api" data-score="3.0" data-origin="US" data-endpoint="friendliai/api · default" data-verified="2026-12-29" data-sink-cn="0" data-search="FriendliAI Friendli Model APIs &amp; Dedicated Endpoints friendliai-api friendliai/api · default By default, FriendliAI does not share request or response contents with third parties and does not use them to train models; no retention window or ZDR guarantee is published. Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention.">
-            <td class="col-service">
-              <a class="service-link" href="/e/friendliai-api"><span class="svc-provider"><img class="prov-logo" src="assets/providers/friendliai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">FriendliAI</span></span><span class="svc-scope">Friendli Model APIs &amp; Dedicated Endpoints</span></a>
-              <span class="svc-id mono">friendliai/api · default</span>
-            </td>
-            <td class="col-retention">By default, FriendliAI does not share request or response contents with third parties and does not use them to train models; no retention window or ZDR guarantee is published. Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention.</td>
-            <td class="col-score"><a class="chip-link" href="/scale" title="ZDR scale definitions"><span class="chip c30">ZDR 3.0</span></a></td>
-            <td class="col-evidence"><span class="ev-plain">Public documentation reviewed</span><span class="ev-grade mono">B</span></td>
-            <td class="col-sources mono">2026-12-29</td>
-          </tr>
           <tr data-id="gladia-api-standard" data-score="3.0" data-origin="FR" data-endpoint="gladia/stt · free &amp; standard" data-verified="2026-12-29" data-sink-cn="0" data-search="Gladia Speech-to-Text API (Free / Standard retention) gladia-api-standard gladia/stt · free &amp; standard Free accounts retain audio, transcripts, and metadata for 1 year by default; standard plans retain audio and transcripts for later API/playground retrieval. Retention exceeds the 90-day bounded threshold on default Free tier (1 year).">
             <td class="col-service">
               <a class="service-link" href="/e/gladia-api-standard"><span class="svc-provider"><img class="prov-logo" src="assets/providers/gladia.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Gladia</span></span><span class="svc-scope">Speech-to-Text API (Free / Standard retention)</span></a>
@@ -1097,6 +1097,15 @@
             <div><dt>ZDR score</dt><dd><a class="chip-link" href="/scale"><span class="chip c05">ZDR 0.5</span></a></dd></div>
             <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
             <div><dt>Sources reviewed</dt><dd class="mono">2026-12-27</dd></div>
+          </dl>
+        </li>
+        <li class="regitem" data-id="friendliai-api" data-search="FriendliAI Friendli Model APIs &amp; Dedicated Endpoints friendliai-api friendliai/api · default FriendliAI states it doesn&#x27;t store inputs and outputs, and by default doesn&#x27;t share them with third parties or use them to train models. It stores request metadata such as token counts and timestamps. Friendli Engine temporarily stores a KV cache computed from inputs and outputs in GPU memory by default. With Dedicated Endpoints, customers can turn on KV cache offloading to CPU memory or disk (flag f). No cache duration is published. FriendliAI retains request metadata such as token counts and timestamps." data-score="0.5" data-sink-cn="0" data-endpoint="friendliai/api · default">
+          <a class="service-link" href="/e/friendliai-api"><span class="svc-provider"><img class="prov-logo" src="assets/providers/friendliai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">FriendliAI</span></span><span class="svc-scope">Friendli Model APIs &amp; Dedicated Endpoints</span></a>
+          <p class="col-retention">FriendliAI states it doesn&#x27;t store inputs and outputs, and by default doesn&#x27;t share them with third parties or use them to train models. It stores request metadata such as token counts and timestamps. Friendli Engine temporarily stores a KV cache computed from inputs and outputs in GPU memory by default. With Dedicated Endpoints, customers can turn on KV cache offloading to CPU memory or disk (flag f). No cache duration is published. FriendliAI retains request metadata such as token counts and timestamps.</p>
+          <dl class="regmeta">
+            <div><dt>ZDR score</dt><dd><a class="chip-link" href="/scale"><span class="chip c05">ZDR 0.5</span></a></dd></div>
+            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
+            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-31</dd></div>
           </dl>
         </li>
         <li class="regitem" data-id="google-cloud-stt-sync-streaming" data-search="Google Cloud Speech-to-Text API (Sync &amp; Streaming, default without data logging opt-in) google-cloud-stt-sync-streaming google/cloud-stt · sync &amp; streaming Audio sent to sync or streaming endpoints is processed in memory and not stored; Google does not use content for training unless opted into data logging. Async endpoint stores transcripts for ~5 days (scored separately). Opting into the data logging program grants Google retention and improvement rights." data-score="0.5" data-sink-cn="0" data-endpoint="google/cloud-stt · sync &amp; streaming">
@@ -1666,15 +1675,6 @@
             <div><dt>Sources reviewed</dt><dd class="mono">2026-12-29</dd></div>
           </dl>
         </li>
-        <li class="regitem" data-id="friendliai-api" data-search="FriendliAI Friendli Model APIs &amp; Dedicated Endpoints friendliai-api friendliai/api · default By default, FriendliAI does not share request or response contents with third parties and does not use them to train models; no retention window or ZDR guarantee is published. Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention." data-score="3.0" data-sink-cn="0" data-endpoint="friendliai/api · default">
-          <a class="service-link" href="/e/friendliai-api"><span class="svc-provider"><img class="prov-logo" src="assets/providers/friendliai.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">FriendliAI</span></span><span class="svc-scope">Friendli Model APIs &amp; Dedicated Endpoints</span></a>
-          <p class="col-retention">By default, FriendliAI does not share request or response contents with third parties and does not use them to train models; no retention window or ZDR guarantee is published. Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention.</p>
-          <dl class="regmeta">
-            <div><dt>ZDR score</dt><dd><a class="chip-link" href="/scale"><span class="chip c30">ZDR 3.0</span></a></dd></div>
-            <div><dt>Evidence</dt><dd>Public documentation reviewed <span class="mono">(B)</span></dd></div>
-            <div><dt>Sources reviewed</dt><dd class="mono">2026-12-29</dd></div>
-          </dl>
-        </li>
         <li class="regitem" data-id="gladia-api-standard" data-search="Gladia Speech-to-Text API (Free / Standard retention) gladia-api-standard gladia/stt · free &amp; standard Free accounts retain audio, transcripts, and metadata for 1 year by default; standard plans retain audio and transcripts for later API/playground retrieval. Retention exceeds the 90-day bounded threshold on default Free tier (1 year)." data-score="3.0" data-sink-cn="0" data-endpoint="gladia/stt · free &amp; standard">
           <a class="service-link" href="/e/gladia-api-standard"><span class="svc-provider"><img class="prov-logo" src="assets/providers/gladia.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span class="svc-name">Gladia</span></span><span class="svc-scope">Speech-to-Text API (Free / Standard retention)</span></a>
           <p class="col-retention">Free accounts retain audio, transcripts, and metadata for 1 year by default; standard plans retain audio and transcripts for later API/playground retrieval. Retention exceeds the 90-day bounded threshold on default Free tier (1 year).</p>
@@ -1909,7 +1909,7 @@
     <footer class="foot">
       <div class="foot-grid">
         <div class="foot-plain">
-          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-31</p>
           <p class="dim place">San Francisco, CA</p>
           <p class="dim"><a href="contact">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
         </div>

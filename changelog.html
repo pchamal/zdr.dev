@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Data Retention Policy Changelog (ZDR Updates) | zdr.dev</title>
-  <meta name="description" content="Daily-verified changelog of AI zero data retention (ZDR) policy updates, score changes, and new endpoint dossiers across 95 endpoints. Last verified Dec 29.">
+  <meta name="description" content="Daily-verified changelog of AI zero data retention (ZDR) policy updates, score changes, and new endpoint dossiers across 95 endpoints. Last verified Dec 31.">
   <script>(function(){try{var t=localStorage.getItem("zdr-theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="canonical" href="https://zdr.dev/changelog">
   <meta property="og:title" content="AI Data Retention Policy Changelog (ZDR Updates) | zdr.dev">
-  <meta property="og:description" content="Daily-verified changelog of AI zero data retention (ZDR) policy updates, score changes, and new endpoint dossiers across 95 endpoints. Last verified Dec 29.">
+  <meta property="og:description" content="Daily-verified changelog of AI zero data retention (ZDR) policy updates, score changes, and new endpoint dossiers across 95 endpoints. Last verified Dec 31.">
   <meta property="og:url" content="https://zdr.dev/changelog">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/changelog#webpage", "url": "https://zdr.dev/changelog", "name": "AI Data Retention Policy Changelog (ZDR Updates) | zdr.dev", "description": "Daily-verified changelog of AI zero data retention (ZDR) policy updates, score changes, and new endpoint dossiers across 95 endpoints. Last verified Dec 29.", "dateModified": "2026-12-29", "publisher": {"@id": "https://zdr.dev/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "Changelog", "item": "https://zdr.dev/changelog"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://zdr.dev/#organization", "name": "zdr.dev", "url": "https://zdr.dev/", "email": "expert@zdr.dev", "description": "Independent public registry scoring residual third-party data retention per AI endpoint (model x platform x feature)."}, {"@type": "WebPage", "@id": "https://zdr.dev/changelog#webpage", "url": "https://zdr.dev/changelog", "name": "AI Data Retention Policy Changelog (ZDR Updates) | zdr.dev", "description": "Daily-verified changelog of AI zero data retention (ZDR) policy updates, score changes, and new endpoint dossiers across 95 endpoints. Last verified Dec 31.", "dateModified": "2026-12-31", "publisher": {"@id": "https://zdr.dev/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "zdr.dev", "item": "https://zdr.dev/"}, {"@type": "ListItem", "position": 2, "name": "Changelog", "item": "https://zdr.dev/changelog"}]}]}</script>
   <link rel="alternate" type="application/atom+xml" title="zdr.dev Policy Changelog" href="feed.xml">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,7 @@
         <span>Changelog</span>
       </nav>
       <h1 class="site-h1">AI Data Retention Policy Changelog</h1>
-      <p class="site-sub">Verified policy-page changes, score updates, and new endpoints tracked on zdr.dev, newest first. Last verified Dec 29, 2026. Subscribe via <a href="feed.xml">Atom feed (RSS)</a> or email below.</p>
+      <p class="site-sub">Verified policy-page changes, score updates, and new endpoints tracked on zdr.dev, newest first. Last verified Dec 31, 2026. Subscribe via <a href="feed.xml">Atom feed (RSS)</a> or email below.</p>
 
       <section class="alert-box" aria-labelledby="alert-h-all">
         <div class="alert-box-copy">
@@ -71,6 +71,12 @@
         </form>
       </section>
 
+      <section class="changelog-day" id="d-2026-12-31">
+        <h2>Dec 31, 2026 <span class="dim">(2026-12-31)</span></h2>
+        <ul class="changelog-list">
+          <li class="changelog-item"><div class="changelog-head"><a href="/e/friendliai-api"><strong>friendliai/api · default</strong></a> (<a href="/p/friendliai">FriendliAI</a>) <span class="chip c05">ZDR 0.5 (f) · B</span> <span class="ledger-delta">moved from 3.0 to 0.5</span></div><p>3.0 B to 0.5 (f) B; lane default to zdr. FriendliAI rewrote its data handling page (title changed from Data Privacy and Security to Data Privacy; last modified December 31, 2026). Old text: &quot;FriendliAI keeps your data private and secure. The contents of your inference requests and responses are processed to deliver the Friendli Model APIs and Friendli Dedicated Endpoints services. By default, FriendliAI does not share request or response contents with third parties. By default, FriendliAI does not use request or response contents to train models.&quot; New text: &quot;With Friendli Model APIs and Friendli Dedicated Endpoints, FriendliAI processes your inputs, such as your prompts, to generate outputs, such as the model&#x27;s response. It doesn&#x27;t store your inputs and outputs. By default, it also doesn&#x27;t share them with third parties or use them to train models.&quot; New Data Storage section: &quot;FriendliAI stores request metadata, such as token counts and timestamps. To improve performance, Friendli Engine also temporarily stores values computed from your inputs and outputs in a KV cache. With Dedicated Endpoints, you can configure where Friendli Engine stores the KV cache.&quot; Linked Dedicated Endpoints page (https://friendli.ai/docs/guides/dedicated-endpoints/endpoints.md): &quot;KV Cache Offloading: Friendli Engine stores the KV cache in GPU memory. When you turn on KV cache offloading, it can also use other storage, such as CPU memory or disk.&quot; Rationale: The page now states inputs and outputs are not stored (same documentation-grade no-storage claim that scores Baseten and DeepInfra 0.5 B); KV cache is GPU memory by default, and opt-in Dedicated KV cache offloading to CPU memory or disk is a customer-directed stateful feature, recorded as flag f; request metadata falls under the universal floor; evidence stays B (published docs, no contract). <a class="dim" href="https://friendli.ai/docs/guides/data-handling" rel="noopener noreferrer">Source</a></p></li>
+        </ul>
+      </section>
       <section class="changelog-day" id="d-2026-12-29">
         <h2>Dec 29, 2026 <span class="dim">(2026-12-29)</span></h2>
         <ul class="changelog-list">
@@ -234,7 +240,7 @@
     <footer class="foot">
       <div class="foot-grid">
         <div class="foot-plain">
-          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-29</p>
+          <p class="dim">zdr.dev · seed v0.1-draft · last verified 2026-12-31</p>
           <p class="dim place">San Francisco, CA</p>
           <p class="dim"><a href="contact">Contact</a> · <a href="mailto:expert@zdr.dev">expert@zdr.dev</a></p>
         </div>
