@@ -4,7 +4,7 @@
 
 Zero data retention (ZDR) is the claim that an AI endpoint does not keep the prompt, the completion, or other residue of a request after the call finishes. zdr.dev scores that claim per endpoint (model x platform x feature), never per company. Scale: 4.0 (open intake) down to 0.0 (sovereign). Lower is better.
 
-Last verified: 2026-12-29. 95 endpoints across 57 providers. Full markdown digest: https://zdr.dev/llms-full.txt
+Last verified: 2026-12-31. 95 endpoints across 57 providers. Full markdown digest: https://zdr.dev/llms-full.txt
 
 ## Core pages
 - What is ZDR? (pillar guide + live table): https://zdr.dev/what-is-zdr
@@ -102,6 +102,7 @@ Last verified: 2026-12-29. 95 endpoints across 57 providers. Full markdown diges
 - baseten/model-apis · zdr (ZDR 0.5 · B): https://zdr.dev/e/baseten-model-apis
 - deepinfra/api · open models (ZDR 0.5 (f) · B): https://zdr.dev/e/deepinfra-open-models
 - fireworks/api · open models (ZDR 0.5 (f) · B): https://zdr.dev/e/fireworks-open-models
+- friendliai/api · default (ZDR 0.5 (f) · B): https://zdr.dev/e/friendliai-api
 - google/cloud-stt · sync & streaming (ZDR 0.5 (f) · B): https://zdr.dev/e/google-cloud-stt-sync-streaming
 - groq/api · zdr toggled (ZDR 0.5 · B): https://zdr.dev/e/groq-zdr
 - helicone/gateway · omit logs (ZDR 0.5 (f,x) · B): https://zdr.dev/e/helicone-omit-logs
@@ -166,7 +167,6 @@ Last verified: 2026-12-29. 95 endpoints across 57 providers. Full markdown diges
 - anthropic/claude-for-work · chat (ZDR 3.0 (s,f) · B): https://zdr.dev/e/anthropic-claude-for-work
 - aws/amazon-q-developer · pro (ZDR 3.0 (f) · B): https://zdr.dev/e/aws-amazon-q-developer-pro
 - elevenlabs/api · default (ZDR 3.0 (f) · B): https://zdr.dev/e/elevenlabs-api-default
-- friendliai/api · default (ZDR 3.0 · B): https://zdr.dev/e/friendliai-api
 - gladia/stt · free & standard (ZDR 3.0 (f) · B): https://zdr.dev/e/gladia-api-standard
 - google/gemini · workspace (ZDR 3.0 (f) · B): https://zdr.dev/e/google-gemini-workspace
 - huggingface/inference · router (ZDR 3.0 (x) · B): https://zdr.dev/e/huggingface-inference-router

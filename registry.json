@@ -1,5 +1,5 @@
 {
-  "last_verified": "2026-12-29",
+  "last_verified": "2026-12-31",
   "scale_direction": "countdown: lower is better",
   "universal_floor": "legal process, CSAM statutory duties, operational metadata apply at every score above 0.0",
   "scores": [
@@ -3241,19 +3241,22 @@
         "name": "United States"
       },
       "scope": "Friendli Model APIs & Dedicated Endpoints",
-      "score": 3.0,
-      "flags": [],
+      "score": 0.5,
+      "flags": [
+        "f"
+      ],
       "evidence": "B",
       "license": "open-weights",
       "hosting": "provider-hosted",
-      "default_posture": "By default, FriendliAI does not share request or response contents with third parties and does not use them to train models; no retention window or ZDR guarantee is published.",
-      "zdr_path": null,
-      "carve_outs": "Data handling docs state no-training and no-third-party-sharing defaults but do not specify prompt log deletion windows or zero retention.",
+      "default_posture": "FriendliAI states it doesn't store inputs and outputs, and by default doesn't share them with third parties or use them to train models. It stores request metadata such as token counts and timestamps.",
+      "zdr_path": "default for Friendli Model APIs & Dedicated Endpoints",
+      "carve_outs": "Friendli Engine temporarily stores a KV cache computed from inputs and outputs in GPU memory by default. With Dedicated Endpoints, customers can turn on KV cache offloading to CPU memory or disk (flag f). No cache duration is published. FriendliAI retains request metadata such as token counts and timestamps.",
       "sources": [
-        "https://friendli.ai/docs/guides/data-handling"
+        "https://friendli.ai/docs/guides/data-handling",
+        "https://friendli.ai/docs/guides/dedicated-endpoints/endpoints.md"
       ],
-      "lane": "default",
-      "verified": "2026-12-29",
+      "lane": "zdr",
+      "verified": "2026-12-31",
       "ledger": [
         {
           "date": "2026-12-29",
@@ -3262,6 +3265,17 @@
           "flags": [],
           "evidence": "B",
           "note": "Seeded from FriendliAI Data Privacy and Security docs (modified Oct 6, 2026): 'By default, FriendliAI does not share request or response contents with third parties. By default, FriendliAI does not use request or response contents to train models.'",
+          "source": "https://friendli.ai/docs/guides/data-handling"
+        },
+        {
+          "date": "2026-12-31",
+          "kind": "rescore",
+          "score": 0.5,
+          "flags": [
+            "f"
+          ],
+          "evidence": "B",
+          "note": "3.0 B to 0.5 (f) B; lane default to zdr. FriendliAI rewrote its data handling page (title changed from Data Privacy and Security to Data Privacy; last modified December 31, 2026). Old text: \"FriendliAI keeps your data private and secure. The contents of your inference requests and responses are processed to deliver the Friendli Model APIs and Friendli Dedicated Endpoints services. By default, FriendliAI does not share request or response contents with third parties. By default, FriendliAI does not use request or response contents to train models.\" New text: \"With Friendli Model APIs and Friendli Dedicated Endpoints, FriendliAI processes your inputs, such as your prompts, to generate outputs, such as the model's response. It doesn't store your inputs and outputs. By default, it also doesn't share them with third parties or use them to train models.\" New Data Storage section: \"FriendliAI stores request metadata, such as token counts and timestamps. To improve performance, Friendli Engine also temporarily stores values computed from your inputs and outputs in a KV cache. With Dedicated Endpoints, you can configure where Friendli Engine stores the KV cache.\" Linked Dedicated Endpoints page (https://friendli.ai/docs/guides/dedicated-endpoints/endpoints.md): \"KV Cache Offloading: Friendli Engine stores the KV cache in GPU memory. When you turn on KV cache offloading, it can also use other storage, such as CPU memory or disk.\" Rationale: The page now states inputs and outputs are not stored (same documentation-grade no-storage claim that scores Baseten and DeepInfra 0.5 B); KV cache is GPU memory by default, and opt-in Dedicated KV cache offloading to CPU memory or disk is a customer-directed stateful feature, recorded as flag f; request metadata falls under the universal floor; evidence stays B (published docs, no contract).",
           "source": "https://friendli.ai/docs/guides/data-handling"
         }
       ]

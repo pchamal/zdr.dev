@@ -5,8 +5,15 @@
   <subtitle>Verified zero data retention (ZDR) policy updates and score changes across AI endpoints.</subtitle>
   <link href="https://zdr.dev/feed.xml" rel="self"/>
   <link href="https://zdr.dev/changelog"/>
-  <updated>2026-12-29T12:00:00Z</updated>
+  <updated>2026-12-31T12:00:00Z</updated>
   <author><name>zdr.dev</name></author>
+  <entry>
+    <id>tag:zdr.dev,2026-12-31:friendliai-api:1</id>
+    <title>friendliai/api · default (ZDR 0.5)</title>
+    <link href="https://zdr.dev/e/friendliai-api"/>
+    <updated>2026-12-31T12:00:00Z</updated>
+    <summary>3.0 B to 0.5 (f) B; lane default to zdr. FriendliAI rewrote its data handling page (title changed from Data Privacy and Security to Data Privacy; last modified December 31, 2026). Old text: "FriendliAI keeps your data private and secure. The contents of your inference requests and responses are processed to deliver the Friendli Model APIs and Friendli Dedicated Endpoints services. By default, FriendliAI does not share request or response contents with third parties. By default, FriendliAI does not use request or response contents to train models." New text: "With Friendli Model APIs and Friendli Dedicated Endpoints, FriendliAI processes your inputs, such as your prompts, to generate outputs, such as the model's response. It doesn't store your inputs and outputs. By default, it also doesn't share them with third parties or use them to train models." New Data Storage section: "FriendliAI stores request metadata, such as token counts and timestamps. To improve performance, Friendli Engine also temporarily stores values computed from your inputs and outputs in a KV cache. With Dedicated Endpoints, you can configure where Friendli Engine stores the KV cache." Linked Dedicated Endpoints page (https://friendli.ai/docs/guides/dedicated-endpoints/endpoints.md): "KV Cache Offloading: Friendli Engine stores the KV cache in GPU memory. When you turn on KV cache offloading, it can also use other storage, such as CPU memory or disk." Rationale: The page now states inputs and outputs are not stored (same documentation-grade no-storage claim that scores Baseten and DeepInfra 0.5 B); KV cache is GPU memory by default, and opt-in Dedicated KV cache offloading to CPU memory or disk is a customer-directed stateful feature, recorded as flag f; request metadata falls under the universal floor; evidence stays B (published docs, no contract).</summary>
+  </entry>
   <entry>
     <id>tag:zdr.dev,2026-12-29:together-zdr:2</id>
     <title>together/api · zdr on (ZDR 1.0)</title>
